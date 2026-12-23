@@ -13,10 +13,39 @@ var instrumenJSON []byte
 
 // Butir = pertanyaan naratif, atau indikator TRL/IRL beserta pilihan jawabannya.
 type Butir struct {
+	Kode       string    `json:"kode"`
+	Teks       string    `json:"teks"`
+	Aspek      string    `json:"aspek,omitempty"`
+	Bukti      string    `json:"bukti,omitempty"`       // contoh bentuk bukti
+	KodeSumber string    `json:"kode_sumber,omitempty"` // kode indikator di berkas sumber (Katsinov)
+	Kelompok   string    `json:"kelompok,omitempty"`    // kelompok tingkat Katsinov, mis. "2–3"
+	Pilihan    []Pilihan `json:"pilihan,omitempty"`
+}
+
+// AspekKatsinov = satu aspek Katsinov beserta indikatornya; bukti satu per aspek (kunci = Kode).
+type AspekKatsinov struct {
+	Kode  string  `json:"kode"`
+	Nama  string  `json:"nama"`
+	Butir []Butir `json:"butir"`
+}
+
+// Katsinov = indikator kesiapan inovasi zona hilir, diukur bila TRL Pusat Riset minimal SyaratTRL.
+type Katsinov struct {
+	SyaratTRL int             `json:"syarat_trl"`
+	Ambang    int             `json:"ambang"`
+	Kelompok  []string        `json:"kelompok"` // urutan kelompok; kelompok ke-i tercapai = Katsinov i+2
+	Aspek     []AspekKatsinov `json:"aspek"`
+}
+
+// DimensiProfil = satu dimensi profil kesiapan inovasi (KTH); pilihan bernilai tingkat 1 sampai 9.
+type DimensiProfil struct {
 	Kode    string    `json:"kode"`
-	Teks    string    `json:"teks"`
-	Aspek   string    `json:"aspek,omitempty"`
-	Pilihan []Pilihan `json:"pilihan,omitempty"`
+	Nama    string    `json:"nama"`
+	Pilihan []Pilihan `json:"pilihan"`
+}
+
+type ProfilInovasi struct {
+	Dimensi []DimensiProfil `json:"dimensi"`
 }
 
 // Pilihan = satu jawaban indikator; capaian (persen) yang disimpan dan dihitung.
@@ -107,19 +136,21 @@ type TingkatCRL struct {
 }
 
 type Instrumen struct {
-	VersiAturan string        `json:"versi_aturan"`
-	Capaian     []int         `json:"capaian"`
-	Ambang      int           `json:"ambang"`
-	Petunjuk    []string      `json:"petunjuk"`
-	ArtiCapaian []ArtiCapaian `json:"arti_capaian"`
-	Profil      []Profil      `json:"profil"`
-	TRL         []TingkatTRL  `json:"trl"`
-	IRL         []TingkatIRL  `json:"irl"`
-	Zona        []Zona        `json:"zona"`
-	Gate        []Gate        `json:"gate"`
-	Skema       []Skema       `json:"skema"`
-	CRL         []TingkatCRL  `json:"crl"`
-	Sumber      string        `json:"sumber"`
+	VersiAturan   string         `json:"versi_aturan"`
+	Capaian       []int          `json:"capaian"`
+	Ambang        int            `json:"ambang"`
+	Petunjuk      []string       `json:"petunjuk"`
+	ArtiCapaian   []ArtiCapaian  `json:"arti_capaian"`
+	Profil        []Profil       `json:"profil"`
+	TRL           []TingkatTRL   `json:"trl"`
+	IRL           []TingkatIRL   `json:"irl"`
+	Zona          []Zona         `json:"zona"`
+	Gate          []Gate         `json:"gate"`
+	Skema         []Skema        `json:"skema"`
+	CRL           []TingkatCRL   `json:"crl"`
+	Katsinov      *Katsinov      `json:"katsinov,omitempty"`
+	ProfilInovasi *ProfilInovasi `json:"profil_inovasi,omitempty"`
+	Sumber        string         `json:"sumber"`
 }
 
 var (
@@ -170,6 +201,18 @@ func (in *Instrumen) kodeDikenal() (capaian map[string]map[int]bool, dokumen, na
 		daftar(r.Umum)
 		daftar(r.Padanan)
 		tingkat[KunciTingkat("irl", r.Tingkat)] = true
+	}
+	if in.Katsinov != nil {
+		for _, a := range in.Katsinov.Aspek {
+			daftar(a.Butir)
+			tingkat[a.Kode] = true
+		}
+	}
+	if in.ProfilInovasi != nil {
+		for _, d := range in.ProfilInovasi.Dimensi {
+			daftar([]Butir{{Kode: d.Kode, Pilihan: d.Pilihan}})
+			tingkat[d.Kode] = true
+		}
 	}
 	for _, z := range in.Zona {
 		for _, q := range z.Tanya {

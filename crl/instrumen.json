@@ -1,5 +1,5 @@
 {
- "versi_aturan": "2026-12-23",
+ "versi_aturan": "2026-12-23 (Versi 2)",
  "capaian": [
   0,
   20,
@@ -14,10 +14,12 @@
   "Bagian B diisi berurutan dari zona hulu, zona tengah, sampai zona hilir. Isi semua yang sudah dijalankan Pusat Riset, dan tulis \"belum ada\" pada yang memang belum ada.",
   "Setiap tingkat TRL dan IRL memuat indikator teknologi dan produk serta padanannya untuk layanan dan sosial humaniora. Isi daftar yang sesuai dengan kegiatan Pusat Riset.",
   "Setiap indikator dijawab dengan menulis satu huruf pilihan yang paling sesuai dengan keadaan Pusat Riset pada kolom Pilihan. Angka dalam kurung adalah capaian dalam persen. Suatu tingkat tercapai menurut aturan pada Bagian C.",
-  "Jawaban pada pertanyaan kegiatan, talenta, dan dasar, setiap pilihan dengan capaian di atas 0, dan setiap dokumen yang ada disertai bukti berupa tautan. Bukti dapat berupa dokumen, data, foto atau video, prototipe, catatan kegiatan, atau pernyataan mitra.",
+  "Jawaban pada pertanyaan kegiatan, talenta, dan dasar, setiap pilihan dengan capaian di atas 0, dan setiap dokumen yang ada disertai bukti berupa tautan. Bukti dapat berupa dokumen, data, foto atau video, prototipe, catatan kegiatan, atau pernyataan mitra. Contoh bukti pada indikator hanya contoh; bukti lain yang setara boleh dipakai.",
   "Indikator TRL 1 sampai 3 diisi berdasarkan seluruh produk atau kegiatan Pusat Riset. Indikator TRL 4 sampai 9 diisi untuk satu produk atau kegiatan unggulan Pusat Riset.",
   "Dokumen gate memiliki jalur teknologi dan produk serta jalur layanan dan sosial humaniora. Isi jalur yang sesuai dengan kegiatan Pusat Riset.",
-  "CRL Pusat Riset dihitung langsung dari tingkat TRL dan IRL yang tercapai serta dokumen gate yang ada, dan hasilnya final. ACC memberikan masukan berdasarkan CRL tersebut."
+  "Indikator Katsinov di zona hilir diisi bila TRL produk atau kegiatan unggulan sudah mencapai 7 atau lebih.",
+  "Bagian C. Profil kesiapan inovasi diisi untuk produk atau kegiatan unggulan dengan memilih satu tingkat 1 sampai 9 pada setiap dimensi.",
+  "CRL Pusat Riset dihitung langsung dari tingkat TRL dan IRL yang tercapai serta dokumen gate yang ada, dan hasilnya final. ACC memberikan masukan berdasarkan CRL tersebut. Katsinov dan profil kesiapan inovasi melengkapi masukan ACC dan tidak mengubah CRL."
  ],
  "arti_capaian": [
   {
@@ -108,94 +110,96 @@
    "umum": [
     {
      "kode": "trl.1.u1",
-     "teks": "Asumsi dan hukum dasar (misalnya fisika atau kimia) yang akan digunakan pada teknologi (baru) telah ditentukan",
+     "teks": "Asumsi dasar dan hukum fisika/kimia/logika yang mendasari teknologi telah diidentifikasi.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Asumsi dan hukum dasar belum dikaji"
+       "teks": "Asumsi dasar dan hukum yang mendasari teknologi belum dikaji"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Kajian asumsi dan hukum dasar sudah direncanakan"
+       "teks": "Kajian asumsi dasar dan hukum yang mendasari teknologi sudah direncanakan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Asumsi dan hukum dasar sedang dikaji"
+       "teks": "Asumsi dasar dan hukum yang mendasari teknologi sedang diidentifikasi"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian asumsi dan hukum dasar sudah dirumuskan"
+       "teks": "Sebagian asumsi dasar dan hukum sudah diidentifikasi"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Asumsi dan hukum dasar sudah dirumuskan tertulis"
+       "teks": "Asumsi dasar dan hukum yang mendasari teknologi sudah diidentifikasi tertulis"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Rumusan asumsi dan hukum dasar sudah ditelaah pakar atau dimuat dalam publikasi"
+       "teks": "Hasil identifikasi sudah ditelaah pakar atau dimuat dalam publikasi"
       }
-     ]
+     ],
+     "bukti": "Tinjauan pustaka & catatan teoritis."
     },
     {
      "kode": "trl.1.u2",
-     "teks": "Studi literatur (teori/empiris, riset terdahulu) tentang prinsip dasar teknologi yang akan dikembangkan",
+     "teks": "Studi literatur awal dan tinjauan paten terkait prinsip dasar telah didokumentasikan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Studi literatur belum dilakukan"
+       "teks": "Studi literatur dan tinjauan paten belum dilakukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Topik dan sumber studi literatur sudah ditetapkan"
+       "teks": "Topik, sumber pustaka, dan basis data paten sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Studi literatur sedang dikerjakan"
+       "teks": "Studi literatur dan tinjauan paten sedang dikerjakan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian literatur sudah dikaji dan dicatat"
+       "teks": "Salah satu dari studi literatur atau tinjauan paten sudah terdokumentasi"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Kajian literatur tentang prinsip dasar sudah selesai dan tertulis"
+       "teks": "Studi literatur dan tinjauan paten sudah terdokumentasi"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Kajian literatur sudah dimuat dalam proposal yang didanai atau dalam publikasi"
+       "teks": "Hasil studi sudah dimuat dalam proposal yang didanai atau dalam publikasi"
       }
-     ]
+     ],
+     "bukti": "Laporan studi literatur & prior art."
     },
     {
      "kode": "trl.1.u3",
-     "teks": "Formulasi hipotesis riset",
+     "teks": "Hipotesis awal mengenai potensi pemanfaatan prinsip dasar telah dirumuskan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Hipotesis belum dirumuskan"
+       "teks": "Hipotesis pemanfaatan belum dirumuskan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Arah hipotesis sudah ditetapkan"
+       "teks": "Arah hipotesis pemanfaatan sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Hipotesis sedang dirumuskan"
+       "teks": "Hipotesis pemanfaatan sedang dirumuskan"
       },
       {
        "huruf": "d",
@@ -205,14 +209,52 @@
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Hipotesis sudah dirumuskan tertulis"
+       "teks": "Hipotesis pemanfaatan prinsip dasar sudah dirumuskan tertulis"
       },
       {
        "huruf": "f",
        "capaian": 100,
        "teks": "Hipotesis sudah ditelaah pakar atau dimuat dalam proposal yang didanai"
       }
-     ]
+     ],
+     "bukti": "Proposal riset awal."
+    },
+    {
+     "kode": "trl.1.u4",
+     "teks": "Hasil pengamatan prinsip dasar telah dilaporkan atau dipresentasikan secara ilmiah.",
+     "pilihan": [
+      {
+       "huruf": "a",
+       "capaian": 0,
+       "teks": "Hasil pengamatan belum dilaporkan"
+      },
+      {
+       "huruf": "b",
+       "capaian": 20,
+       "teks": "Rencana pelaporan (forum ilmiah atau jurnal sasaran) sudah ditetapkan"
+      },
+      {
+       "huruf": "c",
+       "capaian": 40,
+       "teks": "Laporan atau naskah sedang disusun"
+      },
+      {
+       "huruf": "d",
+       "capaian": 60,
+       "teks": "Draf laporan atau naskah sudah ada"
+      },
+      {
+       "huruf": "e",
+       "capaian": 80,
+       "teks": "Hasil pengamatan sudah dilaporkan atau dipresentasikan secara ilmiah"
+      },
+      {
+       "huruf": "f",
+       "capaian": 100,
+       "teks": "Hasil pengamatan sudah terbit di jurnal atau prosiding bertelaah"
+      }
+     ],
+     "bukti": "Makalah ilmiah / laporan riset dasar."
     }
    ],
    "padanan": [
@@ -370,84 +412,49 @@
    "umum": [
     {
      "kode": "trl.2.u1",
-     "teks": "Peralatan dan sistem yang akan digunakan telah teridentifikasi",
+     "teks": "Aplikasi praktis dari prinsip dasar teknologi telah didefinisikan secara spesifik.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Peralatan dan sistem yang dibutuhkan belum diidentifikasi"
+       "teks": "Aplikasi praktis belum didefinisikan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Jenis peralatan dan sistem yang dibutuhkan sudah ditentukan garis besarnya"
+       "teks": "Arah aplikasi praktis sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Peralatan dan sistem sedang diidentifikasi"
+       "teks": "Aplikasi praktis sedang dirumuskan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian peralatan dan sistem sudah teridentifikasi"
+       "teks": "Rumusan awal aplikasi praktis sudah ada"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Daftar peralatan dan sistem sudah lengkap"
+       "teks": "Aplikasi praktis sudah didefinisikan secara spesifik dan tertulis"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Peralatan dan sistem sudah tersedia atau aksesnya dijamin, baik milik sendiri maupun mitra"
+       "teks": "Aplikasi praktis sudah dikonfirmasi calon pengguna atau mitra"
       }
-     ]
+     ],
+     "bukti": "Dokumen spesifikasi konsep aplikasi."
     },
     {
      "kode": "trl.2.u2",
-     "teks": "Studi literatur (teoretis/empiris) menunjukkan teknologi yang akan dikembangkan memungkinkan untuk diterapkan",
+     "teks": "Desain arsitektur konseptual atau rancangan awal sistem telah dibuat.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Kemungkinan penerapan teknologi belum dikaji dari literatur"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana kajian kemungkinan penerapan sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Kajian kemungkinan penerapan sedang dikerjakan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian bukti literatur sudah terkumpul"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Kajian literatur selesai dan menunjukkan teknologi memungkinkan untuk diterapkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kajian sudah ditelaah pakar atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u3",
-     "teks": "Desain secara teoretis dan empiris telah teridentifikasi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Desain belum disusun"
+       "teks": "Desain konseptual belum dibuat"
       },
       {
        "huruf": "b",
@@ -457,348 +464,99 @@
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Desain sedang disusun"
+       "teks": "Desain konseptual sedang dibuat"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Desain awal sudah ada"
+       "teks": "Sebagian desain konseptual sudah selesai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Desain teoretis dan empiris sudah lengkap dan tertulis"
+       "teks": "Desain arsitektur konseptual atau rancangan awal sistem sudah selesai dan dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Desain sudah ditelaah pakar atau mitra"
+       "teks": "Desain konseptual sudah ditelaah pakar atau mitra"
       }
-     ]
+     ],
+     "bukti": "Diagram blok / sketsa desain awal."
+    },
+    {
+     "kode": "trl.2.u3",
+     "teks": "Kebutuhan komponen utama, material, atau algoritma inti telah teridentifikasi.",
+     "pilihan": [
+      {
+       "huruf": "a",
+       "capaian": 0,
+       "teks": "Kebutuhan komponen, material, atau algoritma inti belum diidentifikasi"
+      },
+      {
+       "huruf": "b",
+       "capaian": 20,
+       "teks": "Garis besar kebutuhan sudah ditentukan"
+      },
+      {
+       "huruf": "c",
+       "capaian": 40,
+       "teks": "Kebutuhan sedang diidentifikasi"
+      },
+      {
+       "huruf": "d",
+       "capaian": 60,
+       "teks": "Sebagian kebutuhan sudah teridentifikasi"
+      },
+      {
+       "huruf": "e",
+       "capaian": 80,
+       "teks": "Daftar kebutuhan komponen, material, atau algoritma inti sudah lengkap"
+      },
+      {
+       "huruf": "f",
+       "capaian": 100,
+       "teks": "Komponen, material, atau algoritma inti sudah tersedia atau aksesnya dijamin"
+      }
+     ],
+     "bukti": "Daftar kebutuhan komponen/material."
     },
     {
      "kode": "trl.2.u4",
-     "teks": "Elemen-elemen dasar dari teknologi yang akan dikembangkan telah diketahui",
+     "teks": "Analisis kelayakan teknis awal menunjukkan konsep dapat direalisasikan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Elemen dasar teknologi belum dikaji"
+       "teks": "Analisis kelayakan teknis belum dilakukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Kajian elemen dasar sudah direncanakan"
+       "teks": "Analisis kelayakan teknis sudah direncanakan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Elemen dasar sedang dikaji"
+       "teks": "Analisis kelayakan teknis sedang dilakukan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian elemen dasar sudah diketahui"
+       "teks": "Sebagian analisis kelayakan teknis sudah selesai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh elemen dasar sudah diketahui dan tercatat"
+       "teks": "Analisis selesai dan menunjukkan konsep dapat direalisasikan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Daftar elemen dasar sudah ditelaah pakar atau dimuat dalam publikasi"
+       "teks": "Hasil analisis sudah ditelaah pakar atau pemberi dana"
       }
-     ]
-    },
-    {
-     "kode": "trl.2.u5",
-     "teks": "Karakterisasi komponen teknologi yang akan dikembangkan telah dikuasai dan dipahami",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Karakterisasi komponen belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana karakterisasi komponen sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Karakterisasi komponen sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian komponen sudah dikarakterisasi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh komponen sudah dikarakterisasi dan datanya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil karakterisasi sudah diverifikasi laboratorium lain atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u6",
-     "teks": "Kinerja dari masing-masing elemen penyusun teknologi yang akan dikembangkan telah diprediksi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Kinerja elemen belum diprediksi"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Metode prediksi kinerja sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Prediksi kinerja sedang dihitung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Kinerja sebagian elemen sudah diprediksi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Kinerja seluruh elemen sudah diprediksi dan perhitungannya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Prediksi kinerja sudah ditelaah pakar atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u7",
-     "teks": "Analisis awal menunjukkan bahwa fungsi utama yang dibutuhkan dapat bekerja dengan baik",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Analisis fungsi utama belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Analisis fungsi utama sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Analisis fungsi utama sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Hasil analisis sudah ada untuk sebagian fungsi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Analisis selesai dan menunjukkan fungsi utama dapat bekerja dengan baik"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil analisis sudah ditelaah pakar atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u8",
-     "teks": "Model dan simulasi untuk menguji kebenaran prinsip dasar",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Model dan simulasi belum dibuat"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rancangan model sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Model sedang dibuat"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Model sudah jadi, simulasi belum lengkap"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Simulasi untuk menguji prinsip dasar selesai dan hasilnya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Model dan hasil simulasi sudah diverifikasi pihak lain atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u9",
-     "teks": "Penelitian analitik untuk menguji kebenaran prinsip dasarnya",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Penelitian analitik belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Penelitian analitik sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Penelitian analitik sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian penelitian analitik sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Penelitian analitik selesai dan hasilnya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil penelitian analitik sudah ditelaah pakar atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u10",
-     "teks": "Komponen-komponen teknologi yang akan dikembangkan secara terpisah dapat bekerja dengan baik",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Komponen belum diuji secara terpisah"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana uji komponen sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Komponen sedang diuji"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian komponen sudah terbukti bekerja"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh komponen terbukti bekerja secara terpisah dan data ujinya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil uji komponen sudah diverifikasi laboratorium atau pihak lain"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u11",
-     "teks": "Peralatan yang digunakan valid dan reliabel",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Validitas dan reliabilitas peralatan belum diperiksa"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Cara pemeriksaan (kalibrasi atau uji) sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Peralatan sedang diperiksa"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian peralatan sudah terkalibrasi atau teruji"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh peralatan sudah terkalibrasi atau teruji dan catatannya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Seluruh peralatan memiliki sertifikat kalibrasi dari lembaga berwenang"
-      }
-     ]
-    },
-    {
-     "kode": "trl.2.u12",
-     "teks": "Tahapan eksperimen yang akan dilakukan telah diketahui",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Tahapan eksperimen belum disusun"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Garis besar tahapan eksperimen sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Tahapan eksperimen sedang disusun"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian tahapan sudah dirinci"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh tahapan eksperimen sudah dirinci tertulis"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Tahapan eksperimen sudah ditelaah pakar atau disetujui pemberi dana"
-      }
-     ]
+     ],
+     "bukti": "Laporan kajian kelayakan teknis."
     }
    ],
    "padanan": [
@@ -956,120 +714,12 @@
    "umum": [
     {
      "kode": "trl.3.u1",
-     "teks": "Studi analitik mendukung prediksi kinerja elemen-elemen teknologi",
+     "teks": "Model analitis atau simulasi komputer telah dijalankan untuk menguji fungsi konsep.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Studi analitik belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Studi analitik sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Studi analitik sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Studi analitik sudah mendukung prediksi kinerja sebagian elemen"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Studi analitik mendukung prediksi kinerja seluruh elemen dan hasilnya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil studi analitik sudah ditelaah pakar atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.3.u2",
-     "teks": "Karakteristik/sifat dan kapasitas unjuk kerja sistem dasar telah diidentifikasi dan diprediksi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Karakteristik dan kapasitas unjuk kerja sistem dasar belum dikaji"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Kajian karakteristik dan kapasitas unjuk kerja sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Karakteristik dan kapasitas unjuk kerja sedang dikaji"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian karakteristik sudah diidentifikasi dan diprediksi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh karakteristik dan kapasitas unjuk kerja sudah diidentifikasi dan diprediksi"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil identifikasi dan prediksi sudah ditelaah pakar atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.3.u3",
-     "teks": "Telah dilakukan percobaan laboratorium untuk menguji kelayakan penerapan teknologi tersebut",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Percobaan laboratorium belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rancangan percobaan laboratorium sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Percobaan laboratorium sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian percobaan sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh percobaan kelayakan selesai dan data hasilnya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil percobaan sudah diverifikasi laboratorium lain atau dimuat dalam publikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.3.u4",
-     "teks": "Model dan simulasi mendukung prediksi kemampuan elemen-elemen teknologi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Model dan simulasi belum dibuat"
+       "teks": "Model analitis atau simulasi belum dibuat"
       },
       {
        "huruf": "b",
@@ -1089,194 +739,126 @@
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Simulasi selesai dan mendukung prediksi kemampuan elemen teknologi"
+       "teks": "Model atau simulasi sudah dijalankan dan hasilnya dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
        "teks": "Model dan hasil simulasi sudah diverifikasi pihak lain atau dimuat dalam publikasi"
       }
-     ]
+     ],
+     "bukti": "Data hasil simulasi / pemodelan."
     },
     {
-     "kode": "trl.3.u5",
-     "teks": "Pengembangan teknologi dengan langkah awal menggunakan model matematik sangat dimungkinkan dan dapat disimulasikan",
+     "kode": "trl.3.u2",
+     "teks": "Eksperimen laboratorium skala kecil membuktikan fungsi dasar komponen utama.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Kemungkinan model matematik belum dikaji"
+       "teks": "Eksperimen laboratorium belum dilakukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Pendekatan model matematik sudah ditentukan"
+       "teks": "Rancangan eksperimen sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Model matematik sedang disusun"
+       "teks": "Eksperimen sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Model matematik awal sudah ada, belum disimulasikan"
+       "teks": "Fungsi dasar baru terbukti pada sebagian komponen utama"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Model matematik sudah disusun dan disimulasikan"
+       "teks": "Fungsi dasar komponen utama terbukti dan data ujinya dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Model matematik sudah diverifikasi pihak lain atau dimuat dalam publikasi"
+       "teks": "Hasil eksperimen sudah diverifikasi laboratorium lain atau dimuat dalam publikasi"
       }
-     ]
+     ],
+     "bukti": "Logbook eksperimen & data uji lab."
     },
     {
-     "kode": "trl.3.u6",
-     "teks": "Penelitian laboratorium untuk memprediksi kinerja tiap elemen teknologi",
+     "kode": "trl.3.u3",
+     "teks": "Parameter kinerja kritis teknologi telah teridentifikasi dan diukur secara awal.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Penelitian laboratorium belum dilakukan"
+       "teks": "Parameter kinerja kritis belum diidentifikasi"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Rancangan penelitian laboratorium sudah disusun"
+       "teks": "Cara mengukur parameter kinerja sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Penelitian laboratorium sedang berlangsung"
+       "teks": "Parameter kinerja sedang diidentifikasi"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Kinerja sebagian elemen sudah diprediksi dari penelitian laboratorium"
+       "teks": "Parameter kinerja sudah teridentifikasi, belum diukur"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Kinerja setiap elemen sudah diprediksi dari penelitian laboratorium dan datanya dapat ditunjukkan"
+       "teks": "Parameter kinerja kritis sudah teridentifikasi dan diukur, dan datanya dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil penelitian laboratorium sudah diverifikasi laboratorium lain atau dimuat dalam publikasi"
+       "teks": "Hasil pengukuran parameter sudah ditelaah pakar"
       }
-     ]
+     ],
+     "bukti": "Tabel parameter kinerja eksperimen."
     },
     {
-     "kode": "trl.3.u7",
-     "teks": "Secara teoretis, empiris, dan eksperimen telah diketahui komponen-komponen sistem teknologi dapat bekerja dengan baik",
+     "kode": "trl.3.u4",
+     "teks": "Bukti konsep (Proof of Concept) tervalidasi sesuai target rancangan awal.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Kerja komponen sistem belum dibuktikan"
+       "teks": "Bukti konsep belum dikerjakan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Rencana pembuktian secara teoretis, empiris, dan eksperimen sudah disusun"
+       "teks": "Target bukti konsep sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Pembuktian sedang dilakukan"
+       "teks": "Bukti konsep sedang dikerjakan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian komponen sudah terbukti dapat bekerja"
+       "teks": "Sebagian target bukti konsep sudah tercapai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh komponen terbukti dapat bekerja dari sisi teoretis, empiris, dan eksperimen"
+       "teks": "Bukti konsep tervalidasi sesuai target rancangan awal dan laporannya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Pembuktian sudah ditelaah pakar atau dimuat dalam publikasi"
+       "teks": "Bukti konsep sudah diakui pakar, pemberi dana, atau dimuat dalam publikasi"
       }
-     ]
-    },
-    {
-     "kode": "trl.3.u8",
-     "teks": "Telah dilakukan penelitian di laboratorium dengan menggunakan data dummy",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Penelitian laboratorium dengan data dummy belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Penelitian dengan data dummy sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Penelitian dengan data dummy sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian penelitian dengan data dummy sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Penelitian dengan data dummy selesai dan hasilnya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil penelitian dengan data dummy sudah diverifikasi pihak lain"
-      }
-     ]
-    },
-    {
-     "kode": "trl.3.u9",
-     "teks": "Teknologi layak secara ilmiah (studi analitik, model/simulasi, eksperimen)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Kelayakan ilmiah belum dinilai"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana penilaian kelayakan ilmiah sudah ditetapkan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Kelayakan ilmiah sedang dinilai"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian bukti kelayakan (studi analitik, model atau simulasi, eksperimen) sudah ada"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Ketiga bukti kelayakan lengkap dan menunjukkan teknologi layak secara ilmiah"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kelayakan ilmiah sudah diakui pakar, publikasi, atau pemberi dana"
-      }
-     ]
+     ],
+     "bukti": "Laporan Proof of Concept (PoC)."
     }
    ],
    "padanan": [
@@ -1506,291 +1088,151 @@
    "umum": [
     {
      "kode": "trl.4.u1",
-     "teks": "Uji laboratorium komponen-komponen secara terpisah telah dilakukan",
+     "teks": "Komponen teknologi telah dirakit menjadi unit/subsistem terpadu di laboratorium.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Uji laboratorium komponen belum dilakukan"
+       "teks": "Komponen belum dirakit"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Rancangan uji laboratorium komponen sudah disusun"
+       "teks": "Rencana perakitan sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Uji laboratorium komponen sedang berlangsung"
+       "teks": "Komponen sedang dirakit"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian komponen sudah diuji"
+       "teks": "Sebagian komponen sudah terakit"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh komponen sudah diuji secara terpisah dan datanya dapat ditunjukkan"
+       "teks": "Unit atau subsistem terpadu sudah jadi di laboratorium dan dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil uji sudah diverifikasi laboratorium lain atau lembaga uji"
+       "teks": "Unit terpadu sudah diuji atau disaksikan mitra"
       }
-     ]
+     ],
+     "bukti": "Foto/dokumentasi rakitan lab."
     },
     {
      "kode": "trl.4.u2",
-     "teks": "Persyaratan sistem untuk aplikasi menurut pengguna telah diketahui (keinginan adopter)",
+     "teks": "Pengujian terintegrasi di lingkungan laboratorium terkendali telah dilakukan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Persyaratan pengguna belum digali"
+       "teks": "Pengujian terintegrasi belum dilakukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Calon pengguna yang akan digali persyaratannya sudah ditentukan"
+       "teks": "Rancangan pengujian terintegrasi sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Persyaratan pengguna sedang digali"
+       "teks": "Pengujian terintegrasi sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian persyaratan pengguna sudah terkumpul"
+       "teks": "Sebagian pengujian terintegrasi sudah selesai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Persyaratan sistem menurut pengguna sudah lengkap dan tertulis"
+       "teks": "Pengujian terintegrasi di laboratorium selesai dan datanya dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Persyaratan sistem sudah disetujui pengguna atau mitra"
+       "teks": "Hasil pengujian sudah diverifikasi laboratorium lain atau lembaga uji"
       }
-     ]
+     ],
+     "bukti": "Data pengujian integrasi lab."
     },
     {
      "kode": "trl.4.u3",
-     "teks": "Hasil percobaan laboratorium terhadap komponen-komponen menunjukkan bahwa komponen tersebut dapat beroperasi",
+     "teks": "Kinerja sistem skala lab memenuhi spesifikasi teknis minimum yang ditetapkan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Percobaan laboratorium terhadap komponen belum dilakukan"
+       "teks": "Spesifikasi teknis minimum belum ditetapkan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Percobaan terhadap komponen sudah direncanakan"
+       "teks": "Spesifikasi minimum sudah ditetapkan, kinerja belum diuji"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Percobaan terhadap komponen sedang berlangsung"
+       "teks": "Kinerja sedang diuji terhadap spesifikasi"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian komponen sudah terbukti dapat beroperasi"
+       "teks": "Sebagian spesifikasi minimum sudah terpenuhi"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh komponen terbukti dapat beroperasi dan datanya dapat ditunjukkan"
+       "teks": "Seluruh spesifikasi teknis minimum terpenuhi dan datanya dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil percobaan sudah diverifikasi pihak lain"
+       "teks": "Pemenuhan spesifikasi sudah diverifikasi pihak lain"
       }
-     ]
+     ],
+     "bukti": "Laporan evaluasi kinerja lab."
     },
     {
      "kode": "trl.4.u4",
-     "teks": "Percobaan fungsi utama teknologi dalam lingkungan yang relevan",
+     "teks": "Identifikasi masalah antarmuka antar-komponen telah diselesaikan di laboratorium.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Percobaan fungsi utama belum dilakukan"
+       "teks": "Masalah antarmuka antarkomponen belum diidentifikasi"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Rencana dan lokasi percobaan fungsi utama sudah ditetapkan"
+       "teks": "Identifikasi masalah antarmuka sudah direncanakan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Percobaan fungsi utama sedang berlangsung"
+       "teks": "Masalah antarmuka sedang diidentifikasi"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian fungsi utama sudah dicoba"
+       "teks": "Masalah sudah teridentifikasi, sebagian sudah diselesaikan"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Fungsi utama sudah dicoba dalam lingkungan yang relevan dan datanya dapat ditunjukkan"
+       "teks": "Seluruh masalah antarmuka sudah diselesaikan dan catatan perbaikannya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Percobaan fungsi utama sudah disaksikan atau diverifikasi mitra atau pengguna"
+       "teks": "Hasil perbaikan sudah diverifikasi pihak lain"
       }
-     ]
-    },
-    {
-     "kode": "trl.4.u5",
-     "teks": "Prototipe teknologi skala laboratorium telah dibuat",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Belum ada rencana pembuatan prototipe skala laboratorium"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rancangan dan rencana pembuatan prototipe sudah ditetapkan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Prototipe skala laboratorium sedang dibuat"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian komponen prototipe sudah jadi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Prototipe skala laboratorium sudah jadi dan dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Prototipe sudah diuji atau disaksikan mitra atau pengguna"
-      }
-     ]
-    },
-    {
-     "kode": "trl.4.u6",
-     "teks": "Penelitian integrasi komponen telah dimulai",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Integrasi komponen belum direncanakan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana penelitian integrasi komponen sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Persiapan integrasi (bahan, alat, jadwal) sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Integrasi sudah dicoba pada sebagian komponen"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Penelitian integrasi komponen sudah berjalan dan kegiatannya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil integrasi awal sudah ditelaah mitra atau pihak lain"
-      }
-     ]
-    },
-    {
-     "kode": "trl.4.u7",
-     "teks": "Proses kunci untuk manufakturnya telah diidentifikasi dan dikaji di laboratorium",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Proses kunci manufaktur belum diidentifikasi"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Identifikasi proses kunci manufaktur sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Proses kunci manufaktur sedang diidentifikasi"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Proses kunci sudah diidentifikasi, kajian laboratorium belum selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Proses kunci sudah diidentifikasi dan dikaji di laboratorium"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kajian proses kunci sudah ditelaah mitra manufaktur"
-      }
-     ]
-    },
-    {
-     "kode": "trl.4.u8",
-     "teks": "Integrasi sistem teknologi dan rancang bangun skala laboratorium telah selesai (low fidelity)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Integrasi sistem dan rancang bangun skala laboratorium belum dimulai"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Integrasi sistem dan rancang bangun sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Integrasi sistem dan rancang bangun sedang dikerjakan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian besar integrasi sistem dan rancang bangun sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Integrasi sistem dan rancang bangun skala laboratorium selesai dan dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil integrasi sudah diuji atau disaksikan mitra"
-      }
-     ]
+     ],
+     "bukti": "Catatan perbaikan desain lab."
     }
    ],
    "padanan": [
@@ -1974,291 +1416,151 @@
    "umum": [
     {
      "kode": "trl.5.u1",
-     "teks": "Persiapan produksi perangkat keras telah dilakukan",
+     "teks": "Prototipe skala laboratorium ditingkatkan mendekati bentuk dan ukuran relevan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Persiapan produksi perangkat keras belum dilakukan"
+       "teks": "Peningkatan prototipe belum direncanakan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Rencana produksi perangkat keras sudah disusun"
+       "teks": "Rancangan prototipe rekayasa sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Persiapan produksi sedang berjalan"
+       "teks": "Prototipe rekayasa sedang dibuat"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian bahan dan alat produksi sudah siap"
+       "teks": "Sebagian prototipe rekayasa sudah jadi"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Persiapan produksi perangkat keras selesai dan dapat ditunjukkan"
+       "teks": "Prototipe rekayasa mendekati bentuk dan ukuran relevan sudah jadi dan dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Persiapan produksi sudah diperiksa atau disetujui mitra produksi"
+       "teks": "Prototipe rekayasa sudah dinilai mitra atau pengguna"
       }
-     ]
+     ],
+     "bukti": "Prototipe rekayasa (engineering model)."
     },
     {
      "kode": "trl.5.u2",
-     "teks": "Penelitian pasar (marketing research) dan penelitian laboratorium untuk memilih proses fabrikasi",
+     "teks": "Pengujian dilakukan pada lingkungan simulasi yang merepresentasikan kondisi nyata.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Penelitian pasar dan penelitian laboratorium untuk memilih proses fabrikasi belum dilakukan"
+       "teks": "Pengujian di lingkungan simulasi belum dilakukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Penelitian pasar dan penelitian laboratorium sudah direncanakan"
+       "teks": "Rancangan pengujian dan kondisi yang ditiru sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Penelitian pasar dan penelitian laboratorium sedang berlangsung"
+       "teks": "Pengujian di lingkungan simulasi sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Salah satu dari penelitian pasar atau penelitian laboratorium sudah selesai"
+       "teks": "Sebagian pengujian sudah selesai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Keduanya selesai dan proses fabrikasi sudah dipilih"
+       "teks": "Pengujian di lingkungan simulasi selesai dan laporannya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Pilihan proses fabrikasi sudah disetujui mitra produksi"
+       "teks": "Hasil pengujian sudah diverifikasi lembaga uji atau mitra"
       }
-     ]
+     ],
+     "bukti": "Laporan uji lingkungan simulasi."
     },
     {
      "kode": "trl.5.u3",
-     "teks": "Prototipe telah dibuat",
+     "teks": "Keandalan dan stabilitas fungsi komponen pada kondisi relevan telah terverifikasi.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Belum ada rencana pembuatan prototipe"
+       "teks": "Keandalan dan stabilitas komponen belum diuji"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Rancangan dan rencana pembuatan prototipe sudah ditetapkan"
+       "teks": "Rencana uji keandalan sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Prototipe sedang dibuat"
+       "teks": "Uji keandalan sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian komponen prototipe sudah jadi"
+       "teks": "Keandalan baru terverifikasi pada sebagian komponen"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Prototipe sudah jadi dan dapat ditunjukkan"
+       "teks": "Keandalan dan stabilitas seluruh komponen terverifikasi dan datanya dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Prototipe sudah diuji atau dipakai oleh mitra atau pengguna"
+       "teks": "Hasil uji keandalan sudah diverifikasi lembaga uji"
       }
-     ]
+     ],
+     "bukti": "Data uji ketahanan/keandalan awal."
     },
     {
      "kode": "trl.5.u4",
-     "teks": "Peralatan dan mesin pendukung telah diujicoba dalam laboratorium",
+     "teks": "Dokumen teknis desain untuk pembuatan prototipe sistem lengkap telah disusun.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Peralatan dan mesin pendukung belum diujicoba"
+       "teks": "Dokumen teknis desain belum disusun"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Ujicoba peralatan dan mesin pendukung sudah direncanakan"
+       "teks": "Daftar dokumen teknis yang dibutuhkan sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Ujicoba sedang berlangsung"
+       "teks": "Dokumen teknis desain sedang disusun"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian peralatan dan mesin sudah diujicoba"
+       "teks": "Sebagian dokumen teknis sudah selesai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh peralatan dan mesin pendukung sudah diujicoba di laboratorium dan hasilnya tercatat"
+       "teks": "Dokumen teknis desain prototipe sistem lengkap sudah selesai"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil ujicoba sudah diverifikasi pihak lain"
+       "teks": "Dokumen teknis sudah diperiksa atau disetujui mitra produksi"
       }
-     ]
-    },
-    {
-     "kode": "trl.5.u5",
-     "teks": "Integrasi sistem selesai dengan akurasi tinggi (high fidelity), siap diuji pada lingkungan nyata/simulasi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Integrasi sistem berakurasi tinggi belum dimulai"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Integrasi sistem berakurasi tinggi sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Integrasi sistem sedang dikerjakan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian subsistem sudah terintegrasi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Integrasi sistem selesai dengan akurasi tinggi dan siap diuji pada lingkungan nyata atau simulasi"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kesiapan uji sudah disetujui mitra atau lembaga uji"
-      }
-     ]
-    },
-    {
-     "kode": "trl.5.u6",
-     "teks": "Akurasi/fidelity sistem prototipe meningkat",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Akurasi prototipe belum diukur"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Cara pengukuran akurasi sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Akurasi sedang diukur"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Peningkatan akurasi baru terjadi pada sebagian parameter"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Peningkatan akurasi terukur dan tercatat dibandingkan versi sebelumnya"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Peningkatan akurasi sudah diverifikasi pihak lain"
-      }
-     ]
-    },
-    {
-     "kode": "trl.5.u7",
-     "teks": "Kondisi laboratorium dimodifikasi sehingga mirip dengan lingkungan yang sesungguhnya",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Kondisi laboratorium belum dimodifikasi"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Kondisi lingkungan sesungguhnya yang akan ditiru sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Kondisi laboratorium sedang dimodifikasi"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian kondisi lingkungan sesungguhnya sudah ditiru"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Kondisi laboratorium sudah dimodifikasi mirip lingkungan sesungguhnya dan dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kesesuaian kondisi laboratorium sudah diakui mitra atau pengguna"
-      }
-     ]
-    },
-    {
-     "kode": "trl.5.u8",
-     "teks": "Proses produksi telah direviu oleh bagian manufaktur",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Belum ada pihak manufaktur yang dilibatkan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Pihak manufaktur yang akan mereviu sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Reviu proses produksi sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Reviu sebagian proses produksi sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Reviu proses produksi selesai dan catatannya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil reviu sudah ditindaklanjuti dan disetujui pihak manufaktur"
-      }
-     ]
+     ],
+     "bukti": "Cetak biru / gambar kerja prototipe."
     }
    ],
    "padanan": [
@@ -2452,219 +1754,151 @@
    "umum": [
     {
      "kode": "trl.6.u1",
-     "teks": "Kondisi lingkungan operasi sesungguhnya telah diketahui",
+     "teks": "Prototipe sistem lengkap (skala mendekati penuh) telah selesai dibangun.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Kondisi lingkungan operasi belum dikaji"
+       "teks": "Belum ada rencana pembuatan prototipe sistem lengkap"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Lokasi atau pengguna sasaran sudah ditentukan"
+       "teks": "Rancangan dan rencana pembuatan prototipe sistem lengkap sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Kondisi lingkungan operasi sedang dikaji (survei atau pengukuran)"
+       "teks": "Prototipe sistem lengkap sedang dibangun"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian kondisi lingkungan operasi sudah diketahui"
+       "teks": "Sebagian subsistem prototipe sudah jadi"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Kondisi lingkungan operasi sesungguhnya sudah diketahui lengkap dan tercatat"
+       "teks": "Prototipe sistem lengkap sudah selesai dibangun dan dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Kondisi lingkungan operasi sudah dikonfirmasi mitra atau pengguna di lokasi"
+       "teks": "Prototipe sistem lengkap sudah diuji atau dipakai mitra atau pengguna"
       }
-     ]
+     ],
+     "bukti": "Unit prototipe fungsional utuh."
     },
     {
      "kode": "trl.6.u2",
-     "teks": "Kebutuhan investasi untuk peralatan dan proses pabrikasi teridentifikasi",
+     "teks": "Demonstrasi prototipe pada lingkungan relevan (uji lapangan terbatas) berhasil dilakukan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Kebutuhan investasi belum dihitung"
+       "teks": "Demonstrasi di lingkungan relevan belum dilakukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Komponen kebutuhan investasi sudah ditentukan"
+       "teks": "Rencana dan lokasi demonstrasi sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Kebutuhan investasi sedang dihitung"
+       "teks": "Persiapan demonstrasi sedang dilakukan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian kebutuhan investasi sudah terhitung"
+       "teks": "Demonstrasi baru berhasil untuk sebagian fungsi"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh kebutuhan investasi peralatan dan proses pabrikasi sudah terhitung"
+       "teks": "Demonstrasi di lingkungan relevan berhasil dan berita acaranya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Perhitungan kebutuhan investasi sudah ditelaah calon investor atau mitra"
+       "teks": "Demonstrasi sudah disaksikan dan diakui mitra atau pengguna"
       }
-     ]
+     ],
+     "bukti": "Berita acara uji coba lapangan."
     },
     {
      "kode": "trl.6.u3",
-     "teks": "Pemodelan dan simulasi untuk kinerja sistem teknologi pada lingkungan operasi",
+     "teks": "Data performa prototipe memenuhi sebagian besar target spesifikasi operasional.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Pemodelan dan simulasi kinerja pada lingkungan operasi belum dibuat"
+       "teks": "Belum ada data performa prototipe"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Rancangan model sudah ditentukan"
+       "teks": "Target spesifikasi operasional sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Model sedang dibuat"
+       "teks": "Data performa sedang dikumpulkan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Model sudah jadi, simulasi belum lengkap"
+       "teks": "Data performa baru memenuhi kurang dari separuh target"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Simulasi kinerja pada lingkungan operasi selesai dan hasilnya dapat ditunjukkan"
+       "teks": "Data performa memenuhi sebagian besar target spesifikasi operasional"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Model dan hasil simulasi sudah diverifikasi pihak lain"
+       "teks": "Performa prototipe sudah diakui mitra atau pengguna"
       }
-     ]
+     ],
+     "bukti": "Laporan hasil evaluasi uji lapangan."
     },
     {
      "kode": "trl.6.u4",
-     "teks": "Bagian manufaktur/pabrikasi menyetujui dan menerima hasil pengujian laboratorium",
+     "teks": "Umpan balik dari pengujian relevan digunakan untuk penyempurnaan desain akhir.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Hasil pengujian laboratorium belum disampaikan kepada pihak manufaktur"
+       "teks": "Belum ada umpan balik dari pengujian"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Pihak manufaktur yang akan menilai sudah ditentukan"
+       "teks": "Cara pengumpulan umpan balik sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Hasil pengujian sedang ditelaah pihak manufaktur"
+       "teks": "Umpan balik sedang dikumpulkan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian hasil pengujian sudah disetujui pihak manufaktur"
+       "teks": "Umpan balik sudah terkumpul, belum dipakai untuk revisi desain"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Persetujuan pihak manufaktur atas hasil pengujian laboratorium dapat ditunjukkan"
+       "teks": "Umpan balik sudah dipakai dan revisi desain tertulis"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Pihak manufaktur menindaklanjuti persetujuan dengan rencana produksi"
+       "teks": "Desain akhir hasil revisi sudah disetujui mitra atau pengguna"
       }
-     ]
-    },
-    {
-     "kode": "trl.6.u5",
-     "teks": "Prototipe telah teruji dengan akurasi/fidelitas laboratorium yang tinggi pada simulasi lingkungan operasional (di luar laboratorium)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Pengujian prototipe di luar laboratorium belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana dan lokasi pengujian di luar laboratorium sudah ditetapkan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Pengujian sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian fungsi prototipe sudah teruji"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh pengujian pada simulasi lingkungan operasional selesai dan datanya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Pengujian sudah disaksikan atau diverifikasi mitra atau lembaga uji"
-      }
-     ]
-    },
-    {
-     "kode": "trl.6.u6",
-     "teks": "Hasil uji membuktikan layak secara teknis (engineering feasibility)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Kelayakan teknis belum dinilai"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Kriteria kelayakan teknis sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Kelayakan teknis sedang dinilai"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian kriteria kelayakan teknis sudah terpenuhi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh kriteria kelayakan teknis terpenuhi dan tercatat"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kelayakan teknis sudah diakui mitra, lembaga uji, atau pemberi dana"
-      }
-     ]
+     ],
+     "bukti": "Dokumen revisi desain prototipe."
     }
    ],
    "padanan": [
@@ -2894,399 +2128,151 @@
    "umum": [
     {
      "kode": "trl.7.u1",
-     "teks": "Peralatan, proses, metode, dan desain teknik telah diidentifikasi",
+     "teks": "Prototipe sistem operasional diuji langsung di lingkungan kerja pengguna nyata.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Peralatan, proses, metode, dan desain teknik belum diidentifikasi"
+       "teks": "Uji di lingkungan kerja pengguna belum dilakukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Identifikasi sudah direncanakan"
+       "teks": "Rencana uji dan pengguna sasaran sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Identifikasi sedang dilakukan"
+       "teks": "Uji di lingkungan kerja pengguna sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian sudah teridentifikasi"
+       "teks": "Sebagian uji sudah selesai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh peralatan, proses, metode, dan desain teknik sudah teridentifikasi dan tercatat"
+       "teks": "Uji operasional di lingkungan kerja pengguna selesai dan laporannya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil identifikasi sudah ditelaah mitra produksi"
+       "teks": "Hasil uji operasional sudah diakui pengguna"
       }
-     ]
+     ],
+     "bukti": "Laporan uji operasional lapangan."
     },
     {
      "kode": "trl.7.u2",
-     "teks": "Proses dan prosedur fabrikasi peralatan mulai diujicobakan",
+     "teks": "Integrasi sistem dengan infrastruktur/alur kerja pengguna berjalan tanpa kendala kritis.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Proses dan prosedur fabrikasi belum diujicobakan"
+       "teks": "Integrasi dengan infrastruktur pengguna belum dicoba"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Ujicoba proses dan prosedur fabrikasi sudah direncanakan"
+       "teks": "Rencana integrasi sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Persiapan ujicoba sedang dilakukan"
+       "teks": "Integrasi sedang dicoba"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian proses sudah diujicobakan"
+       "teks": "Integrasi berjalan, tetapi masih ada kendala kritis"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Ujicoba proses dan prosedur fabrikasi sudah berjalan dan catatannya dapat ditunjukkan"
+       "teks": "Integrasi berjalan tanpa kendala kritis dan catatannya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil ujicoba sudah diverifikasi mitra produksi"
+       "teks": "Sistem sudah dipakai rutin dalam alur kerja pengguna"
       }
-     ]
+     ],
+     "bukti": "Catatan integrasi sistem pengguna."
     },
     {
      "kode": "trl.7.u3",
-     "teks": "Perlengkapan proses dan peralatan uji/inspeksi diujicobakan di dalam lingkungan produksi",
+     "teks": "Prosedur operasi standar (SOP) penggunaan dan pemeliharaan sistem telah disusun.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Perlengkapan proses dan peralatan uji belum diujicobakan di lingkungan produksi"
+       "teks": "SOP penggunaan dan pemeliharaan belum disusun"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Ujicoba di lingkungan produksi sudah direncanakan"
+       "teks": "Daftar SOP yang dibutuhkan sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Persiapan ujicoba di lingkungan produksi sedang dilakukan"
+       "teks": "SOP sedang disusun"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian perlengkapan dan peralatan uji sudah diujicobakan"
+       "teks": "Draf SOP sudah ada"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh perlengkapan proses dan peralatan uji sudah diujicobakan di lingkungan produksi"
+       "teks": "SOP penggunaan dan pemeliharaan sudah lengkap"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil ujicoba sudah diverifikasi mitra produksi"
+       "teks": "SOP sudah dipakai atau disahkan pengguna"
       }
-     ]
+     ],
+     "bukti": "Buku manual / SOP operasional."
     },
     {
      "kode": "trl.7.u4",
-     "teks": "Draf gambar desain telah lengkap",
+     "teks": "Kinerja keandalan, keamanan, dan keselamatan pada kondisi nyata telah teruji.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Gambar desain belum dibuat"
+       "teks": "Keandalan, keamanan, dan keselamatan belum diuji"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Daftar gambar desain yang dibutuhkan sudah ditentukan"
+       "teks": "Rencana uji sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Gambar desain sedang dibuat"
+       "teks": "Uji sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian gambar desain sudah selesai"
+       "teks": "Baru sebagian aspek yang teruji"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Draf gambar desain sudah lengkap"
+       "teks": "Keandalan, keamanan, dan keselamatan pada kondisi nyata sudah teruji dan laporannya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Gambar desain sudah diperiksa atau disetujui mitra produksi"
+       "teks": "Hasil uji sudah diverifikasi lembaga uji"
       }
-     ]
-    },
-    {
-     "kode": "trl.7.u5",
-     "teks": "Peralatan, proses, metode, dan desain teknik telah dikembangkan dan mulai diujicobakan",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Peralatan, proses, metode, dan desain teknik belum dikembangkan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Pengembangan sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Pengembangan sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian sudah dikembangkan, ujicoba belum dimulai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruhnya sudah dikembangkan dan ujicobanya sudah dimulai"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil ujicoba sudah diverifikasi mitra produksi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.7.u6",
-     "teks": "Perhitungan perkiraan biaya telah divalidasi (design to cost)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Perkiraan biaya belum dihitung"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Komponen biaya sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Perkiraan biaya sedang dihitung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Perkiraan biaya sudah ada, belum divalidasi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Perkiraan biaya sudah divalidasi dengan data harga nyata"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil validasi biaya sudah disetujui mitra produksi atau calon investor"
-      }
-     ]
-    },
-    {
-     "kode": "trl.7.u7",
-     "teks": "Proses fabrikasi secara umum telah dipahami dengan baik",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Proses fabrikasi belum dipelajari"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Pembelajaran proses fabrikasi sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Proses fabrikasi sedang dipelajari"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian tahap proses fabrikasi sudah dipahami"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh tahap proses fabrikasi sudah terdokumentasi dan dapat dijalankan tim"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Mitra produksi dapat menjalankan proses fabrikasi berdasarkan dokumentasi tim"
-      }
-     ]
-    },
-    {
-     "kode": "trl.7.u8",
-     "teks": "Hampir semua fungsi dapat berjalan dalam lingkungan/kondisi operasi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Fungsi sistem belum diuji dalam kondisi operasi"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Pengujian dalam kondisi operasi sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Pengujian sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian fungsi sudah berjalan dalam kondisi operasi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Hampir semua fungsi sudah berjalan dalam kondisi operasi dan datanya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kinerja fungsi dalam kondisi operasi sudah diakui pengguna"
-      }
-     ]
-    },
-    {
-     "kode": "trl.7.u9",
-     "teks": "Prototipe lengkap telah didemonstrasikan pada simulasi lingkungan operasional",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Demonstrasi prototipe lengkap belum direncanakan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana demonstrasi prototipe lengkap sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Persiapan demonstrasi sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian fungsi prototipe sudah didemonstrasikan"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Prototipe lengkap sudah didemonstrasikan pada simulasi lingkungan operasional dan terdokumentasi"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Demonstrasi sudah disaksikan mitra atau pengguna"
-      }
-     ]
-    },
-    {
-     "kode": "trl.7.u10",
-     "teks": "Prototipe sistem telah teruji pada uji coba lapangan",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Uji coba lapangan belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana dan lokasi uji coba lapangan sudah ditetapkan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Uji coba lapangan sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian uji coba lapangan sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Uji coba lapangan selesai dan datanya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil uji coba lapangan sudah diakui mitra atau pengguna di lapangan"
-      }
-     ]
-    },
-    {
-     "kode": "trl.7.u11",
-     "teks": "Siap untuk produksi awal (Low Rate Initial Production, LRIP)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Kesiapan produksi awal belum dikaji"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Syarat produksi awal sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Persiapan produksi awal sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian syarat produksi awal sudah terpenuhi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh syarat produksi awal sudah terpenuhi"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Mitra produksi sudah menyatakan siap atau sudah memesan produksi awal"
-      }
-     ]
+     ],
+     "bukti": "Laporan uji keselamatan operasional."
     }
    ],
    "padanan": [
@@ -3496,327 +2482,151 @@
    "umum": [
     {
      "kode": "trl.8.u1",
-     "teks": "Bentuk, kesesuaian, dan fungsi komponen kompatibel dengan sistem operasi",
+     "teks": "Sistem teknologi akhir telah selesai diproduksi sesuai standar kualitas komersial.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Kompatibilitas komponen belum diperiksa"
+       "teks": "Produk akhir belum diproduksi"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Kriteria kompatibilitas sudah ditentukan"
+       "teks": "Standar kualitas komersial sudah ditetapkan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Kompatibilitas sedang diperiksa"
+       "teks": "Produksi produk akhir sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian komponen sudah terbukti kompatibel"
+       "teks": "Sebagian produk akhir sudah memenuhi standar"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Bentuk, kesesuaian, dan fungsi seluruh komponen terbukti kompatibel dan datanya dapat ditunjukkan"
+       "teks": "Produk akhir sudah diproduksi sesuai standar kualitas komersial"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Kompatibilitas sudah diverifikasi pengguna atau lembaga uji"
+       "teks": "Mutu produk akhir sudah diakui lembaga atau pembeli"
       }
-     ]
+     ],
+     "bukti": "Dokumen produk akhir terstandar."
     },
     {
      "kode": "trl.8.u2",
-     "teks": "Mesin dan peralatan telah diuji dalam lingkungan produksi",
+     "teks": "Seluruh pengujian kualifikasi, sertifikasi mutu, dan izin regulasi/edar telah lulus.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Mesin dan peralatan belum diuji di lingkungan produksi"
+       "teks": "Pengujian kualifikasi, sertifikasi, dan izin belum diajukan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Pengujian di lingkungan produksi sudah direncanakan"
+       "teks": "Jenis sertifikasi, izin, dan persyaratannya sudah diketahui"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Pengujian sedang berlangsung"
+       "teks": "Pengujian atau pengajuan sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian mesin dan peralatan sudah diuji"
+       "teks": "Sebagian pengujian, sertifikasi, atau izin sudah lulus"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh mesin dan peralatan sudah diuji di lingkungan produksi dan hasilnya tercatat"
+       "teks": "Seluruh pengujian kualifikasi, sertifikasi mutu, dan izin sudah lulus"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil pengujian sudah diverifikasi mitra produksi"
+       "teks": "Sertifikasi dan izin berlaku untuk seluruh varian dan pasar sasaran"
       }
-     ]
+     ],
+     "bukti": "Sertifikat SNI / izin edar resmi."
     },
     {
      "kode": "trl.8.u3",
-     "teks": "Diagram akhir selesai dibuat",
+     "teks": "Proses manufaktur/produksi telah tervalidasi menghasilkan produk secara konsisten.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Diagram akhir belum dibuat"
+       "teks": "Proses produksi belum divalidasi"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Daftar diagram akhir yang dibutuhkan sudah ditentukan"
+       "teks": "Rencana validasi proses produksi sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Diagram akhir sedang dibuat"
+       "teks": "Validasi proses produksi sedang berlangsung"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian diagram akhir sudah selesai"
+       "teks": "Produksi berjalan, tetapi hasilnya belum konsisten"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Seluruh diagram akhir sudah selesai"
+       "teks": "Proses produksi tervalidasi menghasilkan produk secara konsisten dan laporannya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Diagram akhir sudah disetujui mitra produksi"
+       "teks": "Validasi proses produksi sudah diakui mitra atau lembaga"
       }
-     ]
+     ],
+     "bukti": "Laporan validasi lini produksi."
     },
     {
      "kode": "trl.8.u4",
-     "teks": "Proses fabrikasi diujicobakan pada skala percontohan (pilot line atau LRIP)",
+     "teks": "Dokumentasi teknis, panduan pengguna, dan dukungan purnajual lengkap tersedia.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Proses fabrikasi skala percontohan belum diujicobakan"
+       "teks": "Dokumentasi produk belum disusun"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Ujicoba skala percontohan sudah direncanakan"
+       "teks": "Daftar dokumentasi yang dibutuhkan sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Persiapan ujicoba skala percontohan sedang dilakukan"
+       "teks": "Dokumentasi sedang disusun"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian proses sudah diujicobakan pada skala percontohan"
+       "teks": "Sebagian dokumentasi sudah selesai"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Proses fabrikasi sudah diujicobakan pada skala percontohan dan catatannya dapat ditunjukkan"
+       "teks": "Dokumentasi teknis, panduan pengguna, dan dukungan purnajual sudah lengkap"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil ujicoba skala percontohan sudah diverifikasi mitra produksi"
+       "teks": "Dokumentasi dan dukungan purnajual sudah dipakai pelanggan"
       }
-     ]
-    },
-    {
-     "kode": "trl.8.u5",
-     "teks": "Uji proses fabrikasi menunjukkan hasil dan tingkat produktivitas yang dapat diterima",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Proses fabrikasi belum diuji"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Target hasil dan produktivitas sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Uji proses fabrikasi sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian target hasil dan produktivitas sudah tercapai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh target hasil dan produktivitas tercapai dan datanya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil dan produktivitas sudah diterima mitra produksi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.8.u6",
-     "teks": "Uji seluruh fungsi dilakukan dalam simulasi lingkungan operasi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Uji seluruh fungsi belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Uji seluruh fungsi sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Uji seluruh fungsi sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian fungsi sudah diuji dalam simulasi lingkungan operasi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh fungsi sudah diuji dalam simulasi lingkungan operasi dan hasilnya tercatat"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Hasil uji sudah diverifikasi pengguna atau lembaga uji"
-      }
-     ]
-    },
-    {
-     "kode": "trl.8.u7",
-     "teks": "Semua bahan/material dan peralatan tersedia untuk digunakan dalam produksi",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Bahan dan peralatan produksi belum diidentifikasi"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Daftar bahan dan peralatan produksi sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Pengadaan bahan dan peralatan sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian bahan dan peralatan sudah tersedia"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Semua bahan dan peralatan produksi sudah tersedia"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Pasokan bahan dan peralatan sudah dijamin dengan kontrak pemasok"
-      }
-     ]
-    },
-    {
-     "kode": "trl.8.u8",
-     "teks": "Sistem memenuhi kualifikasi melalui uji dan evaluasi (DT&E selesai)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Uji dan evaluasi kualifikasi belum dilakukan"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Rencana uji dan evaluasi kualifikasi sudah disusun"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Uji dan evaluasi sedang berlangsung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian uji dan evaluasi sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Uji dan evaluasi selesai dan sistem memenuhi kualifikasi"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Kualifikasi sistem sudah diakui lembaga uji atau lembaga sertifikasi"
-      }
-     ]
-    },
-    {
-     "kode": "trl.8.u9",
-     "teks": "Siap untuk produksi skala penuh (kapasitas penuh)",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Kesiapan produksi skala penuh belum dikaji"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Syarat produksi skala penuh sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Persiapan produksi skala penuh sedang dilakukan"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian syarat produksi skala penuh sudah terpenuhi"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Seluruh syarat produksi skala penuh sudah terpenuhi"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Mitra produksi atau pembeli sudah memesan produksi skala penuh"
-      }
-     ]
+     ],
+     "bukti": "Paket dokumentasi produk komersial."
     }
    ],
    "padanan": [
@@ -3949,281 +2759,151 @@
    "umum": [
     {
      "kode": "trl.9.u1",
-     "teks": "Konsep operasional telah benar-benar dapat diterapkan",
+     "teks": "Sistem teknologi telah diproduksi dan dioperasikan secara penuh di pasar komersial.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Konsep operasional belum disusun"
+       "teks": "Produk belum dipasarkan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Garis besar konsep operasional sudah ditentukan"
+       "teks": "Rencana pemasaran dan operasi komersial sudah disusun"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Konsep operasional sedang diterapkan secara terbatas"
+       "teks": "Persiapan operasi komersial sedang dilakukan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Konsep operasional sudah diterapkan pada sebagian kegiatan"
+       "teks": "Produk sudah beroperasi di pasar secara terbatas"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Konsep operasional sudah diterapkan penuh dan catatan operasinya dapat ditunjukkan"
+       "teks": "Produk sudah diproduksi dan dioperasikan penuh di pasar dan bukti distribusinya ada"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Konsep operasional sudah dijalankan pengguna atau mitra secara mandiri"
+       "teks": "Produk sudah meluas di pasar sasaran"
       }
-     ]
+     ],
+     "bukti": "Bukti distribusi & operasi komersial."
     },
     {
      "kode": "trl.9.u2",
-     "teks": "Perkiraan investasi teknologi sudah dibuat",
+     "teks": "Kinerja produk di lapangan terbukti stabil dan memenuhi kepuasan pengguna luas.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Perkiraan investasi teknologi belum dibuat"
+       "teks": "Kinerja lapangan dan kepuasan pengguna belum diukur"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Komponen investasi sudah ditentukan"
+       "teks": "Cara pengukuran kinerja dan kepuasan sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Perkiraan investasi sedang dihitung"
+       "teks": "Kinerja dan kepuasan sedang diukur"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian perkiraan investasi sudah selesai"
+       "teks": "Kinerja belum stabil atau kepuasan baru pada sebagian pengguna"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Perkiraan investasi teknologi sudah selesai"
+       "teks": "Kinerja lapangan stabil dan pengguna luas puas, dan datanya dapat ditunjukkan"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Perkiraan investasi sudah ditelaah investor atau mitra"
+       "teks": "Kinerja dan kepuasan sudah dinilai pihak independen"
       }
-     ]
+     ],
+     "bukti": "Laporan kepuasan & garansi lapangan."
     },
     {
      "kode": "trl.9.u3",
-     "teks": "Tidak ada perubahan desain yang signifikan",
+     "teks": "Rantai pasok, produksi massal, dan layanan purnajual berjalan berkelanjutan.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Desain masih sering berubah secara signifikan"
+       "teks": "Rantai pasok, produksi massal, dan purnajual belum berjalan"
       },
       {
        "huruf": "b",
-       "capaian": 40,
-       "teks": "Perubahan desain yang signifikan masih terjadi, tetapi makin jarang"
+       "capaian": 20,
+       "teks": "Rencana rantai pasok, produksi massal, dan purnajual sudah disusun"
       },
       {
        "huruf": "c",
-       "capaian": 80,
-       "teks": "Tidak ada perubahan desain yang signifikan selama periode operasi terakhir, dan hal ini tercatat"
+       "capaian": 40,
+       "teks": "Persiapan sedang dilakukan"
       },
       {
        "huruf": "d",
+       "capaian": 60,
+       "teks": "Sebagian dari ketiganya sudah berjalan"
+      },
+      {
+       "huruf": "e",
+       "capaian": 80,
+       "teks": "Rantai pasok, produksi massal, dan purnajual berjalan berkelanjutan dan laporannya ada"
+      },
+      {
+       "huruf": "f",
        "capaian": 100,
-       "teks": "Desain sudah dibekukan dan disetujui mitra produksi atau pengguna"
+       "teks": "Ketiganya sudah terikat kontrak jangka panjang"
       }
-     ]
+     ],
+     "bukti": "Laporan operasional bisnis rutin."
     },
     {
      "kode": "trl.9.u4",
-     "teks": "Teknologi telah teruji pada kondisi sebenarnya",
+     "teks": "Data operasional jangka panjang digunakan untuk peningkatan generasi berikutnya.",
      "pilihan": [
       {
        "huruf": "a",
        "capaian": 0,
-       "teks": "Teknologi belum diuji pada kondisi sebenarnya"
+       "teks": "Data operasional jangka panjang belum dikumpulkan"
       },
       {
        "huruf": "b",
        "capaian": 20,
-       "teks": "Pengujian pada kondisi sebenarnya sudah direncanakan"
+       "teks": "Cara pengumpulan data operasional sudah ditentukan"
       },
       {
        "huruf": "c",
        "capaian": 40,
-       "teks": "Pengujian pada kondisi sebenarnya sedang berlangsung"
+       "teks": "Data operasional sedang dikumpulkan"
       },
       {
        "huruf": "d",
        "capaian": 60,
-       "teks": "Sebagian pengujian pada kondisi sebenarnya sudah selesai"
+       "teks": "Data sudah terkumpul, belum dipakai untuk pengembangan"
       },
       {
        "huruf": "e",
        "capaian": 80,
-       "teks": "Teknologi sudah teruji pada kondisi sebenarnya dan datanya dapat ditunjukkan"
+       "teks": "Data operasional sudah dipakai dalam rencana generasi berikutnya"
       },
       {
        "huruf": "f",
        "capaian": 100,
-       "teks": "Hasil pengujian sudah diakui pengguna atau lembaga uji"
+       "teks": "Generasi berikutnya sudah dikembangkan berdasarkan data itu"
       }
-     ]
-    },
-    {
-     "kode": "trl.9.u5",
-     "teks": "Produktivitas pada tingkat stabil",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Produktivitas belum diukur"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Target produktivitas sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Produktivitas sedang diukur"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Produktivitas sudah diukur, tetapi belum stabil"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Produktivitas stabil selama periode pengukuran dan datanya dapat ditunjukkan"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Produktivitas yang stabil sudah diakui mitra atau pelanggan"
-      }
-     ]
-    },
-    {
-     "kode": "trl.9.u6",
-     "teks": "Semua dokumentasi telah lengkap",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Dokumentasi belum disusun"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Daftar dokumen yang dibutuhkan sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Dokumentasi sedang disusun"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian dokumentasi sudah selesai"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Semua dokumentasi sudah lengkap"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Dokumentasi sudah diperiksa atau dipakai mitra atau pengguna"
-      }
-     ]
-    },
-    {
-     "kode": "trl.9.u7",
-     "teks": "Estimasi harga produksi dibandingkan kompetitor",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Estimasi harga produksi belum dibuat"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Kompetitor pembanding sudah ditentukan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Estimasi harga produksi sedang dihitung"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Estimasi harga produksi sudah ada, belum dibandingkan dengan kompetitor"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Estimasi harga produksi sudah dibandingkan dengan kompetitor"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Perbandingan harga sudah ditelaah mitra atau dibuktikan di pasar"
-      }
-     ]
-    },
-    {
-     "kode": "trl.9.u8",
-     "teks": "Teknologi kompetitor diketahui",
-     "pilihan": [
-      {
-       "huruf": "a",
-       "capaian": 0,
-       "teks": "Teknologi kompetitor belum ditelusuri"
-      },
-      {
-       "huruf": "b",
-       "capaian": 20,
-       "teks": "Penelusuran teknologi kompetitor sudah direncanakan"
-      },
-      {
-       "huruf": "c",
-       "capaian": 40,
-       "teks": "Teknologi kompetitor sedang ditelusuri"
-      },
-      {
-       "huruf": "d",
-       "capaian": 60,
-       "teks": "Sebagian teknologi kompetitor sudah diketahui"
-      },
-      {
-       "huruf": "e",
-       "capaian": 80,
-       "teks": "Daftar dan perbandingan teknologi kompetitor sudah lengkap"
-      },
-      {
-       "huruf": "f",
-       "capaian": 100,
-       "teks": "Perbandingan teknologi kompetitor sudah ditelaah mitra atau dipakai dalam strategi pemasaran"
-      }
-     ]
+     ],
+     "bukti": "Laporan evaluasi siklus produk."
     }
    ],
    "padanan": [
@@ -7060,6 +5740,1411 @@
    ]
   }
  ],
+ "katsinov": {
+  "syarat_trl": 7,
+  "ambang": 80,
+  "kelompok": [
+   "1–2",
+   "2–3",
+   "3–4",
+   "4–5"
+  ],
+  "aspek": [
+   {
+    "kode": "kat.teknologi",
+    "nama": "Teknologi",
+    "butir": [
+     {
+      "kode": "kat.teknologi.1",
+      "teks": "Prinsip dasar dan konsep teknologi telah diformulasikan serta dibuktikan secara analitis/eksperimental.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Prinsip dasar dan konsep teknologi belum diformulasikan"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Formulasi prinsip dasar dan konsep sudah direncanakan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Prinsip dasar dan konsep sedang diformulasikan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Prinsip dasar dan konsep sudah diformulasikan, belum dibuktikan"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Prinsip dasar dan konsep sudah diformulasikan dan dibuktikan secara analitis atau eksperimental"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Pembuktian sudah ditelaah pakar atau dimuat dalam publikasi"
+       }
+      ],
+      "kode_sumber": "TEK-01",
+      "kelompok": "1–2",
+      "bukti": "Laporan riset dasar & dokumen desain konsep."
+     },
+     {
+      "kode": "kat.teknologi.2",
+      "teks": "Prototipe sistem telah dibangun dan diuji coba pada lingkungan operasional yang relevan (TKT 6–7).",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Prototipe sistem belum dibangun"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Rancangan prototipe sistem sudah ditetapkan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Prototipe sistem sedang dibangun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Prototipe sudah jadi, belum diuji di lingkungan operasional relevan"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Prototipe sudah dibangun dan diuji di lingkungan operasional relevan, dan datanya ada"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Uji prototipe sudah disaksikan atau diakui mitra atau pengguna"
+       }
+      ],
+      "kode_sumber": "TEK-02",
+      "kelompok": "2–3",
+      "bukti": "Berita acara uji coba prototipe & data hasil uji."
+     },
+     {
+      "kode": "kat.teknologi.3",
+      "teks": "Spesifikasi teknis produk akhir, standar mutu, dan kebutuhan sertifikasi/izin edar telah terpenuhi.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Spesifikasi teknis, standar mutu, dan kebutuhan sertifikasi belum ditetapkan"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Spesifikasi, standar, dan kebutuhan sertifikasi sudah ditetapkan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Pemenuhannya sedang dikerjakan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Sebagian sudah terpenuhi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Spesifikasi teknis, standar mutu, dan kebutuhan sertifikasi atau izin edar sudah terpenuhi"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Sertifikat atau izin edar sudah terbit"
+       }
+      ],
+      "kode_sumber": "TEK-03",
+      "kelompok": "3–4",
+      "bukti": "Dokumen spesifikasi teknis & berkas pengajuan sertifikasi."
+     },
+     {
+      "kode": "kat.teknologi.4",
+      "teks": "Perlindungan Kekayaan Intelektual (Paten, Hak Cipta, Desain Industri, atau Merek) telah didaftarkan.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Kekayaan intelektual belum ditelusuri"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Jenis HKI yang akan didaftarkan sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Berkas pendaftaran HKI sedang disiapkan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Sebagian berkas pendaftaran sudah siap"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "HKI sudah didaftarkan dan tanda terimanya ada"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Sertifikat HKI sudah terbit"
+       }
+      ],
+      "kode_sumber": "TEK-04",
+      "kelompok": "3–4",
+      "bukti": "Sertifikat/bukti tanda terima pendaftaran HKI."
+     }
+    ]
+   },
+   {
+    "kode": "kat.pasar",
+    "nama": "Pasar",
+    "butir": [
+     {
+      "kode": "kat.pasar.1",
+      "teks": "Kebutuhan pasar, segmen pelanggan sasaran, dan keunggulan kompetitif produk telah teridentifikasi.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Kebutuhan pasar belum dikaji"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Kajian kebutuhan pasar sudah direncanakan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Kajian pasar sedang dikerjakan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Sebagian dari kebutuhan pasar, segmen, atau keunggulan kompetitif sudah teridentifikasi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Kebutuhan pasar, segmen pelanggan, dan keunggulan kompetitif sudah teridentifikasi tertulis"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Hasil identifikasi sudah dikonfirmasi data pasar atau calon pelanggan"
+       }
+      ],
+      "kode_sumber": "PSR-01",
+      "kelompok": "1–2",
+      "bukti": "Dokumen riset pasar & analisis kompetitor."
+     },
+     {
+      "kode": "kat.pasar.2",
+      "teks": "Uji coba produk dengan calon pengguna awal (early adopters) menghasilkan umpan balik positif.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Uji coba dengan pengguna awal belum dilakukan"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Pengguna awal dan jadwal uji coba sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Uji coba sedang berlangsung"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Umpan balik sudah terkumpul, tetapi belum positif atau belum dianalisis"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Uji coba menghasilkan umpan balik positif yang tercatat"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Pengguna awal menyatakan akan membeli atau memakai produk"
+       }
+      ],
+      "kode_sumber": "PSR-02",
+      "kelompok": "2–3",
+      "bukti": "Kuesioner kepuasan uji coba & testimoni pengguna."
+     },
+     {
+      "kode": "kat.pasar.3",
+      "teks": "Strategi pemasaran, saluran distribusi, dan penetapan harga jual produk telah divalidasi.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Strategi pemasaran, saluran distribusi, dan harga belum disusun"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Garis besar strategi sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Strategi sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Strategi sudah disusun, belum divalidasi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Strategi pemasaran, saluran distribusi, dan harga jual sudah divalidasi"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Strategi sudah terbukti lewat penjualan"
+       }
+      ],
+      "kode_sumber": "PSR-03",
+      "kelompok": "3–4",
+      "bukti": "Rencana pemasaran (marketing plan) & survei harga."
+     },
+     {
+      "kode": "kat.pasar.4",
+      "teks": "Terdapat komitmen pembelian awal (Letter of Intent / Pre-Order) atau transaksi penjualan perdana.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Belum ada calon pembeli yang dihubungi"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Daftar calon pembeli sudah disusun"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Penawaran kepada calon pembeli sedang dilakukan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Ada minat pembelian secara lisan"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Ada LoI, pre-order, atau transaksi penjualan perdana"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Sudah ada transaksi penjualan berulang"
+       }
+      ],
+      "kode_sumber": "PSR-04",
+      "kelompok": "4–5",
+      "bukti": "Dokumen LoI / Purchase Order / invoice penjualan."
+     }
+    ]
+   },
+   {
+    "kode": "kat.organisasi",
+    "nama": "Organisasi",
+    "butir": [
+     {
+      "kode": "kat.organisasi.1",
+      "teks": "Tim pengembang inovasi memiliki kompetensi teknis dan manajerial yang sesuai dengan kebutuhan proyek.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Kompetensi tim belum dipetakan"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Kompetensi yang dibutuhkan sudah ditetapkan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Tim sedang dibentuk"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Sebagian kompetensi teknis dan manajerial sudah terpenuhi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Kompetensi teknis dan manajerial tim sesuai kebutuhan proyek, dan SK atau CV ada"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Tim sudah ditetapkan secara resmi oleh institusi"
+       }
+      ],
+      "kode_sumber": "ORG-01",
+      "kelompok": "1–2",
+      "bukti": "SK Tim / CV anggota tim pengembang."
+     },
+     {
+      "kode": "kat.organisasi.2",
+      "teks": "Pembagian peran, tanggung jawab, dan struktur tata kelola pengelolaan inovasi berjalan efektif.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Pembagian peran dan tata kelola belum dirancang"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Pembagian peran dan tata kelola sudah dirancang"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Tata kelola mulai dijalankan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Tata kelola baru berjalan sebagian"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Pembagian peran dan tata kelola berjalan efektif, dan struktur serta uraian tugasnya ada"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Tata kelola sudah dievaluasi atau diakui institusi"
+       }
+      ],
+      "kode_sumber": "ORG-02",
+      "kelompok": "2–3",
+      "bukti": "Struktur organisasi tim & uraian tugas (job description)."
+     },
+     {
+      "kode": "kat.organisasi.3",
+      "teks": "Tersedia unit/fungsi khusus yang menangani komersialisasi, pemasaran, dan layanan purnajual.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Unit komersialisasi belum ada"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Bentuk unit komersialisasi sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Unit komersialisasi sedang dibentuk"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Unit sudah ada, tetapi baru menjalankan sebagian fungsi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Unit yang menangani komersialisasi, pemasaran, dan purnajual sudah tersedia"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Unit sudah beroperasi dengan anggaran sendiri"
+       }
+      ],
+      "kode_sumber": "ORG-03",
+      "kelompok": "3–4",
+      "bukti": "Dokumen struktur unit bisnis / inkubator."
+     },
+     {
+      "kode": "kat.organisasi.4",
+      "teks": "Sistem manajemen mutu dan SOP operasional bisnis telah diterapkan secara konsisten.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Sistem manajemen mutu dan SOP belum disusun"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Daftar SOP dan sistem mutu yang dibutuhkan sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "SOP dan sistem mutu sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "SOP baru diterapkan sebagian atau belum konsisten"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Sistem manajemen mutu dan SOP sudah diterapkan secara konsisten"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Sistem mutu sudah tersertifikasi atau diaudit pihak luar"
+       }
+      ],
+      "kode_sumber": "ORG-04",
+      "kelompok": "4–5",
+      "bukti": "Dokumen SOP operasional & standar mutu."
+     }
+    ]
+   },
+   {
+    "kode": "kat.kemitraan",
+    "nama": "Kemitraan",
+    "butir": [
+     {
+      "kode": "kat.kemitraan.1",
+      "teks": "Pemetaan calon mitra strategis (pemasok bahan baku, manufaktur, dan distributor) telah dilakukan.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Calon mitra strategis belum dipetakan"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Jenis mitra yang dibutuhkan sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Pemetaan calon mitra sedang dilakukan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Sebagian calon mitra sudah dipetakan"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Pemetaan calon mitra strategis lengkap dan penjajakan awal sudah dilakukan"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Calon mitra sudah menyatakan minat secara tertulis"
+       }
+      ],
+      "kode_sumber": "MTR-01",
+      "kelompok": "1–2",
+      "bukti": "Daftar calon mitra & hasil penjajakan awal."
+     },
+     {
+      "kode": "kat.kemitraan.2",
+      "teks": "Terdapat kesepahaman awal (MoU) dengan mitra industri atau pengguna potensial untuk uji coba.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Belum ada mitra untuk uji coba"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Mitra untuk uji coba sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Kesepahaman sedang dibahas"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Draf MoU sudah ada"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "MoU dengan mitra sudah ditandatangani"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "MoU sudah dijalankan dalam uji coba"
+       }
+      ],
+      "kode_sumber": "MTR-02",
+      "kelompok": "2–3",
+      "bukti": "Dokumen MoU kerja sama."
+     },
+     {
+      "kode": "kat.kemitraan.3",
+      "teks": "Perjanjian kerja sama komersial (PKS / lisensi / distribusi) telah disepakati bersama mitra.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Belum ada mitra komersial"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Mitra komersial sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Perjanjian komersial sedang dibahas"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Draf perjanjian sudah ada"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Perjanjian kerja sama komersial (PKS, lisensi, atau distribusi) sudah disepakati"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Perjanjian komersial sudah dijalankan"
+       }
+      ],
+      "kode_sumber": "MTR-03",
+      "kelompok": "3–4",
+      "bukti": "Dokumen Perjanjian Kerja Sama (PKS)."
+     },
+     {
+      "kode": "kat.kemitraan.4",
+      "teks": "Rantai pasok dengan mitra berjalan stabil untuk mendukung pemenuhan permintaan pasar.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Rantai pasok dengan mitra belum ada"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Rancangan rantai pasok sudah disusun"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Pasokan sedang diujicobakan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Rantai pasok berjalan, tetapi belum stabil"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Rantai pasok dengan mitra berjalan stabil, dan kontrak serta evaluasinya ada"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Rantai pasok terikat kontrak jangka panjang atau sudah diperluas"
+       }
+      ],
+      "kode_sumber": "MTR-04",
+      "kelompok": "4–5",
+      "bukti": "Kontrak pasokan & laporan evaluasi mitra."
+     }
+    ]
+   },
+   {
+    "kode": "kat.risiko",
+    "nama": "Risiko",
+    "butir": [
+     {
+      "kode": "kat.risiko.1",
+      "teks": "Identifikasi risiko teknis, pasar, regulasi, dan finansial telah didokumentasikan secara sistematis.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Risiko belum diidentifikasi"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Identifikasi risiko sudah direncanakan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Identifikasi risiko sedang dilakukan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Baru sebagian jenis risiko yang terdokumentasi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Risiko teknis, pasar, regulasi, dan finansial sudah terdokumentasi sistematis"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Dokumen risiko sudah ditelaah pakar atau mitra"
+       }
+      ],
+      "kode_sumber": "RSK-01",
+      "kelompok": "1–2",
+      "bukti": "Matriks identifikasi risiko inovasi."
+     },
+     {
+      "kode": "kat.risiko.2",
+      "teks": "Rencana mitigasi risiko utama telah disusun dan diuji efektivitasnya selama tahap prototipe.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Rencana mitigasi belum ada"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Penyusunan rencana mitigasi sudah direncanakan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Rencana mitigasi sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Rencana mitigasi sudah disusun, belum diuji"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Rencana mitigasi sudah disusun dan diuji efektivitasnya selama tahap prototipe"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Efektivitas mitigasi sudah diakui mitra atau pakar"
+       }
+      ],
+      "kode_sumber": "RSK-02",
+      "kelompok": "2–3",
+      "bukti": "Dokumen rencana mitigasi risiko."
+     },
+     {
+      "kode": "kat.risiko.3",
+      "teks": "Aspek keselamatan pengguna, dampak lingkungan, dan kepatuhan hukum telah dipastikan aman.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Aspek keselamatan, lingkungan, dan hukum belum dikaji"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Persyaratan keselamatan, lingkungan, dan hukum sudah diketahui"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Pengujian atau kajian sedang berlangsung"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Baru sebagian aspek yang dipastikan aman"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Keselamatan, dampak lingkungan, dan kepatuhan hukum sudah dipastikan aman, dan dokumennya ada"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Kepatuhan sudah diverifikasi lembaga berwenang"
+       }
+      ],
+      "kode_sumber": "RSK-03",
+      "kelompok": "3–4",
+      "bukti": "Dokumen uji keselamatan / kepatuhan regulasi."
+     },
+     {
+      "kode": "kat.risiko.4",
+      "teks": "Mekanisme pemantauan risiko berkelanjutan dan rencana kontingensi siap dijalankan saat komersialisasi.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Pemantauan risiko dan rencana kontingensi belum ada"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Mekanisme pemantauan sudah dirancang"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Mekanisme dan rencana kontingensi sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Sebagian mekanisme sudah siap"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Pemantauan risiko berkelanjutan dan rencana kontingensi siap dijalankan"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Pemantauan sudah dijalankan dan diaudit berkala"
+       }
+      ],
+      "kode_sumber": "RSK-04",
+      "kelompok": "4–5",
+      "bukti": "Laporan audit risiko berkala."
+     }
+    ]
+   },
+   {
+    "kode": "kat.manufaktur",
+    "nama": "Manufaktur",
+    "butir": [
+     {
+      "kode": "kat.manufaktur.1",
+      "teks": "Desain produk telah mempertimbangkan kemudahan proses produksi (Design for Manufacturing).",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Kemudahan produksi belum dipertimbangkan dalam desain"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Kriteria kemudahan produksi sudah ditetapkan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Desain sedang ditinjau terhadap kriteria itu"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Sebagian desain sudah memenuhi kriteria"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Desain produk sudah mempertimbangkan kemudahan produksi, dan gambar teknisnya ada"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Desain sudah disetujui mitra produksi"
+       }
+      ],
+      "kode_sumber": "MNF-01",
+      "kelompok": "1–2",
+      "bukti": "Gambar teknik / cetak biru desain produksi."
+     },
+     {
+      "kode": "kat.manufaktur.2",
+      "teks": "Proses produksi skala laboratorium/terbatas berhasil dilakukan dengan kualitas konsisten.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Produksi skala terbatas belum dilakukan"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Rencana produksi skala terbatas sudah disusun"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Produksi skala terbatas sedang berlangsung"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Produksi berjalan, tetapi kualitasnya belum konsisten"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Produksi skala laboratorium atau terbatas berhasil dengan kualitas konsisten"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Kualitas hasil produksi sudah diakui mitra atau lembaga uji"
+       }
+      ],
+      "kode_sumber": "MNF-02",
+      "kelompok": "2–3",
+      "bukti": "Laporan hasil produksi batch awal."
+     },
+     {
+      "kode": "kat.manufaktur.3",
+      "teks": "Kapasitas fasilitas produksi, ketersediaan peralatan, dan kalkulasi Harga Pokok Produksi (HPP) tervalidasi.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Kapasitas, peralatan, dan HPP belum dihitung"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Komponen perhitungan sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Perhitungan sedang dikerjakan"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Perhitungan sudah ada, belum divalidasi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Kapasitas fasilitas, ketersediaan peralatan, dan HPP sudah tervalidasi"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Hasil validasi sudah disetujui mitra produksi atau investor"
+       }
+      ],
+      "kode_sumber": "MNF-03",
+      "kelompok": "3–4",
+      "bukti": "Perhitungan HPP & profil fasilitas produksi."
+     },
+     {
+      "kode": "kat.manufaktur.4",
+      "teks": "Sistem kendali mutu (Quality Control) dan kesiapan produksi massal telah terpenuhi.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Sistem kendali mutu belum ada"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Rencana kendali mutu dan produksi massal sudah disusun"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "SOP kendali mutu sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Kendali mutu berjalan, tetapi kesiapan produksi massal belum terpenuhi"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Sistem kendali mutu dan kesiapan produksi massal sudah terpenuhi"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Produksi massal sudah berjalan memenuhi pesanan"
+       }
+      ],
+      "kode_sumber": "MNF-04",
+      "kelompok": "4–5",
+      "bukti": "SOP Quality Control & laporan kapasitas produksi."
+     }
+    ]
+   },
+   {
+    "kode": "kat.investasi",
+    "nama": "Investasi",
+    "butir": [
+     {
+      "kode": "kat.investasi.1",
+      "teks": "Rencana anggaran biaya pengembangan inovasi hingga tahap prototipe telah disusun.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "RAB pengembangan belum disusun"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Komponen biaya sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "RAB sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Draf RAB sudah ada"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "RAB pengembangan hingga tahap prototipe sudah selesai"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "RAB sudah didanai atau disetujui pemberi dana"
+       }
+      ],
+      "kode_sumber": "INV-01",
+      "kelompok": "1–2",
+      "bukti": "Dokumen RAB pengembangan."
+     },
+     {
+      "kode": "kat.investasi.2",
+      "teks": "Model bisnis (Business Model Canvas) dan analisis kelayakan finansial awal (NPV, IRR, BEP) tersedia.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Model bisnis dan analisis kelayakan finansial belum disusun"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Penyusunannya sudah direncanakan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Model bisnis dan analisis kelayakan sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Salah satu dari model bisnis atau analisis kelayakan finansial sudah selesai"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Business Model Canvas dan analisis kelayakan finansial (NPV, IRR, BEP) sudah tersedia"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Keduanya sudah ditelaah investor atau penilai"
+       }
+      ],
+      "kode_sumber": "INV-02",
+      "kelompok": "2–3",
+      "bukti": "Dokumen Business Plan & proyeksi keuangan."
+     },
+     {
+      "kode": "kat.investasi.3",
+      "teks": "Pendanaan tahap awal/komersialisasi (hibah hilirisasi, modal ventura, atau mitra industri) telah diamankan.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Belum ada sumber pendanaan"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Sumber pendanaan sasaran sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Pengajuan pendanaan sedang berlangsung"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Ada komitmen lisan atau pengajuan sudah di tahap seleksi akhir"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Kontrak pendanaan sudah ditandatangani"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Dana sudah dicairkan dan dipakai"
+       }
+      ],
+      "kode_sumber": "INV-03",
+      "kelompok": "3–4",
+      "bukti": "Kontrak pendanaan / bukti pencairan investasi."
+     },
+     {
+      "kode": "kat.investasi.4",
+      "teks": "Proyeksi arus kas menunjukkan kemampuan kemandirian finansial dan pertumbuhan usaha berkelanjutan.",
+      "pilihan": [
+       {
+        "huruf": "a",
+        "capaian": 0,
+        "teks": "Proyeksi arus kas belum disusun"
+       },
+       {
+        "huruf": "b",
+        "capaian": 20,
+        "teks": "Asumsi proyeksi sudah ditentukan"
+       },
+       {
+        "huruf": "c",
+        "capaian": 40,
+        "teks": "Proyeksi arus kas sedang disusun"
+       },
+       {
+        "huruf": "d",
+        "capaian": 60,
+        "teks": "Proyeksi sudah disusun, belum menunjukkan kemandirian finansial"
+       },
+       {
+        "huruf": "e",
+        "capaian": 80,
+        "teks": "Proyeksi arus kas menunjukkan kemandirian finansial dan pertumbuhan berkelanjutan"
+       },
+       {
+        "huruf": "f",
+        "capaian": 100,
+        "teks": "Kemandirian finansial sudah terbukti dari laporan keuangan nyata"
+       }
+      ],
+      "kode_sumber": "INV-04",
+      "kelompok": "4–5",
+      "bukti": "Laporan arus kas & proyeksi keuangan 3–5 tahun."
+     }
+    ]
+   }
+  ]
+ },
+ "profil_inovasi": {
+  "dimensi": [
+   {
+    "kode": "pin.1",
+    "nama": "Kesiapan pelanggan (Customer Readiness)",
+    "pilihan": [
+     {
+      "huruf": "1",
+      "capaian": 1,
+      "teks": "Asumsi awal kebutuhan pelanggan; belum ada validasi pasar."
+     },
+     {
+      "huruf": "2",
+      "capaian": 2,
+      "teks": "Identifikasi segmen pelanggan potensial dan hipotesis masalah."
+     },
+     {
+      "huruf": "3",
+      "capaian": 3,
+      "teks": "Wawancara awal dengan calon pengguna untuk mengonfirmasi masalah."
+     },
+     {
+      "huruf": "4",
+      "capaian": 4,
+      "teks": "Masalah tervalidasi; umpan balik pelanggan terhadap solusi konsep."
+     },
+     {
+      "huruf": "5",
+      "capaian": 5,
+      "teks": "Uji coba solusi/MVP langsung dengan pengguna awal (early adopters)."
+     },
+     {
+      "huruf": "6",
+      "capaian": 6,
+      "teks": "Pengguna aktif mulai memakai produk dan memberikan bukti nilai nyata."
+     },
+     {
+      "huruf": "7",
+      "capaian": 7,
+      "teks": "Pelanggan membayar pertama diperoleh secara berulang (repeatable)."
+     },
+     {
+      "huruf": "8",
+      "capaian": 8,
+      "teks": "Pertumbuhan basis pelanggan stabil dengan retensi yang terukur."
+     },
+     {
+      "huruf": "9",
+      "capaian": 9,
+      "teks": "Adopsi pasar luas; kepuasan dan loyalitas pelanggan terbukti kuat."
+     }
+    ]
+   },
+   {
+    "kode": "pin.2",
+    "nama": "Kesiapan model bisnis (Business Model Readiness)",
+    "pilihan": [
+     {
+      "huruf": "1",
+      "capaian": 1,
+      "teks": "Ide awal cara menghasilkan nilai/pendapatan belum terstruktur."
+     },
+     {
+      "huruf": "2",
+      "capaian": 2,
+      "teks": "Deskripsi model bisnis awal (Business Model Canvas draf 1)."
+     },
+     {
+      "huruf": "3",
+      "capaian": 3,
+      "teks": "Model bisnis dijelaskan dengan asumsi pendapatan dan struktur biaya."
+     },
+     {
+      "huruf": "4",
+      "capaian": 4,
+      "teks": "Perhitungan finansial awal (unit economics & titik impas) berbasis asumsi."
+     },
+     {
+      "huruf": "5",
+      "capaian": 5,
+      "teks": "Uji kelayakan komersial dan kesiapan membayar (willingness to pay)."
+     },
+     {
+      "huruf": "6",
+      "capaian": 6,
+      "teks": "Model bisnis diuji melalui transaksi percontohan (pilot sales/revenue)."
+     },
+     {
+      "huruf": "7",
+      "capaian": 7,
+      "teks": "Model bisnis terbukti layak secara finansial pada skala operasional awal."
+     },
+     {
+      "huruf": "8",
+      "capaian": 8,
+      "teks": "Skalabilitas model bisnis terkonfirmasi dengan margin yang sehat."
+     },
+     {
+      "huruf": "9",
+      "capaian": 9,
+      "teks": "Model bisnis berkelanjutan secara finansial, sosial, dan lingkungan."
+     }
+    ]
+   },
+   {
+    "kode": "pin.3",
+    "nama": "Kesiapan kekayaan intelektual (IPR Readiness)",
+    "pilihan": [
+     {
+      "huruf": "1",
+      "capaian": 1,
+      "teks": "Belum ada kesadaran atau identifikasi aset kekayaan intelektual."
+     },
+     {
+      "huruf": "2",
+      "capaian": 2,
+      "teks": "Identifikasi awal potensi HKI (paten, hak cipta, merek, rahasia dagang)."
+     },
+     {
+      "huruf": "3",
+      "capaian": 3,
+      "teks": "Penelusuran awal kebaruan (prior art search) & kebebasan beroperasi."
+     },
+     {
+      "huruf": "4",
+      "capaian": 4,
+      "teks": "Strategi perlindungan HKI awal dirumuskan sesuai model bisnis."
+     },
+     {
+      "huruf": "5",
+      "capaian": 5,
+      "teks": "Pengajuan aplikasi perlindungan HKI utama (misal: pendaftaran paten)."
+     },
+     {
+      "huruf": "6",
+      "capaian": 6,
+      "teks": "Manajemen portofolio HKI aktif; perjanjian kerahasiaan/lisensi siap."
+     },
+     {
+      "huruf": "7",
+      "capaian": 7,
+      "teks": "Hak HKI diberikan/terdaftar secara resmi di wilayah target utama."
+     },
+     {
+      "huruf": "8",
+      "capaian": 8,
+      "teks": "Perlindungan HKI kuat di pasar utama dengan mekanisme penegakan."
+     },
+     {
+      "huruf": "9",
+      "capaian": 9,
+      "teks": "Portofolio HKI terkelola penuh mendukung ekspansi dan keunggulan pasar."
+     }
+    ]
+   },
+   {
+    "kode": "pin.4",
+    "nama": "Kesiapan tim (Team Readiness)",
+    "pilihan": [
+     {
+      "huruf": "1",
+      "capaian": 1,
+      "teks": "Inisiator individu/tim awal tanpa pembagian peran yang jelas."
+     },
+     {
+      "huruf": "2",
+      "capaian": 2,
+      "teks": "Identifikasi kompetensi yang dibutuhkan untuk mengembangkan ide."
+     },
+     {
+      "huruf": "3",
+      "capaian": 3,
+      "teks": "Tim inti mulai terbentuk dengan komitmen waktu paruh waktu."
+     },
+     {
+      "huruf": "4",
+      "capaian": 4,
+      "teks": "Peran tim inti ditetapkan; keselarasan visi dan komitmen mulai teruji."
+     },
+     {
+      "huruf": "5",
+      "capaian": 5,
+      "teks": "Kompetensi kunci (teknis & bisnis) terpenuhi; pembagian ekuitas jelas."
+     },
+     {
+      "huruf": "6",
+      "capaian": 6,
+      "teks": "Tim bekerja penuh waktu atau terstruktur dengan tata kelola baik."
+     },
+     {
+      "huruf": "7",
+      "capaian": 7,
+      "teks": "Kapasitas tim diperluas untuk mendukung operasi dan penjualan awal."
+     },
+     {
+      "huruf": "8",
+      "capaian": 8,
+      "teks": "Organisasi lengkap dengan kepemimpinan dan budaya kerja matang."
+     },
+     {
+      "huruf": "9",
+      "capaian": 9,
+      "teks": "Tim berkinerja tinggi dan siap untuk ekspansi skala nasional/global."
+     }
+    ]
+   },
+   {
+    "kode": "pin.5",
+    "nama": "Kesiapan pendanaan (Funding Readiness)",
+    "pilihan": [
+     {
+      "huruf": "1",
+      "capaian": 1,
+      "teks": "Kebutuhan dana awal belum teridentifikasi; mengandalkan biaya pribadi."
+     },
+     {
+      "huruf": "2",
+      "capaian": 2,
+      "teks": "Estimasi kasar kebutuhan dana untuk tahap pembuktian konsep."
+     },
+     {
+      "huruf": "3",
+      "capaian": 3,
+      "teks": "Rencana pendanaan tahap awal (hibah riset/kompetisi) disusun."
+     },
+     {
+      "huruf": "4",
+      "capaian": 4,
+      "teks": "Pendanaan awal (pre-seed / hibah) diamankan untuk validasi."
+     },
+     {
+      "huruf": "5",
+      "capaian": 5,
+      "teks": "Dokumen investasi (pitch deck & proyeksi keuangan) siap untuk investor."
+     },
+     {
+      "huruf": "6",
+      "capaian": 6,
+      "teks": "Diskusi aktif dengan investor/mitra pendanaan; term sheet dijajaki."
+     },
+     {
+      "huruf": "7",
+      "capaian": 7,
+      "teks": "Pendanaan tahap pertumbuhan (seed/Series A) diamankan sesuai target."
+     },
+     {
+      "huruf": "8",
+      "capaian": 8,
+      "teks": "Arus kas operasional mulai menopang bisnis atau pendanaan ekspansi siap."
+     },
+     {
+      "huruf": "9",
+      "capaian": 9,
+      "teks": "Keberlanjutan finansial mandiri (profitable) atau akses modal terbuka luas."
+     }
+    ]
+   }
+  ]
+ },
  "zona": [
   {
    "kode": "H",
@@ -7594,7 +7679,9 @@
     "Salah satu dokumen berstatus ada: Akta Spin-off, Perjanjian Lisensi Resmi, Perjanjian pemanfaatan atau adopsi dengan instansi, Akta lembaga pengelola layanan"
    ]
   ],
-  "crl": "CRL adalah nomor gate tertinggi yang lolos berurutan sejak Gate 1. Gate yang lolos di atas gate yang belum lolos tidak dihitung."
+  "crl": "CRL adalah nomor gate tertinggi yang lolos berurutan sejak Gate 1. Gate yang lolos di atas gate yang belum lolos tidak dihitung.",
+  "katsinov": "Indikator Katsinov diisi bila TRL Pusat Riset minimal 7. Indikator dikelompokkan menurut label tingkatnya. Katsinov 2 tercapai bila rata-rata capaian kelompok 1–2 minimal 80; Katsinov 3 bila kelompok 1–2 dan 2–3 masing-masing minimal 80; Katsinov 4 bila kelompok 1–2 sampai 3–4 masing-masing minimal 80; Katsinov 5 bila keempat kelompok masing-masing minimal 80. Bila rata-rata kelompok 1–2 di bawah 80, tingkatnya Katsinov 1. Katsinov 6 (changeover atau closedown) tidak diukur dengan indikator ini. Rata-rata capaian per aspek menunjukkan aspek terlemah. Hasil Katsinov tidak mengubah CRL.",
+  "profil": "Setiap dimensi profil kesiapan inovasi bernilai tingkat 1 sampai 9 sesuai pilihan. Titik lemah adalah dimensi dengan tingkat terendah, dan rata-rata kelima dimensi menunjukkan keseimbangannya. Profil tidak mengubah CRL."
  },
- "sumber": "Zona, gate, skema kolaborasi, dan tingkat IRL mengacu pada paparan Ekosistem Lembaga Kolaborasi Riset: Innovation Hub (Lembaga Kolaborasi, 2026). Indikator TRL mengacu pada TKT-Meter Bidang Umum dan Hard Engineering, dan padanannya pada indikator TKT Sosial Humaniora (Peraturan Direktur Jenderal Penguatan Riset dan Pengembangan Nomor 603/E1.2/2016). Aspek indikator IRL mengacu pada tujuh aspek kunci Katsinov (Peraturan Menteri Riset, Teknologi, dan Pendidikan Tinggi Nomor 29 Tahun 2019)."
+ "sumber": "Zona, gate, skema kolaborasi, dan tingkat IRL mengacu pada paparan Ekosistem Lembaga Kolaborasi Riset: Innovation Hub (Lembaga Kolaborasi, 2026). Indikator TRL dan contoh buktinya mengacu pada Technometer (TKT-Meter) Tingkat Kesiapterapan Teknologi, dengan nama tingkat menurut Peraturan Menteri Riset, Teknologi, dan Pendidikan Tinggi Nomor 42 Tahun 2016, dan padanannya pada indikator TKT Sosial Humaniora (Peraturan Direktur Jenderal Penguatan Riset dan Pengembangan Nomor 603/E1.2/2016). Aspek indikator IRL dan indikator Katsinov mengacu pada Katsinov-Meter Tingkat Kesiapan Inovasi dan Peraturan Menteri Riset, Teknologi, dan Pendidikan Tinggi Nomor 29 Tahun 2019. Profil kesiapan inovasi mengacu pada rubrik Innovation Readiness Level (IRL) Meter berdasarkan KTH Innovation Readiness Level."
 }

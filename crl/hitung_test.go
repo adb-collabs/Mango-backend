@@ -1,6 +1,9 @@
 package crl
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func instrumen(t *testing.T) *Instrumen {
 	t.Helper()
@@ -222,8 +225,8 @@ func TestValidasiDanPeriksa(t *testing.T) {
 	if err := in.Validasi(f); err == nil {
 		t.Fatal("kode tak dikenal seharusnya ditolak")
 	}
-	// 9.3 hanya punya pilihan 0, 40, 80, dan 100
-	f = &Formulir{Capaian: map[string]int{"trl.9.u3": 20}}
+	// 7.S2 (padanan) hanya punya pilihan 0, 40, 60, 80, dan 100
+	f = &Formulir{Capaian: map[string]int{"trl.7.s2": 20}}
 	if err := in.Validasi(f); err == nil {
 		t.Fatal("capaian di luar pilihan indikator seharusnya ditolak")
 	}
@@ -252,5 +255,119 @@ func TestValidasiDanPeriksa(t *testing.T) {
 	}
 	if len(masalah) != len(in.Profil)+2 {
 		t.Fatalf("jumlah masalah %d, mau %d: %v", len(masalah), len(in.Profil)+2, masalah)
+	}
+}
+
+func TestInstrumenVersi2(t *testing.T) {
+	in := instrumen(t)
+	if in.Katsinov == nil || in.ProfilInovasi == nil {
+		t.Fatal("instrumen tanpa Katsinov atau profil kesiapan inovasi")
+	}
+	kel := map[string]bool{}
+	for _, g := range in.Katsinov.Kelompok {
+		kel[g] = true
+	}
+	n := 0
+	for _, a := range in.Katsinov.Aspek {
+		for _, b := range a.Butir {
+			n++
+			if !kel[b.Kelompok] || len(b.Pilihan) != 6 || !strings.HasPrefix(b.Kode, a.Kode+".") {
+				t.Fatalf("butir Katsinov %+v", b)
+			}
+		}
+	}
+	if n != 28 || len(in.Katsinov.Aspek) != 7 || in.Katsinov.SyaratTRL != 7 {
+		t.Fatalf("Katsinov: %d butir, %d aspek, syarat TRL %d", n, len(in.Katsinov.Aspek), in.Katsinov.SyaratTRL)
+	}
+	if len(in.ProfilInovasi.Dimensi) != 5 {
+		t.Fatalf("dimensi profil %d", len(in.ProfilInovasi.Dimensi))
+	}
+	for _, d := range in.ProfilInovasi.Dimensi {
+		if len(d.Pilihan) != 9 || d.Pilihan[0].Capaian != 1 || d.Pilihan[8].Capaian != 9 {
+			t.Fatalf("dimensi %s: pilihan %v", d.Kode, d.Pilihan)
+		}
+	}
+	for _, x := range in.TRL {
+		if len(x.Umum) != 4 || x.Umum[0].Bukti == "" {
+			t.Fatalf("TRL %d: %d indikator umum, contoh bukti %q", x.Tingkat, len(x.Umum), x.Umum[0].Bukti)
+		}
+	}
+}
+
+// isiKatsinov mengisi indikator Katsinov pada kelompok tertentu dengan nilai v.
+func isiKatsinov(in *Instrumen, cap map[string]int, v int, kelompok ...string) {
+	pilih := map[string]bool{}
+	for _, g := range kelompok {
+		pilih[g] = true
+	}
+	for _, a := range in.Katsinov.Aspek {
+		for _, b := range a.Butir {
+			if pilih[b.Kelompok] {
+				cap[b.Kode] = v
+			}
+		}
+	}
+}
+
+func TestKatsinov(t *testing.T) {
+	in := instrumen(t)
+	semua := in.Katsinov.Kelompok
+	kasus := []struct {
+		nama    string
+		trl     []int
+		isi     func(map[string]int)
+		diukur  bool
+		tingkat int
+	}{
+		{"TRL di bawah 7 tidak diukur", []int{1, 2, 3, 4, 5, 6}, func(c map[string]int) { isiKatsinov(in, c, 100, semua...) }, false, 0},
+		{"TRL 7, kelompok pertama belum 80", []int{1, 2, 3, 4, 5, 6, 7}, func(c map[string]int) { isiKatsinov(in, c, 60, semua...) }, true, 1},
+		{"dua kelompok pertama 80", []int{1, 2, 3, 4, 5, 6, 7}, func(c map[string]int) { isiKatsinov(in, c, 80, semua[0], semua[1]) }, true, 3},
+		{"kelompok tidak berurutan tidak dihitung", []int{1, 2, 3, 4, 5, 6, 7}, func(c map[string]int) { isiKatsinov(in, c, 100, semua[0], semua[2], semua[3]) }, true, 2},
+		{"semua kelompok penuh", []int{1, 2, 3, 4, 5, 6, 7, 8, 9}, func(c map[string]int) { isiKatsinov(in, c, 100, semua...) }, true, 5},
+	}
+	for _, k := range kasus {
+		t.Run(k.nama, func(t *testing.T) {
+			cap := map[string]int{}
+			isiTRL(in, cap, "umum", 100, k.trl...)
+			k.isi(cap)
+			h := Hitung(in, Isian{Capaian: cap, Dokumen: map[string]bool{}})
+			if h.Katsinov == nil || h.Katsinov.Diukur != k.diukur || h.Katsinov.Tingkat != k.tingkat {
+				t.Fatalf("TRL %d, Katsinov %+v; mau diukur %v tingkat %d", h.TRL, h.Katsinov, k.diukur, k.tingkat)
+			}
+		})
+	}
+	// aspek terlemah: semua aspek penuh kecuali satu
+	cap := map[string]int{}
+	isiTRL(in, cap, "umum", 100, 1, 2, 3, 4, 5, 6, 7)
+	isiKatsinov(in, cap, 100, semua...)
+	lemah := in.Katsinov.Aspek[3]
+	for _, b := range lemah.Butir {
+		cap[b.Kode] = 40
+	}
+	h := Hitung(in, Isian{Capaian: cap, Dokumen: map[string]bool{}})
+	if h.Katsinov.AspekTerlemah != lemah.Kode {
+		t.Fatalf("aspek terlemah %s, mau %s", h.Katsinov.AspekTerlemah, lemah.Kode)
+	}
+}
+
+func TestProfilInovasi(t *testing.T) {
+	in := instrumen(t)
+	d := in.ProfilInovasi.Dimensi
+	h := Hitung(in, Isian{Capaian: map[string]int{d[0].Kode: 6, d[2].Kode: 3}, Dokumen: map[string]bool{}})
+	p := h.Profil
+	if p == nil || p.Terisi != 2 || p.TitikLemah != d[2].Kode || p.Rata != 4.5 || p.Tingkat[d[1].Kode] != 0 {
+		t.Fatalf("profil %+v", p)
+	}
+	if h.CRL != 0 {
+		t.Fatalf("profil tidak boleh mengubah CRL: %d", h.CRL)
+	}
+	if err := in.Validasi(&Formulir{Capaian: map[string]int{d[0].Kode: 10}}); err == nil {
+		t.Fatal("tingkat profil 10 seharusnya ditolak")
+	}
+	if err := in.Validasi(&Formulir{Bukti: map[string]string{d[0].Kode: "https://contoh.id/a", in.Katsinov.Aspek[0].Kode: "https://contoh.id/b"}}); err != nil {
+		t.Fatalf("bukti profil dan aspek Katsinov seharusnya sah: %v", err)
+	}
+	if KunciBukti(in.Katsinov.Aspek[0].Butir[0].Kode) != in.Katsinov.Aspek[0].Kode {
+		t.Fatalf("kunci bukti Katsinov %s", KunciBukti(in.Katsinov.Aspek[0].Butir[0].Kode))
 	}
 }

@@ -40,6 +40,32 @@ type Hasil struct {
 	CRL         int         `json:"crl"`
 	KodeCRL     string      `json:"kode_crl"`
 	Kekurangan  *Kekurangan `json:"kekurangan,omitempty"`
+	// Pelengkap masukan ACC; tidak mengubah CRL.
+	Katsinov *HasilKatsinov `json:"katsinov,omitempty"`
+	Profil   *HasilProfil   `json:"profil_inovasi,omitempty"`
+}
+
+// HasilKatsinov: tingkat Katsinov dari kelompok indikator, dihitung bila TRL memenuhi syarat.
+type HasilKatsinov struct {
+	Diukur        bool        `json:"diukur"`
+	SyaratTRL     int         `json:"syarat_trl"`
+	Tingkat       int         `json:"tingkat"`       // 1 sampai 5; 0 bila tidak diukur
+	RataKelompok  []float64   `json:"rata_kelompok"` // sejajar dengan Instrumen.Katsinov.Kelompok
+	RataAspek     []RataAspek `json:"rata_aspek"`
+	AspekTerlemah string      `json:"aspek_terlemah"` // kode aspek dengan rata-rata terendah
+}
+
+type RataAspek struct {
+	Kode string  `json:"kode"`
+	Rata float64 `json:"rata"`
+}
+
+// HasilProfil: tingkat tiap dimensi profil kesiapan inovasi (0 = belum dipilih), titik lemah, dan rata-rata.
+type HasilProfil struct {
+	Tingkat    map[string]int `json:"tingkat"`
+	TitikLemah string         `json:"titik_lemah"` // kode dimensi terendah di antara yang terisi
+	Rata       float64        `json:"rata"`
+	Terisi     int            `json:"terisi"`
 }
 
 func rataDaftar(b []Butir, cap map[string]int) (rata float64, terisi bool) {
@@ -111,6 +137,81 @@ func Hitung(in *Instrumen, x Isian) Hasil {
 	h.KodeCRL = fmt.Sprintf("CRL %d", h.CRL)
 	if h.CRL < 5 {
 		h.Kekurangan = kekurangan(in, x, h, in.Gate[h.CRL])
+	}
+	if in.Katsinov != nil {
+		h.Katsinov = hitungKatsinov(in.Katsinov, x.Capaian, h.TRL)
+	}
+	if in.ProfilInovasi != nil {
+		h.Profil = hitungProfil(in.ProfilInovasi, x.Capaian)
+	}
+	return h
+}
+
+// hitungKatsinov: Katsinov n+1 tercapai bila rata-rata kelompok 1 sampai n masing-masing minimal ambang (berurutan);
+// bila kelompok pertama belum, Katsinov 1. Rata-rata per aspek menunjukkan aspek terlemah.
+func hitungKatsinov(k *Katsinov, cap map[string]int, trl int) *HasilKatsinov {
+	h := &HasilKatsinov{SyaratTRL: k.SyaratTRL, Diukur: trl >= k.SyaratTRL, RataKelompok: make([]float64, len(k.Kelompok)),
+		RataAspek: []RataAspek{}}
+	jumlah, banyak := make([]int, len(k.Kelompok)), make([]int, len(k.Kelompok))
+	indeks := map[string]int{}
+	for i, g := range k.Kelompok {
+		indeks[g] = i
+	}
+	terendah := -1.0
+	for _, a := range k.Aspek {
+		total := 0
+		for _, b := range a.Butir {
+			total += cap[b.Kode]
+			if i, ok := indeks[b.Kelompok]; ok {
+				jumlah[i] += cap[b.Kode]
+				banyak[i]++
+			}
+		}
+		rata := 0.0
+		if len(a.Butir) > 0 {
+			rata = float64(total) / float64(len(a.Butir))
+		}
+		h.RataAspek = append(h.RataAspek, RataAspek{Kode: a.Kode, Rata: rata})
+		if terendah < 0 || rata < terendah {
+			terendah, h.AspekTerlemah = rata, a.Kode
+		}
+	}
+	for i := range k.Kelompok {
+		if banyak[i] > 0 {
+			h.RataKelompok[i] = float64(jumlah[i]) / float64(banyak[i])
+		}
+	}
+	if !h.Diukur {
+		return h
+	}
+	h.Tingkat = 1
+	for i := range k.Kelompok {
+		if h.RataKelompok[i] < float64(k.Ambang) {
+			break
+		}
+		h.Tingkat = i + 2
+	}
+	return h
+}
+
+// hitungProfil: titik lemah = dimensi terisi dengan tingkat terendah; rata-rata dari dimensi yang terisi.
+func hitungProfil(p *ProfilInovasi, cap map[string]int) *HasilProfil {
+	h := &HasilProfil{Tingkat: map[string]int{}}
+	jumlah, terendah := 0, 10
+	for _, d := range p.Dimensi {
+		v := cap[d.Kode]
+		h.Tingkat[d.Kode] = v
+		if v == 0 {
+			continue
+		}
+		h.Terisi++
+		jumlah += v
+		if v < terendah {
+			terendah, h.TitikLemah = v, d.Kode
+		}
+	}
+	if h.Terisi > 0 {
+		h.Rata = float64(jumlah) / float64(h.Terisi)
 	}
 	return h
 }
