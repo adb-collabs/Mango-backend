@@ -1,0 +1,105 @@
+name: Backend (uji dan deploy)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Uji
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Vet
+        run: go vet ./...
+      - name: Uji (MongoDB wajib ada; REQUIRE_MONGO membuat uji gagal, bukan dilewati)
+        env:
+          TEST_MONGOSTRING: mongodb://localhost:27017
+          REQUIRE_MONGO: "1"
+        run: go test ./... -count=1
+
+  deploy:
+    name: Deploy ke Cloud Functions gen2
+    needs: test
+    # Dilewati selama variabel repo GCF_NAME belum diisi.
+    if: github.event_name != 'pull_request' && vars.GCF_NAME != ''
+    runs-on: ubuntu-latest
+    # Workload Identity Federation: tanpa kunci JSON di repo.
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FUNCTION_NAME: ${{ vars.GCF_NAME }}        # mis. mango
+      REGION: ${{ vars.GCF_REGION }}             # mis. asia-southeast2
+      PROJECT: ${{ vars.GCP_PROJECT }}
+      RUNTIME_SA: ${{ vars.GCF_RUNTIME_SA }}     # e-mail service account runtime fungsi
+      BUILD_SA: ${{ vars.GCF_BUILD_SA }}         # e-mail service account Cloud Build
+      # Rahasia: secret repo GitHub, dipasang ke fungsi sebagai env (pola yang sama dengan SLR).
+      MONGOSTRING: ${{ secrets.MONGOSTRING }}
+      MONGODB_NAME: ${{ secrets.MONGODB_NAME }}
+      PASETO_PRIVATE_KEY: ${{ secrets.PASETO_PRIVATE_KEY }}
+      PASETO_PUBLIC_KEY: ${{ secrets.PASETO_PUBLIC_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}   # opsional: kosong = Google SSO nonaktif
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}         # opsional: kosong = email tidak dikirim
+      # Non-rahasia: variabel repo.
+      ALLOWED_ORIGINS: ${{ vars.ALLOWED_ORIGINS }}
+      FRONTEND_BASE_URL: ${{ vars.FRONTEND_BASE_URL }}
+      MAIL_SENDER_EMAIL: ${{ vars.MAIL_SENDER_EMAIL }}
+      MAIL_SENDER_NAME: ${{ vars.MAIL_SENDER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_WIF_SA }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy
+        # Seperti SLR: rahasia dari secret repo GitHub, dipasang lewat --set-env-vars. Nilai dibaca
+        # lewat env (bukan disisipkan ke skrip) dan GitHub menyamarkannya di log.
+        # Pemisah ^|^ dipakai karena ALLOWED_ORIGINS berisi koma (lihat: gcloud topic escaping);
+        # nilai rahasia tidak boleh memuat "|". --clear-secrets melepas pemasangan Secret Manager
+        # lama agar tidak bentrok dengan env bernama sama.
+        # Tidak ada --allow-unauthenticated: itu butuh run.admin, yang sengaja tidak dipegang
+        # service account deploy. Pengikatan allUsers (run.invoker) cukup dibuat sekali dan
+        # tetap ada pada deploy berikutnya; kebijakan organisasi harus mengizinkannya.
+        run: |
+          for v in MONGOSTRING MONGODB_NAME PASETO_PRIVATE_KEY PASETO_PUBLIC_KEY; do
+            if [ -z "${!v}" ]; then echo "::error::secret repo $v belum diisi"; exit 1; fi
+          done
+          ENVVARS="^|^MONGOSTRING=${MONGOSTRING}|MONGODB_NAME=${MONGODB_NAME}|PASETO_PRIVATE_KEY=${PASETO_PRIVATE_KEY}|PASETO_PUBLIC_KEY=${PASETO_PUBLIC_KEY}|ALLOWED_ORIGINS=${ALLOWED_ORIGINS}|FRONTEND_BASE_URL=${FRONTEND_BASE_URL}|MAIL_SENDER_EMAIL=${MAIL_SENDER_EMAIL}|MAIL_SENDER_NAME=${MAIL_SENDER_NAME}|TOKEN_EXPIRY_HOURS=168"
+          if [ -n "$GOOGLE_CLIENT_ID" ]; then ENVVARS="$ENVVARS|GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}"; fi
+          if [ -n "$BREVO_API_KEY" ]; then ENVVARS="$ENVVARS|BREVO_API_KEY=${BREVO_API_KEY}"; fi
+          gcloud functions deploy "$FUNCTION_NAME" \
+            --project="$PROJECT" \
+            --gen2 \
+            --region="$REGION" \
+            --runtime=go126 \
+            --entry-point=WebHook \
+            --trigger-http \
+            --source=. \
+            --service-account="$RUNTIME_SA" \
+            --build-service-account="projects/${PROJECT}/serviceAccounts/${BUILD_SA}" \
+            --max-instances=10 \
+            --timeout=60s \
+            --clear-secrets \
+            --set-env-vars="$ENVVARS"
+
+      - name: Cek fungsi
+        run: |
+          gcloud functions describe "$FUNCTION_NAME" --project="$PROJECT" --region="$REGION" --gen2 --format='value(state,serviceConfig.uri)'

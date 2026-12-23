@@ -1,0 +1,19 @@
+# MongoDB untuk pengembangan lokal. Data hidup di volume Docker bernama (tidak
+# ada folder data di repo). Hanya dapat dijangkau dari mesin ini (127.0.0.1).
+services:
+  mongo:
+    image: mongo:7
+    container_name: mango-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:

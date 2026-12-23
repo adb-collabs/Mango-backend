@@ -1,0 +1,14 @@
+# Yang tidak ikut diunggah ke Cloud Functions (materi di content/materi/ HARUS ikut: di-embed ke biner).
+# Pola tanpa garis miring di depan cocok di SEMUA kedalaman (gitignore), jadi `README.md` tanpa jangkar
+# juga membuang content/materi/README.md dan content/materi/skills/README.md yang di-embed. Jangkarkan ke akar.
+# content/gcloudignore_test.go menjaga ini.
+.git
+.github
+.gitignore
+.env
+.env.*
+docker-compose.yml
+/tools/
+/testutil/
+/README.md
+*_test.go

@@ -1,0 +1,18 @@
+# Rahasia dan env lokal
+.env
+.env.*
+!.env.example
+*.pem
+private_key.txt
+public_key.txt
+
+# Biner dan hasil uji
+/gocroot
+*.exe
+*.test
+*.out
+
+# Editor/OS
+.DS_Store
+.vscode/
+.idea/
