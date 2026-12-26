@@ -13,28 +13,11 @@ var instrumenJSON []byte
 
 // Butir = pertanyaan naratif, atau indikator TRL/IRL beserta pilihan jawabannya.
 type Butir struct {
-	Kode       string    `json:"kode"`
-	Teks       string    `json:"teks"`
-	Aspek      string    `json:"aspek,omitempty"`
-	Bukti      string    `json:"bukti,omitempty"`       // contoh bentuk bukti
-	KodeSumber string    `json:"kode_sumber,omitempty"` // kode indikator di berkas sumber (Katsinov)
-	Kelompok   string    `json:"kelompok,omitempty"`    // kelompok tingkat Katsinov, mis. "2–3"
-	Pilihan    []Pilihan `json:"pilihan,omitempty"`
-}
-
-// AspekKatsinov = satu aspek Katsinov beserta indikatornya; bukti satu per aspek (kunci = Kode).
-type AspekKatsinov struct {
-	Kode  string  `json:"kode"`
-	Nama  string  `json:"nama"`
-	Butir []Butir `json:"butir"`
-}
-
-// Katsinov = indikator kesiapan inovasi zona hilir, diukur bila TRL Pusat Riset minimal SyaratTRL.
-type Katsinov struct {
-	SyaratTRL int             `json:"syarat_trl"`
-	Ambang    int             `json:"ambang"`
-	Kelompok  []string        `json:"kelompok"` // urutan kelompok; kelompok ke-i tercapai = Katsinov i+2
-	Aspek     []AspekKatsinov `json:"aspek"`
+	Kode    string    `json:"kode"`
+	Teks    string    `json:"teks"`
+	Aspek   string    `json:"aspek,omitempty"`
+	Bukti   string    `json:"bukti,omitempty"` // contoh bentuk bukti
+	Pilihan []Pilihan `json:"pilihan,omitempty"`
 }
 
 // DimensiProfil = satu dimensi profil kesiapan inovasi (KTH); pilihan bernilai tingkat 1 sampai 9.
@@ -148,7 +131,6 @@ type Instrumen struct {
 	Gate          []Gate         `json:"gate"`
 	Skema         []Skema        `json:"skema"`
 	CRL           []TingkatCRL   `json:"crl"`
-	Katsinov      *Katsinov      `json:"katsinov,omitempty"`
 	ProfilInovasi *ProfilInovasi `json:"profil_inovasi,omitempty"`
 	Sumber        string         `json:"sumber"`
 }
@@ -201,12 +183,6 @@ func (in *Instrumen) kodeDikenal() (capaian map[string]map[int]bool, dokumen, na
 		daftar(r.Umum)
 		daftar(r.Padanan)
 		tingkat[KunciTingkat("irl", r.Tingkat)] = true
-	}
-	if in.Katsinov != nil {
-		for _, a := range in.Katsinov.Aspek {
-			daftar(a.Butir)
-			tingkat[a.Kode] = true
-		}
 	}
 	if in.ProfilInovasi != nil {
 		for _, d := range in.ProfilInovasi.Dimensi {

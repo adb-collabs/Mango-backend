@@ -58,10 +58,10 @@ func (f *Formulir) Isian() Isian {
 // KunciTingkat = kunci bukti satu tingkat, misalnya trl.3 atau irl.5.
 func KunciTingkat(jenis string, tingkat int) string { return fmt.Sprintf("%s.%d", jenis, tingkat) }
 
-// KunciBukti = kunci bukti untuk satu kode capaian: indikator satu tingkat TRL atau IRL, atau satu aspek
-// Katsinov (kat.<aspek>.<n>), berbagi satu bukti; dimensi profil (pin.<n>) berbukti sendiri.
+// KunciBukti = kunci bukti untuk satu kode capaian: indikator satu tingkat TRL atau IRL berbagi satu bukti;
+// dimensi profil (pin.<n>) berbukti sendiri.
 func KunciBukti(kodeCapaian string) string {
-	if strings.HasPrefix(kodeCapaian, "trl.") || strings.HasPrefix(kodeCapaian, "irl.") || strings.HasPrefix(kodeCapaian, "kat.") {
+	if strings.HasPrefix(kodeCapaian, "trl.") || strings.HasPrefix(kodeCapaian, "irl.") {
 		p := strings.SplitN(kodeCapaian, ".", 3)
 		return p[0] + "." + p[1]
 	}
