@@ -43,9 +43,27 @@ type ArtiCapaian struct {
 	Arti    string `json:"arti"`
 }
 
+// Profil adalah satu butir Bagian A. Butir berpilihan (mis. jalur kegiatan) hanya menerima nilai dari Pilihan.
 type Profil struct {
-	Kode  string `json:"kode"`
-	Label string `json:"label"`
+	Kode       string          `json:"kode"`
+	Label      string          `json:"label"`
+	Keterangan string          `json:"keterangan,omitempty"`
+	Pilihan    []PilihanProfil `json:"pilihan,omitempty"`
+	Kolom      []KolomProfil   `json:"kolom,omitempty"`
+}
+
+type PilihanProfil struct {
+	Nilai string `json:"nilai"`
+	Teks  string `json:"teks"`
+}
+
+// KolomProfil = satu kolom butir profil berbentuk baris berulang. Jenis "tahun" menerima empat angka;
+// kolom berpilihan hanya menerima nilai dari Pilihan.
+type KolomProfil struct {
+	Kode    string          `json:"kode"`
+	Label   string          `json:"label"`
+	Jenis   string          `json:"jenis,omitempty"`
+	Pilihan []PilihanProfil `json:"pilihan,omitempty"`
 }
 
 type TingkatTRL struct {
@@ -200,7 +218,20 @@ func (in *Instrumen) kodeDikenal() (capaian map[string]map[int]bool, dokumen, na
 		}
 	}
 	for _, p := range in.Profil {
-		profil[p.Kode] = true
+		if len(p.Kolom) == 0 {
+			profil[p.Kode] = true
+		}
 	}
 	return
+}
+
+// profilDaftar mengembalikan butir profil berbentuk baris berulang menurut kodenya.
+func (in *Instrumen) profilDaftar() map[string]Profil {
+	out := map[string]Profil{}
+	for _, p := range in.Profil {
+		if len(p.Kolom) > 0 {
+			out[p.Kode] = p
+		}
+	}
+	return out
 }

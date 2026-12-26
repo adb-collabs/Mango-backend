@@ -17,16 +17,25 @@ const (
 const (
 	MaksTeks   = 5000
 	MaksTautan = 2000
+	MaksBaris  = 50
 )
 
 // Formulir = seluruh isian Pusat Riset. Capaian disimpan sebagai persen dari pilihan yang dipilih.
 // Kunci bukti: kode jawaban naratif (H1), "trl.<t>" dan "irl.<r>" untuk satu tingkat, dan kode dokumen (dok.g<n>.<nama>).
 type Formulir struct {
-	Profil  map[string]string `bson:"profil" json:"profil"`
-	Jawaban map[string]string `bson:"jawaban" json:"jawaban"`
-	Capaian map[string]int    `bson:"capaian" json:"capaian"`
-	Dokumen map[string]string `bson:"dokumen" json:"dokumen"`
-	Bukti   map[string]string `bson:"bukti" json:"bukti"`
+	Profil  map[string]string       `bson:"profil" json:"profil"`
+	Jawaban map[string]string       `bson:"jawaban" json:"jawaban"`
+	Capaian map[string]int          `bson:"capaian" json:"capaian"`
+	Dokumen map[string]string       `bson:"dokumen" json:"dokumen"`
+	Bukti   map[string]string       `bson:"bukti" json:"bukti"`
+	Daftar  map[string]DaftarProfil `bson:"daftar" json:"daftar"`
+}
+
+// DaftarProfil = isian butir profil berbentuk baris berulang (mis. program yang sedang berjalan): baris berisi
+// nilai per kode kolom, atau BelumAda bila Pusat Riset memang belum memilikinya.
+type DaftarProfil struct {
+	BelumAda bool                `bson:"belum_ada" json:"belum_ada"`
+	Baris    []map[string]string `bson:"baris" json:"baris"`
 }
 
 // Bersihkan memangkas spasi dan membuang isian kosong.
@@ -44,6 +53,22 @@ func (f *Formulir) Bersihkan() {
 	if f.Capaian == nil {
 		f.Capaian = map[string]int{}
 	}
+	// Baris kosong dibuang; centang "Belum ada" mengosongkan barisnya.
+	daftar := map[string]DaftarProfil{}
+	for k, d := range f.Daftar {
+		baris := []map[string]string{}
+		if !d.BelumAda {
+			for _, b := range d.Baris {
+				if b = trim(b); len(b) > 0 {
+					baris = append(baris, b)
+				}
+			}
+		}
+		if d.BelumAda || len(baris) > 0 {
+			daftar[k] = DaftarProfil{BelumAda: d.BelumAda, Baris: baris}
+		}
+	}
+	f.Daftar = daftar
 }
 
 // Isian mengubah formulir menjadi masukan mesin hitung.
@@ -96,12 +121,49 @@ func (in *Instrumen) Validasi(f *Formulir) error {
 			return fmt.Errorf("jawaban %s melebihi %d karakter", k, MaksTeks)
 		}
 	}
+	pilihanProfil := map[string]map[string]bool{}
+	for _, p := range in.Profil {
+		if len(p.Pilihan) > 0 {
+			pilihanProfil[p.Kode] = map[string]bool{}
+			for _, x := range p.Pilihan {
+				pilihanProfil[p.Kode][x.Nilai] = true
+			}
+		}
+	}
 	for k, v := range f.Profil {
 		if !pro[k] {
 			return fmt.Errorf("butir profil tidak dikenal: %s", k)
 		}
 		if len([]rune(v)) > MaksTeks {
 			return fmt.Errorf("profil %s melebihi %d karakter", k, MaksTeks)
+		}
+		if sah, ok := pilihanProfil[k]; ok && !sah[v] {
+			return fmt.Errorf("profil %s bukan salah satu pilihan butir itu", k)
+		}
+	}
+	pd := in.profilDaftar()
+	for k, d := range f.Daftar {
+		p, ok := pd[k]
+		if !ok {
+			return fmt.Errorf("butir daftar profil tidak dikenal: %s", k)
+		}
+		if len(d.Baris) > MaksBaris {
+			return fmt.Errorf("profil %s melebihi %d baris", k, MaksBaris)
+		}
+		kolom := map[string]KolomProfil{}
+		for _, c := range p.Kolom {
+			kolom[c.Kode] = c
+		}
+		for i, b := range d.Baris {
+			for ck, v := range b {
+				c, ok := kolom[ck]
+				if !ok {
+					return fmt.Errorf("kolom tidak dikenal pada profil %s: %s", k, ck)
+				}
+				if err := c.periksaNilai(v); err != nil {
+					return fmt.Errorf("profil %s baris %d, %s: %v", k, i+1, c.Label, err)
+				}
+			}
 		}
 	}
 	for k, v := range f.Bukti {
@@ -110,6 +172,27 @@ func (in *Instrumen) Validasi(f *Formulir) error {
 		}
 		if len(v) > MaksTautan {
 			return fmt.Errorf("tautan bukti %s terlalu panjang", k)
+		}
+	}
+	return nil
+}
+
+// periksaNilai menolak nilai kolom yang melampaui batas, di luar pilihan, atau tahun yang bukan empat angka.
+func (c KolomProfil) periksaNilai(v string) error {
+	if len([]rune(v)) > MaksTeks {
+		return fmt.Errorf("melebihi %d karakter", MaksTeks)
+	}
+	if len(c.Pilihan) > 0 {
+		for _, x := range c.Pilihan {
+			if x.Nilai == v {
+				return nil
+			}
+		}
+		return fmt.Errorf("bukan salah satu pilihan")
+	}
+	if c.Jenis == "tahun" {
+		if len(v) != 4 || strings.Trim(v, "0123456789") != "" {
+			return fmt.Errorf("tahun harus empat angka")
 		}
 	}
 	return nil
@@ -124,6 +207,21 @@ func tautanSah(s string) bool {
 func (in *Instrumen) Periksa(f *Formulir) []string {
 	var out []string
 	for _, p := range in.Profil {
+		if len(p.Kolom) > 0 {
+			d := f.Daftar[p.Kode]
+			if !d.BelumAda && len(d.Baris) == 0 {
+				out = append(out, fmt.Sprintf("Profil: %s belum diisi (tambahkan minimal satu baris atau centang Belum ada)", p.Label))
+			}
+			for i, b := range d.Baris {
+				for _, c := range p.Kolom {
+					if b[c.Kode] == "" {
+						out = append(out, fmt.Sprintf("Profil: %s baris %d belum lengkap (%s kosong)", p.Label, i+1, c.Label))
+						break
+					}
+				}
+			}
+			continue
+		}
 		if f.Profil[p.Kode] == "" {
 			out = append(out, fmt.Sprintf("Profil: %s belum diisi", p.Label))
 		}

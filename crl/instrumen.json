@@ -64,10 +64,6 @@
    "label": "Nama pengisi"
   },
   {
-   "kode": "tanggal",
-   "label": "Tanggal pengisian"
-  },
-  {
    "kode": "s2",
    "label": "Jumlah anggota bergelar S2"
   },
@@ -81,23 +77,169 @@
   },
   {
    "kode": "program",
-   "label": "Program yang sedang berjalan"
+   "label": "Program yang sedang berjalan",
+   "keterangan": "Tambahkan satu baris untuk setiap program.",
+   "kolom": [
+    {
+     "kode": "nama",
+     "label": "Nama program"
+    },
+    {
+     "kode": "sumber",
+     "label": "Sumber dana"
+    },
+    {
+     "kode": "mulai",
+     "label": "Tahun mulai",
+     "jenis": "tahun"
+    },
+    {
+     "kode": "selesai",
+     "label": "Tahun selesai",
+     "jenis": "tahun"
+    }
+   ]
   },
   {
    "kode": "produk",
-   "label": "Produk atau layanan yang sudah ada"
+   "label": "Produk atau layanan yang sudah ada",
+   "keterangan": "Tambahkan satu baris untuk setiap produk atau layanan.",
+   "kolom": [
+    {
+     "kode": "nama",
+     "label": "Nama produk atau layanan"
+    },
+    {
+     "kode": "jenis",
+     "label": "Jenis",
+     "pilihan": [
+      {
+       "nilai": "Produk",
+       "teks": "Produk"
+      },
+      {
+       "nilai": "Layanan",
+       "teks": "Layanan"
+      }
+     ]
+    },
+    {
+     "kode": "tahap",
+     "label": "Tahap",
+     "pilihan": [
+      {
+       "nilai": "Rancangan",
+       "teks": "Rancangan"
+      },
+      {
+       "nilai": "Prototipe",
+       "teks": "Prototipe"
+      },
+      {
+       "nilai": "Sudah dipakai",
+       "teks": "Sudah dipakai"
+      }
+     ]
+    },
+    {
+     "kode": "pengguna",
+     "label": "Pengguna atau mitra"
+    }
+   ]
   },
   {
    "kode": "mitra_luar",
-   "label": "Mitra luar (instansi, industri, UMKM, masyarakat)"
+   "label": "Mitra luar (instansi, industri, UMKM, masyarakat)",
+   "keterangan": "Tambahkan satu baris untuk setiap mitra.",
+   "kolom": [
+    {
+     "kode": "nama",
+     "label": "Nama mitra"
+    },
+    {
+     "kode": "jenis",
+     "label": "Jenis mitra",
+     "pilihan": [
+      {
+       "nilai": "Instansi",
+       "teks": "Instansi"
+      },
+      {
+       "nilai": "Industri",
+       "teks": "Industri"
+      },
+      {
+       "nilai": "UMKM",
+       "teks": "UMKM"
+      },
+      {
+       "nilai": "Masyarakat",
+       "teks": "Masyarakat"
+      }
+     ]
+    },
+    {
+     "kode": "bentuk",
+     "label": "Bentuk kerja sama"
+    },
+    {
+     "kode": "mulai",
+     "label": "Tahun mulai",
+     "jenis": "tahun"
+    }
+   ]
   },
   {
    "kode": "poksi_mitra",
-   "label": "Pusat Riset lain yang sudah atau akan diajak berkolaborasi, dan kegiatannya"
+   "label": "Pusat Riset lain yang sudah atau akan diajak berkolaborasi, dan kegiatannya",
+   "keterangan": "Tambahkan satu baris untuk setiap Pusat Riset.",
+   "kolom": [
+    {
+     "kode": "nama",
+     "label": "Nama Pusat Riset"
+    },
+    {
+     "kode": "kegiatan",
+     "label": "Kegiatan"
+    },
+    {
+     "kode": "status",
+     "label": "Status",
+     "pilihan": [
+      {
+       "nilai": "Sudah berjalan",
+       "teks": "Sudah berjalan"
+      },
+      {
+       "nilai": "Direncanakan",
+       "teks": "Direncanakan"
+      }
+     ]
+    }
+   ]
   },
   {
    "kode": "unggulan",
    "label": "Produk atau kegiatan unggulan yang dinilai pada TRL 4 sampai 9"
+  },
+  {
+   "kode": "jalur",
+   "label": "Jalur kegiatan Pusat Riset",
+   "keterangan": "Menentukan daftar indikator TRL dan IRL serta jalur dokumen gate yang ditampilkan pada Bagian B.",
+   "pilihan": [
+    {
+     "nilai": "umum",
+     "teks": "Teknologi dan produk"
+    },
+    {
+     "nilai": "padanan",
+     "teks": "Layanan dan sosial humaniora"
+    },
+    {
+     "nilai": "keduanya",
+     "teks": "Teknologi dan produk serta layanan dan sosial humaniora"
+    }
+   ]
   }
  ],
  "trl": [

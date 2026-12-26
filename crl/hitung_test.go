@@ -1,6 +1,9 @@
 package crl
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func instrumen(t *testing.T) *Instrumen {
 	t.Helper()
@@ -294,5 +297,78 @@ func TestProfilInovasi(t *testing.T) {
 	}
 	if err := in.Validasi(&Formulir{Capaian: map[string]int{"kat.teknologi.1": 100}}); err == nil {
 		t.Fatal("kode Katsinov tidak lagi dikenal dan seharusnya ditolak")
+	}
+}
+
+func TestProfilJalur(t *testing.T) {
+	in := instrumen(t)
+	var jalur *Profil
+	for i := range in.Profil {
+		if in.Profil[i].Kode == "jalur" {
+			jalur = &in.Profil[i]
+		}
+	}
+	if jalur == nil || len(jalur.Pilihan) != 3 {
+		t.Fatalf("butir profil jalur dengan tiga pilihan tidak ada: %+v", jalur)
+	}
+	for _, v := range []string{"umum", "padanan", "keduanya"} {
+		if err := in.Validasi(&Formulir{Profil: map[string]string{"jalur": v}}); err != nil {
+			t.Fatalf("jalur %q seharusnya sah: %v", v, err)
+		}
+	}
+	if err := in.Validasi(&Formulir{Profil: map[string]string{"jalur": "soshum"}}); err == nil {
+		t.Fatal("jalur di luar pilihan seharusnya ditolak")
+	}
+	if err := in.Validasi(&Formulir{Profil: map[string]string{"kepakaran": "bebas"}}); err != nil {
+		t.Fatalf("butir profil teks bebas seharusnya sah: %v", err)
+	}
+}
+
+func TestProfilDaftar(t *testing.T) {
+	in := instrumen(t)
+	program := map[string]string{"nama": "Pendampingan UMKM", "sumber": "Hibah internal", "mulai": "2025", "selesai": "2026"}
+	sah := &Formulir{Daftar: map[string]DaftarProfil{"program": {Baris: []map[string]string{program}}, "mitra_luar": {BelumAda: true}}}
+	if err := in.Validasi(sah); err != nil {
+		t.Fatalf("daftar sah ditolak: %v", err)
+	}
+	salah := map[string]*Formulir{
+		"kolom tidak dikenal": {Daftar: map[string]DaftarProfil{"program": {Baris: []map[string]string{{"anggaran": "1"}}}}},
+		"pilihan di luar":     {Daftar: map[string]DaftarProfil{"produk": {Baris: []map[string]string{{"jenis": "Jasa"}}}}},
+		"tahun bukan angka":   {Daftar: map[string]DaftarProfil{"program": {Baris: []map[string]string{{"mulai": "20a5"}}}}},
+		"butir bukan daftar":  {Daftar: map[string]DaftarProfil{"kepakaran": {BelumAda: true}}},
+		"daftar sebagai teks": {Profil: map[string]string{"program": "Pendampingan UMKM"}},
+	}
+	for nama, f := range salah {
+		if err := in.Validasi(f); err == nil {
+			t.Errorf("%s seharusnya ditolak", nama)
+		}
+	}
+
+	f := &Formulir{Daftar: map[string]DaftarProfil{
+		"program":     {Baris: []map[string]string{program, {"nama": "Program kedua"}, {"nama": "  "}}},
+		"mitra_luar":  {BelumAda: true, Baris: []map[string]string{{"nama": "dibuang"}}},
+		"poksi_mitra": {Baris: []map[string]string{}},
+	}}
+	f.Bersihkan()
+	if n := len(f.Daftar["program"].Baris); n != 2 {
+		t.Fatalf("baris kosong harus dibuang: %d baris", n)
+	}
+	if len(f.Daftar["mitra_luar"].Baris) != 0 {
+		t.Fatal("centang Belum ada harus mengosongkan baris")
+	}
+	if _, ada := f.Daftar["poksi_mitra"]; ada {
+		t.Fatal("daftar tanpa baris dan tanpa centang harus dibuang")
+	}
+	masalah := strings.Join(in.Periksa(f), "\n")
+	for _, m := range []string{
+		"Profil: Program yang sedang berjalan baris 2 belum lengkap (Sumber dana kosong)",
+		"Profil: Produk atau layanan yang sudah ada belum diisi (tambahkan minimal satu baris atau centang Belum ada)",
+	} {
+		if !strings.Contains(masalah, m) {
+			t.Errorf("pesan tidak muncul: %q dalam\n%s", m, masalah)
+		}
+	}
+	if strings.Contains(masalah, "Mitra luar") || strings.Contains(masalah, "baris 1 belum lengkap") {
+		t.Errorf("mitra Belum ada dan baris lengkap tidak boleh dilaporkan:\n%s", masalah)
 	}
 }

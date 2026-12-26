@@ -15,8 +15,18 @@ func formulirCRL2(t *testing.T, e *testutil.Env, denganBukti bool) map[string]an
 	want(t, r, 200, "instrumen publik")
 	ins := asMap(r.Map()["instrumen"])
 	profil, capaian, dokumen, bukti := map[string]any{}, map[string]any{}, map[string]any{}, map[string]any{}
+	daftar := map[string]any{}
 	for _, p := range asList(ins["profil"]) {
-		profil[asMap(p)["kode"].(string)] = "isi " + asMap(p)["label"].(string)
+		m := asMap(p)
+		if len(asList(m["kolom"])) > 0 {
+			daftar[m["kode"].(string)] = map[string]any{"belum_ada": true} // butir baris berulang
+			continue
+		}
+		if pil := asList(m["pilihan"]); len(pil) > 0 {
+			profil[m["kode"].(string)] = asMap(pil[0])["nilai"] // butir berpilihan (jalur) memakai nilai pilihan pertama
+			continue
+		}
+		profil[m["kode"].(string)] = "isi " + m["label"].(string)
 	}
 	for _, x := range asList(ins["trl"]) {
 		tk := asMap(x)
@@ -47,7 +57,7 @@ func formulirCRL2(t *testing.T, e *testutil.Env, denganBukti bool) map[string]an
 	if !denganBukti {
 		bukti = map[string]any{}
 	}
-	return map[string]any{"profil": profil, "jawaban": map[string]any{"H1": "riset dasar sudah berjalan"},
+	return map[string]any{"profil": profil, "daftar": daftar, "jawaban": map[string]any{"H1": "riset dasar sudah berjalan"},
 		"capaian": capaian, "dokumen": dokumen, "bukti": bukti}
 }
 

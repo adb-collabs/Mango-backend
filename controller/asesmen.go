@@ -116,7 +116,7 @@ func SimpanAsesmenSaya(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	t := now()
-	set := bson.M{"profil": f.Profil, "jawaban": f.Jawaban, "capaian": f.Capaian, "dokumen": f.Dokumen, "bukti": f.Bukti,
+	set := bson.M{"profil": f.Profil, "jawaban": f.Jawaban, "capaian": f.Capaian, "dokumen": f.Dokumen, "bukti": f.Bukti, "daftar": f.Daftar,
 		"status": model.AsesmenDraf, "diubah_oleh": helper.GetUserID(r), "updated_at": t}
 	if err := helper.UpdateOneDoc(model.CollAsesmen, bson.M{"_id": a.ID}, set); err != nil {
 		helper.WriteDBError(w, "Asesmen.simpan", err)
