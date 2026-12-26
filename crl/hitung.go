@@ -42,6 +42,8 @@ type Hasil struct {
 	Kekurangan  *Kekurangan `json:"kekurangan,omitempty"`
 	// Pelengkap masukan ACC; tidak mengubah CRL.
 	Profil *HasilProfil `json:"profil_inovasi,omitempty"`
+	// Kunci bukti yang belum diisi saat formulir dikirim (bukti opsional); penanda di rapor dan panel ACC.
+	BuktiBelumAda []string `json:"bukti_belum_ada,omitempty"`
 }
 
 // HasilProfil: tingkat tiap dimensi profil kesiapan inovasi (0 = belum dipilih), titik lemah, dan rata-rata.

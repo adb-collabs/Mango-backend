@@ -177,6 +177,43 @@ func (in *Instrumen) Validasi(f *Formulir) error {
 	return nil
 }
 
+// BuktiBelumAda mendaftar kunci bukti yang tautannya kosong padahal isiannya menyatakan ada: tingkat TRL atau IRL
+// dengan capaian di atas 0, dimensi profil inovasi yang dipilih, dokumen berstatus Ada, dan jawaban kegiatan,
+// talenta, dan dasar (H1–R3) selain "belum ada". Bukti bersifat opsional; daftar ini menjadi penanda di rapor.
+func (in *Instrumen) BuktiBelumAda(f *Formulir) []string {
+	perlu := map[string]bool{}
+	for k, v := range f.Capaian {
+		if v > 0 {
+			perlu[KunciBukti(k)] = true
+		}
+	}
+	for k, v := range f.Dokumen {
+		if v == DokAda {
+			perlu[k] = true
+		}
+	}
+	for _, z := range in.Zona {
+		for _, q := range z.Tanya {
+			if j := f.Jawaban[q.Kode]; j != "" && !jawabanBelumAda(j) {
+				perlu[q.Kode] = true
+			}
+		}
+	}
+	out := []string{}
+	for k := range perlu {
+		if f.Bukti[k] == "" {
+			out = append(out, k)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// jawabanBelumAda: jawaban yang diawali "belum ada" tidak memerlukan bukti.
+func jawabanBelumAda(j string) bool {
+	return strings.HasPrefix(strings.ToLower(strings.TrimSpace(j)), "belum ada")
+}
+
 // periksaNilai menolak nilai kolom yang melampaui batas, di luar pilihan, atau tahun yang bukan empat angka.
 func (c KolomProfil) periksaNilai(v string) error {
 	if len([]rune(v)) > MaksTeks {
@@ -224,27 +261,6 @@ func (in *Instrumen) Periksa(f *Formulir) []string {
 		}
 		if f.Profil[p.Kode] == "" {
 			out = append(out, fmt.Sprintf("Profil: %s belum diisi", p.Label))
-		}
-	}
-	perluBukti := map[string]bool{}
-	for k, v := range f.Capaian {
-		if v > 0 {
-			perluBukti[KunciBukti(k)] = true
-		}
-	}
-	for k, v := range f.Dokumen {
-		if v == DokAda {
-			perluBukti[k] = true
-		}
-	}
-	kunci := make([]string, 0, len(perluBukti))
-	for k := range perluBukti {
-		kunci = append(kunci, k)
-	}
-	sort.Strings(kunci)
-	for _, k := range kunci {
-		if f.Bukti[k] == "" {
-			out = append(out, fmt.Sprintf("Bukti untuk %s belum diisi", k))
 		}
 	}
 	semua := make([]string, 0, len(f.Bukti))

@@ -241,8 +241,7 @@ func TestValidasiDanPeriksa(t *testing.T) {
 		t.Fatalf("validasi: %v", err)
 	}
 	masalah := in.Periksa(f)
-	ingin := map[string]bool{"Bukti untuk dok.g1.konsep belum diisi": false,
-		"Tautan bukti irl.1 bukan URL yang sah (harus diawali http:// atau https://)": false}
+	ingin := map[string]bool{"Tautan bukti irl.1 bukan URL yang sah (harus diawali http:// atau https://)": false}
 	for _, m := range masalah {
 		if _, ok := ingin[m]; ok {
 			ingin[m] = true
@@ -253,8 +252,9 @@ func TestValidasiDanPeriksa(t *testing.T) {
 			t.Fatalf("pesan tidak muncul: %q dalam %v", m, masalah)
 		}
 	}
-	if len(masalah) != len(in.Profil)+2 {
-		t.Fatalf("jumlah masalah %d, mau %d: %v", len(masalah), len(in.Profil)+2, masalah)
+	// Bukti opsional: bukti yang kosong tidak menahan pengiriman.
+	if len(masalah) != len(in.Profil)+1 {
+		t.Fatalf("jumlah masalah %d, mau %d: %v", len(masalah), len(in.Profil)+1, masalah)
 	}
 }
 
@@ -370,5 +370,20 @@ func TestProfilDaftar(t *testing.T) {
 	}
 	if strings.Contains(masalah, "Mitra luar") || strings.Contains(masalah, "baris 1 belum lengkap") {
 		t.Errorf("mitra Belum ada dan baris lengkap tidak boleh dilaporkan:\n%s", masalah)
+	}
+}
+
+func TestBuktiBelumAda(t *testing.T) {
+	in := instrumen(t)
+	f := &Formulir{
+		Capaian: map[string]int{"trl.1.u1": 80, "trl.2.u1": 0, "irl.1.u1": 100, in.ProfilInovasi.Dimensi[0].Kode: 3},
+		Dokumen: map[string]string{"dok.g1.konsep": DokAda, "dok.g2.mbd": DokBelum},
+		Jawaban: map[string]string{"H1": "Riset pemetaan kebutuhan UMKM", "H2": "Belum ada.", "T1": "belum ada kegiatan", "H4": "Butuh mitra uji"},
+		Bukti:   map[string]string{"irl.1": "https://contoh.id/irl-1"},
+	}
+	got := strings.Join(in.BuktiBelumAda(f), ",")
+	want := "H1,dok.g1.konsep," + in.ProfilInovasi.Dimensi[0].Kode + ",trl.1"
+	if got != want {
+		t.Fatalf("bukti belum ada = %q, mau %q", got, want)
 	}
 }

@@ -143,6 +143,7 @@ func KirimAsesmenSaya(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h := crl.Hitung(in, a.Formulir.Isian())
+	h.BuktiBelumAda = in.BuktiBelumAda(&a.Formulir)
 	t := now()
 	set := bson.M{"status": model.AsesmenTerkirim, "hasil": h, "dikirim_oleh": helper.GetUserID(r), "dikirim_at": t, "updated_at": t}
 	if err := helper.UpdateOneDoc(model.CollAsesmen, bson.M{"_id": a.ID}, set); err != nil {

@@ -86,11 +86,15 @@ func TestAlurFormulirCRL(t *testing.T) {
 	want(t, e.Do("PUT", "/asesmen/saya", map[string]any{"capaian": map[string]any{"trl.99.u1": 20}}, tokA), 400, "kode indikator asing")
 	want(t, e.Do("PUT", "/asesmen/saya", map[string]any{"dokumen": map[string]any{"dok.g1.konsep": "Mungkin"}}, tokA), 400, "status dokumen asing")
 
+	// Bukti opsional: kirim tanpa bukti diterima, dan bukti yang kosong ditandai di hasil.
 	want(t, e.Do("PUT", "/asesmen/saya", formulirCRL2(t, e, false), tokA), 200, "simpan draf tanpa bukti")
 	k := e.Do("POST", "/asesmen/saya/kirim", nil, tokA)
-	want(t, k, 422, "kirim tanpa bukti ditolak")
-	if len(asList(k.Map()["masalah"])) == 0 || !strings.Contains(string(k.Body), "Bukti untuk dok.g1.konsep") {
-		t.Errorf("daftar masalah harus menyebut bukti yang kurang: %s", k.Body)
+	want(t, k, 200, "kirim tanpa bukti diterima")
+	kosong := fmt.Sprint(asList(asMap(asMap(k.Map()["asesmen"])["hasil"])["bukti_belum_ada"]))
+	for _, kunci := range []string{"dok.g1.konsep", "trl.1", "irl.3", "H1"} {
+		if !strings.Contains(kosong, kunci) {
+			t.Errorf("bukti_belum_ada harus memuat %s: %s", kunci, kosong)
+		}
 	}
 
 	want(t, e.Do("PUT", "/asesmen/saya", formulirCRL2(t, e, true), tokA), 200, "simpan draf lengkap")
