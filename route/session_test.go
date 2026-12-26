@@ -2,6 +2,7 @@ package route_test
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"testing"
 	"time"
@@ -295,4 +296,32 @@ func TestSesiLoginGoogleIkutDibatasi(t *testing.T) {
 	want(t, e.Do("GET", "/me", nil, tok3), 200, "perangkat ketiga masuk")
 	want(t, e.Do("POST", "/logout", nil, tok3), 200, "logout")
 	want(t, e.Do("GET", "/me", nil, tok3), 401, "token Google tidak berlaku setelah logout")
+}
+
+// Sesi yang dibuat pada waktu yang sama persis (MongoDB menyimpan waktu sampai milidetik) tetap tergeser
+// menurut urutan pembuatan: yang terlama keluar lebih dulu, bukan sesi acak.
+func TestSesiTergeserBerurutanWalauWaktuSeri(t *testing.T) {
+	testutil.Setup(t)
+	orig := helper.Now
+	t.Cleanup(func() { helper.Now = orig })
+	beku := time.Date(2026, 12, 26, 4, 0, 0, 0, time.UTC)
+	helper.Now = func() time.Time { return beku }
+	for i := 0; i < 20; i++ {
+		uid := fmt.Sprintf("seri-%d", i)
+		var s [3]model.Session
+		for j := range s {
+			var err error
+			if s[j], err = helper.CreateSession(uid, nil); err != nil {
+				t.Fatalf("putaran %d: buat sesi: %v", i, err)
+			}
+		}
+		if _, err := helper.GetSession(s[0].ID, uid); err == nil {
+			t.Fatalf("putaran %d: sesi terlama tidak tergeser", i)
+		}
+		for _, x := range s[1:] {
+			if _, err := helper.GetSession(x.ID, uid); err != nil {
+				t.Fatalf("putaran %d: sesi yang lebih baru ikut tergeser: %v", i, err)
+			}
+		}
+	}
 }

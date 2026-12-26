@@ -36,8 +36,14 @@ const (
 // yang melebihi batas.
 func CreateSession(userID string, r *http.Request) (model.Session, error) {
 	t := Now().UTC()
+	// UUID v7 naik berurutan menurut waktu pembuatan (juga di dalam milidetik yang sama), sehingga _id menjadi
+	// pemutus seri yang benar bila last_seen_at dan created_at sama (MongoDB menyimpan waktu sampai milidetik).
+	id, err := uuid.NewV7()
+	if err != nil {
+		return model.Session{}, err
+	}
 	s := model.Session{
-		ID: uuid.NewString(), UserID: userID,
+		ID: id.String(), UserID: userID,
 		CreatedAt: t, LastSeenAt: t, ExpiresAt: t.Add(config.TokenExpiry),
 	}
 	if r != nil {
