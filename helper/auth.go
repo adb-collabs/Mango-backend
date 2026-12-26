@@ -146,10 +146,22 @@ func RequireEnrollment(next http.HandlerFunc) http.HandlerFunc {
 	})
 }
 
-func RequireAdmin(next http.HandlerFunc) http.HandlerFunc {
+// RequireStaf: Dir ACC atau Superadmin (panel CRL, dasbor, masukan).
+func RequireStaf(next http.HandlerFunc) http.HandlerFunc {
 	return RequireAuth(func(w http.ResponseWriter, r *http.Request) {
-		if CurrentUser(r).Role != model.RoleAdmin {
-			WriteError(w, http.StatusForbidden, "akses admin diperlukan")
+		if !model.RoleStaf(CurrentUser(r).Role) {
+			WriteError(w, http.StatusForbidden, "akses staf ACC diperlukan")
+			return
+		}
+		next(w, r)
+	})
+}
+
+// RequireSuperadmin: akun, peran, kode undangan, penautan akun, dan daftar Pusat Riset.
+func RequireSuperadmin(next http.HandlerFunc) http.HandlerFunc {
+	return RequireAuth(func(w http.ResponseWriter, r *http.Request) {
+		if CurrentUser(r).Role != model.RoleSuperadmin {
+			WriteError(w, http.StatusForbidden, "akses superadmin diperlukan")
 			return
 		}
 		next(w, r)

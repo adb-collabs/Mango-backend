@@ -43,7 +43,7 @@ Hasil hitung disimpan bersama versi aturannya.
 docker compose up -d                       # MongoDB di 127.0.0.1:27017
 cp .env.example .env
 go run ./tools/genkeys                     # tempel keluarannya ke .env
-go run ./tools/seed-admin --email admin@contoh.id --name "Admin"   # kata sandi lewat prompt
+go run ./tools/seed-admin --email admin@contoh.id --name "Admin"   # superadmin pertama; kata sandi lewat prompt
 go run ./run                               # http://localhost:8080
 ```
 
@@ -81,6 +81,9 @@ kosong, job deploy dilewati.
 | Publik | `GET /`, `POST /register`, `/login`, `/auth/google`, `/auth/forgot-password`, `/auth/reset-password`, `GET\|POST /logout`, `GET /instrumen` |
 | Pengguna | `GET /me`, `POST /me/profile`, `POST /api/enroll`, `GET /api/enrollments` |
 | Pusat Riset | `GET /asesmen/saya`, `PUT /asesmen/saya`, `POST /asesmen/saya/kirim` |
-| ACC | `/admin/dashboard`, `/admin/users`, `/admin/users/:id` (+ `toggle-active`, `revoke-sessions`, `change-role`), `/admin/invite-codes` (+ `:id/toggle`, `PATCH :id`), `/admin/enrollments` (+ `:id/approve`, `:id/revoke`), `/admin/poksi`, `/admin/crl`, `/admin/crl.csv`, `/admin/crl/:id`, `PUT /admin/crl/:id/masukan` |
+| Dir ACC dan Superadmin | `/admin/dashboard` (Dir ACC hanya angka formulir dan Pusat Riset), `/admin/crl`, `/admin/crl.csv`, `/admin/crl/:id`, `PUT /admin/crl/:id/masukan` |
+| Superadmin | `/admin/users`, `/admin/users/:id` (+ `toggle-active`, `revoke-sessions`, `change-role`), `/admin/invite-codes` (+ `:id/toggle`, `PATCH :id`), `/admin/enrollments` (+ `:id/approve`, `:id/revoke`), `/admin/poksi` |
 
 Autentikasi lewat header `Authorization: Bearer <token PASETO V4 public>`.
+
+Peran akun: `user` (pengurus Pusat Riset), `diracc` (Dir ACC: rekap CRL, isian, CSV, dan masukan), dan `superadmin` (seluruh panel ACC). Pendaftaran selalu membuat `user`; Superadmin mengubah peran lewat `change-role`. Akun berperan lama `admin` diubah menjadi `superadmin` saat koneksi database dibuka.

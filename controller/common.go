@@ -68,7 +68,7 @@ func now() time.Time { return helper.Now().UTC() }
 
 // nextRedirect menentukan halaman tujuan berdasarkan kelengkapan akun.
 func nextRedirect(u *model.User) (string, error) {
-	if u.Role == model.RoleAdmin {
+	if model.RoleStaf(u.Role) {
 		return pathAdmin, nil
 	}
 	if len(strings.TrimSpace(u.Affiliation)) < 2 {

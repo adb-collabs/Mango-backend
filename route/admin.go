@@ -7,22 +7,27 @@ import (
 	"crlpoksi.local/gocroot/helper"
 )
 
-// handleAdmin: semua rute memerlukan role admin.
+// handleAdmin: rute panel ACC.
+//
+// Dir ACC atau Superadmin:
 //
 //	GET  /admin, /admin/dashboard
+//	GET  /admin/crl, /admin/crl.csv, /admin/crl/:id; PUT /admin/crl/:id/masukan
+//
+// Superadmin saja:
+//
 //	GET  /admin/users, /admin/users/:id
 //	POST /admin/users/:id/toggle-active, /admin/users/:id/change-role,
 //	     /admin/users/:id/revoke-sessions
 //	GET|POST /admin/invite-codes; POST /admin/invite-codes/:id/toggle; PATCH /admin/invite-codes/:id
 //	GET  /admin/enrollments; POST /admin/enrollments/:id/{approve,revoke}
 //	GET|POST /admin/poksi
-//	GET  /admin/crl, /admin/crl.csv, /admin/crl/:id; PUT /admin/crl/:id/masukan
 func handleAdmin(w http.ResponseWriter, r *http.Request) {
 	m, p := r.Method, r.URL.Path
-	admin := helper.RequireAdmin
+	staf, admin := helper.RequireStaf, helper.RequireSuperadmin
 	switch {
 	case m == http.MethodGet && (p == "/admin" || p == "/admin/dashboard"):
-		admin(controller.AdminDashboard)(w, r)
+		staf(controller.AdminDashboard)(w, r)
 
 	case m == http.MethodGet && p == "/admin/users":
 		admin(controller.AdminUsers)(w, r)
@@ -57,13 +62,13 @@ func handleAdmin(w http.ResponseWriter, r *http.Request) {
 		admin(controller.AdminCreatePoksi)(w, r)
 
 	case m == http.MethodGet && p == "/admin/crl":
-		admin(controller.AdminRekapCRL)(w, r)
+		staf(controller.AdminRekapCRL)(w, r)
 	case m == http.MethodGet && p == "/admin/crl.csv":
-		admin(controller.AdminRekapCSV)(w, r)
+		staf(controller.AdminRekapCSV)(w, r)
 	case m == http.MethodPut && helper.URLParam(p, "/admin/crl/:id/masukan"):
-		admin(controller.AdminMasukanCRL)(w, r)
+		staf(controller.AdminMasukanCRL)(w, r)
 	case m == http.MethodGet && helper.URLParam(p, "/admin/crl/:id"):
-		admin(controller.AdminDetailCRL)(w, r)
+		staf(controller.AdminDetailCRL)(w, r)
 
 	default:
 		controller.NotFound(w, r)

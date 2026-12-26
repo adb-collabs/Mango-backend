@@ -211,16 +211,27 @@ func (e *Env) Login(email, password string) Resp {
 	return e.Do("POST", "/login", map[string]string{"email": email, "password": password}, "", "X-Forwarded-For", "10.1.0."+strconv.Itoa(uniq()%250+1))
 }
 
-// MakeAdmin mendaftarkan user lalu menaikkannya menjadi admin langsung di DB
-// (tak ada jalur API untuk admin pertama; lihat tools/seed-admin).
+// MakeAdmin mendaftarkan user lalu menaikkannya menjadi superadmin langsung di DB
+// (tak ada jalur API untuk superadmin pertama; lihat tools/seed-admin).
 func (e *Env) MakeAdmin() (token, userID string) {
 	e.T.Helper()
-	email := Email("admin")
+	return e.makeStaf(model.RoleSuperadmin)
+}
+
+// MakeDirACC mendaftarkan user lalu menjadikannya Dir ACC langsung di DB.
+func (e *Env) MakeDirACC() (token, userID string) {
+	e.T.Helper()
+	return e.makeStaf(model.RoleDirACC)
+}
+
+func (e *Env) makeStaf(role string) (token, userID string) {
+	e.T.Helper()
+	email := Email(role)
 	_, id, resp := e.Register(email, "")
 	if resp.Code != http.StatusCreated {
-		e.T.Fatalf("daftar admin: %d %s", resp.Code, resp.Body)
+		e.T.Fatalf("daftar %s: %d %s", role, resp.Code, resp.Body)
 	}
-	if _, err := e.DB.Collection(model.CollUsers).UpdateOne(context.Background(), bson.M{"_id": id}, bson.M{"$set": bson.M{"role": model.RoleAdmin}}); err != nil {
+	if _, err := e.DB.Collection(model.CollUsers).UpdateOne(context.Background(), bson.M{"_id": id}, bson.M{"$set": bson.M{"role": role}}); err != nil {
 		e.T.Fatal(err)
 	}
 	l := e.Login(email, Password)

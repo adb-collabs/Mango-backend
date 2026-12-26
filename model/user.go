@@ -12,12 +12,21 @@ const (
 	CollAuthThrottle = "auth_throttle"
 )
 
+// Peran akun. Pengurus Pusat Riset mengisi formulir; Dir ACC membaca panel CRL dan memberi masukan;
+// Superadmin memegang seluruh panel ACC (akun, peran, kode undangan, penautan, Pusat Riset).
 const (
-	RoleUser  = "user"
-	RoleAdmin = "admin"
+	RoleUser       = "user"
+	RoleDirACC     = "diracc"
+	RoleSuperadmin = "superadmin"
 )
 
-// User = akun peserta atau admin. _id berupa UUID string.
+// RoleSah: peran yang dapat diberikan lewat panel ACC.
+func RoleSah(r string) bool { return r == RoleUser || r == RoleDirACC || r == RoleSuperadmin }
+
+// RoleStaf: peran yang membuka panel ACC.
+func RoleStaf(r string) bool { return r == RoleDirACC || r == RoleSuperadmin }
+
+// User = akun pengurus Pusat Riset atau staf ACC. _id berupa UUID string.
 type User struct {
 	ID           string `bson:"_id" json:"id"`
 	Name         string `bson:"name" json:"name"`

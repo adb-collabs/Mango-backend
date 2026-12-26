@@ -1,4 +1,4 @@
-// seed-admin membuat akun admin pertama.
+// seed-admin membuat akun superadmin pertama.
 //
 //	go run ./tools/seed-admin --email admin@contoh.id --name "Nama Admin"
 //	go run ./tools/seed-admin --email peserta@contoh.id --promote
@@ -25,9 +25,9 @@ import (
 )
 
 func main() {
-	email := flag.String("email", "", "email admin (wajib)")
+	email := flag.String("email", "", "email superadmin (wajib)")
 	name := flag.String("name", "", "nama tampil (bawaan: Administrator)")
-	promote := flag.Bool("promote", false, "jadikan akun yang sudah ada sebagai admin")
+	promote := flag.Bool("promote", false, "jadikan akun yang sudah ada sebagai superadmin")
 	flag.Parse()
 	if *email == "" {
 		fmt.Fprintln(os.Stderr, "wajib: --email")
@@ -53,11 +53,11 @@ func main() {
 		fmt.Fprintln(os.Stderr, "gagal:", err)
 		os.Exit(1)
 	case created:
-		fmt.Printf("admin dibuat: %s (db: %s)\n", strings.ToLower(*email), config.MongoDBName)
+		fmt.Printf("superadmin dibuat: %s (db: %s)\n", strings.ToLower(*email), config.MongoDBName)
 	case *promote:
-		fmt.Printf("akun dijadikan admin: %s\n", strings.ToLower(*email))
+		fmt.Printf("akun dijadikan superadmin: %s\n", strings.ToLower(*email))
 	default:
-		fmt.Printf("sudah admin aktif, tidak ada perubahan: %s\n", strings.ToLower(*email))
+		fmt.Printf("sudah superadmin aktif, tidak ada perubahan: %s\n", strings.ToLower(*email))
 	}
 }
 

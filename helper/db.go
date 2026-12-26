@@ -88,7 +88,17 @@ func connect() (*mongo.Database, error) {
 		_ = client.Disconnect(context.Background())
 		return nil, fmt.Errorf("indeks: %w", err)
 	}
+	if err := MigrateRoles(ctx, d); err != nil {
+		_ = client.Disconnect(context.Background())
+		return nil, fmt.Errorf("migrasi peran: %w", err)
+	}
 	return d, nil
+}
+
+// MigrateRoles mengganti peran lama "admin" menjadi superadmin. Idempoten; dipanggil sekali per koneksi baru.
+func MigrateRoles(ctx context.Context, d *mongo.Database) error {
+	_, err := d.Collection(model.CollUsers).UpdateMany(ctx, bson.M{"role": "admin"}, bson.M{"$set": bson.M{"role": model.RoleSuperadmin}})
+	return err
 }
 
 // SetDB menyuntikkan database (dipakai uji).

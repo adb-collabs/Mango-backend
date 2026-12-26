@@ -45,12 +45,21 @@ func userIDsMatching(q string) ([]string, error) {
 	return ids, nil
 }
 
-// AdminDashboard — GET /admin/dashboard
+// AdminDashboard — GET /admin/dashboard. Dir ACC hanya menerima angka formulir dan Pusat Riset;
+// angka akun, penautan, dan kode undangan hanya untuk Superadmin.
 func AdminDashboard(w http.ResponseWriter, r *http.Request) {
 	t := now()
 	count := func(coll string, f bson.M) int64 {
 		n, _ := helper.CountDocs(coll, f)
 		return n
+	}
+	asesmen := map[string]int64{
+		"draf":     count(model.CollAsesmen, bson.M{"status": model.AsesmenDraf}),
+		"terkirim": count(model.CollAsesmen, bson.M{"status": model.AsesmenTerkirim}),
+	}
+	if helper.CurrentUser(r).Role != model.RoleSuperadmin {
+		helper.WriteJSON(w, http.StatusOK, map[string]any{"status": "ok", "poksi": count(model.CollPoksi, bson.M{}), "asesmen": asesmen})
+		return
 	}
 	codes, err := helper.GetAllDocs[model.InviteCode](model.CollInviteCodes, bson.M{})
 	if err != nil {
@@ -66,20 +75,18 @@ func AdminDashboard(w http.ResponseWriter, r *http.Request) {
 	helper.WriteJSON(w, http.StatusOK, map[string]any{
 		"status": "ok",
 		"users": map[string]int64{
-			"total":    count(model.CollUsers, bson.M{}),
-			"aktif":    count(model.CollUsers, bson.M{"is_active": true}),
-			"nonaktif": count(model.CollUsers, bson.M{"is_active": false}),
-			"admin":    count(model.CollUsers, bson.M{"role": model.RoleAdmin}),
+			"total":      count(model.CollUsers, bson.M{}),
+			"aktif":      count(model.CollUsers, bson.M{"is_active": true}),
+			"nonaktif":   count(model.CollUsers, bson.M{"is_active": false}),
+			"diracc":     count(model.CollUsers, bson.M{"role": model.RoleDirACC}),
+			"superadmin": count(model.CollUsers, bson.M{"role": model.RoleSuperadmin}),
 		},
 		"enrollments": map[string]int64{
 			"pending":   count(model.CollEnrollments, bson.M{"status": model.EnrollmentPending}),
 			"disetujui": count(model.CollEnrollments, bson.M{"status": model.EnrollmentApproved}),
 		},
-		"poksi": count(model.CollPoksi, bson.M{}),
-		"asesmen": map[string]int64{
-			"draf":     count(model.CollAsesmen, bson.M{"status": model.AsesmenDraf}),
-			"terkirim": count(model.CollAsesmen, bson.M{"status": model.AsesmenTerkirim}),
-		},
+		"poksi":            count(model.CollPoksi, bson.M{}),
+		"asesmen":          asesmen,
 		"kode_undangan":    map[string]int{"total": len(codes), "dapat_dipakai": usable},
 		"pendaftar_7_hari": count(model.CollUsers, bson.M{"created_at": bson.M{"$gte": t.Add(-7 * 24 * time.Hour)}}),
 	})
@@ -109,7 +116,7 @@ func AdminUsers(w http.ResponseWriter, r *http.Request) {
 	if s := searchFilter(q.Get("q"), "name", "email"); s != nil {
 		filter = s
 	}
-	if role := q.Get("role"); role == model.RoleUser || role == model.RoleAdmin {
+	if role := q.Get("role"); model.RoleSah(role) {
 		filter["role"] = role
 	}
 	if a := q.Get("aktif"); a == "true" || a == "false" {
@@ -253,8 +260,8 @@ func AdminChangeRole(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Role string `json:"role"`
 	}
-	if err := helper.ReadJSON(w, r, &req); err != nil || (req.Role != model.RoleUser && req.Role != model.RoleAdmin) {
-		helper.WriteError(w, http.StatusBadRequest, "role harus user atau admin")
+	if err := helper.ReadJSON(w, r, &req); err != nil || !model.RoleSah(req.Role) {
+		helper.WriteError(w, http.StatusBadRequest, "role harus user, diracc, atau superadmin")
 		return
 	}
 	if id == helper.GetUserID(r) {
