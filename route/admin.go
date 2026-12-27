@@ -12,7 +12,7 @@ import (
 // Dir ACC atau Superadmin:
 //
 //	GET  /admin, /admin/dashboard
-//	GET  /admin/crl, /admin/crl.csv, /admin/crl/:id; PUT /admin/crl/:id/masukan
+//	GET  /admin/crl, /admin/crl.csv, /admin/crl/:id; PUT /admin/crl/:id/penetapan, /admin/crl/:id/masukan
 //
 // Superadmin saja:
 //
@@ -65,6 +65,8 @@ func handleAdmin(w http.ResponseWriter, r *http.Request) {
 		staf(controller.AdminRekapCRL)(w, r)
 	case m == http.MethodGet && p == "/admin/crl.csv":
 		staf(controller.AdminRekapCSV)(w, r)
+	case m == http.MethodPut && helper.URLParam(p, "/admin/crl/:id/penetapan"):
+		staf(controller.AdminPenetapanCRL)(w, r)
 	case m == http.MethodPut && helper.URLParam(p, "/admin/crl/:id/masukan"):
 		staf(controller.AdminMasukanCRL)(w, r)
 	case m == http.MethodGet && helper.URLParam(p, "/admin/crl/:id"):

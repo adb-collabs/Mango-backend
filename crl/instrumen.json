@@ -1,5 +1,5 @@
 {
- "versi_aturan": "2026-12-23 (Versi 2)",
+ "versi_aturan": "2026-12-27 (Versi 3)",
  "capaian": [
   0,
   20,
@@ -10,15 +10,13 @@
  ],
  "ambang": 80,
  "petunjuk": [
-  "Instrumen ini diisi oleh pengurus Pusat Riset, satu instrumen untuk satu Pusat Riset.",
-  "Bagian B diisi berurutan dari zona hulu, zona tengah, sampai zona hilir. Isi semua yang sudah dijalankan Pusat Riset, dan tulis \"belum ada\" pada yang memang belum ada.",
+  "Bagian A sampai Bagian D diisi oleh pengurus Pusat Riset, satu instrumen untuk satu Pusat Riset. Bagian E diisi oleh ACC.",
+  "Bagian A memuat identitas Pusat Riset. Bagian B memuat modalitas Pusat Riset: tulis setiap program, produk atau layanan, mitra, fasilitas, dan potensi komersialisasi yang dimiliki, dan tulis \"belum ada\" pada yang memang belum ada.",
   "Setiap tingkat TRL dan IRL memuat indikator teknologi dan produk serta padanannya untuk layanan dan sosial humaniora. Isi daftar yang sesuai dengan kegiatan Pusat Riset.",
-  "Setiap indikator dijawab dengan menulis satu huruf pilihan yang paling sesuai dengan keadaan Pusat Riset pada kolom Pilihan. Angka dalam kurung adalah capaian dalam persen. Suatu tingkat tercapai menurut aturan pada Bagian D.",
-  "Jawaban pada pertanyaan kegiatan, talenta, dan dasar, setiap pilihan dengan capaian di atas 0, dan setiap dokumen yang ada disertai bukti berupa tautan. Bukti dapat berupa dokumen, data, foto atau video, prototipe, catatan kegiatan, atau pernyataan mitra. Contoh bukti pada indikator hanya contoh; bukti lain yang setara boleh dipakai.",
+  "Setiap indikator dijawab dengan menulis satu huruf pilihan yang paling sesuai dengan keadaan Pusat Riset pada kolom Pilihan. Angka dalam kurung adalah capaian dalam persen. Suatu tingkat tercapai menurut aturan pada Bagian E.",
+  "Setiap tingkat TRL dan IRL yang memuat pilihan dengan capaian di atas 0 disertai bukti berupa tautan. Bukti dapat berupa dokumen, data, foto atau video, prototipe, catatan kegiatan, atau pernyataan mitra. Contoh bukti pada indikator hanya contoh; bukti lain yang setara boleh dipakai.",
   "Indikator TRL 1 sampai 3 diisi berdasarkan seluruh produk atau kegiatan Pusat Riset. Indikator TRL 4 sampai 9 diisi untuk satu produk atau kegiatan unggulan Pusat Riset.",
-  "Dokumen gate memiliki jalur teknologi dan produk serta jalur layanan dan sosial humaniora. Isi jalur yang sesuai dengan kegiatan Pusat Riset.",
-  "Bagian C. Profil kesiapan inovasi diisi untuk produk atau kegiatan unggulan dengan memilih satu tingkat 1 sampai 9 pada setiap dimensi.",
-  "CRL Pusat Riset dihitung langsung dari tingkat TRL dan IRL yang tercapai serta dokumen gate yang ada, dan hasilnya final. ACC memberikan masukan berdasarkan CRL tersebut. Profil kesiapan inovasi melengkapi masukan ACC dan tidak mengubah CRL."
+  "TRL dan IRL hasil pengisian adalah pernyataan Pusat Riset sendiri. ACC memeriksa ulang TRL dan IRL tersebut, lalu menetapkan CRL Pusat Riset menurut Bagian E."
  ],
  "arti_capaian": [
   {
@@ -49,35 +47,68 @@
  "profil": [
   {
    "kode": "nama_poksi",
-   "label": "Nama Pusat Riset"
+   "label": "Nama Pusat Riset",
+   "kelompok": "identitas"
   },
   {
    "kode": "ketua",
-   "label": "Ketua Pusat Riset"
+   "label": "Ketua Pusat Riset",
+   "kelompok": "identitas"
   },
   {
    "kode": "kontak",
-   "label": "Kontak (surel dan telepon)"
+   "label": "Kontak (surel dan telepon)",
+   "kelompok": "identitas"
   },
   {
    "kode": "pengisi",
-   "label": "Nama pengisi"
+   "label": "Nama pengisi",
+   "kelompok": "identitas"
   },
   {
    "kode": "s2",
-   "label": "Jumlah anggota bergelar S2"
+   "label": "Jumlah anggota bergelar S2",
+   "kelompok": "identitas"
   },
   {
    "kode": "s3",
-   "label": "Jumlah anggota bergelar S3"
+   "label": "Jumlah anggota bergelar S3",
+   "kelompok": "identitas"
   },
   {
    "kode": "kepakaran",
-   "label": "Bidang kepakaran utama"
+   "label": "Bidang kepakaran utama",
+   "kelompok": "identitas"
+  },
+  {
+   "kode": "jalur",
+   "label": "Jalur kegiatan Pusat Riset",
+   "keterangan": "Menentukan daftar indikator TRL dan IRL yang ditampilkan pada TRL-meter dan IRL-meter.",
+   "pilihan": [
+    {
+     "nilai": "umum",
+     "teks": "Teknologi dan produk"
+    },
+    {
+     "nilai": "padanan",
+     "teks": "Layanan dan sosial humaniora"
+    },
+    {
+     "nilai": "keduanya",
+     "teks": "Teknologi dan produk serta layanan dan sosial humaniora"
+    }
+   ],
+   "kelompok": "identitas"
+  },
+  {
+   "kode": "unggulan",
+   "label": "Produk atau kegiatan unggulan yang dinilai pada TRL 4 sampai 9",
+   "kelompok": "identitas"
   },
   {
    "kode": "program",
    "label": "Program yang sedang berjalan",
+   "kelompok": "modalitas",
    "keterangan": "Tambahkan satu baris untuk setiap program.",
    "kolom": [
     {
@@ -103,6 +134,7 @@
   {
    "kode": "produk",
    "label": "Produk atau layanan yang sudah ada",
+   "kelompok": "modalitas",
    "keterangan": "Tambahkan satu baris untuk setiap produk atau layanan.",
    "kolom": [
     {
@@ -150,6 +182,7 @@
   {
    "kode": "mitra_luar",
    "label": "Mitra luar (instansi, industri, UMKM, masyarakat)",
+   "kelompok": "modalitas",
    "keterangan": "Tambahkan satu baris untuk setiap mitra.",
    "kolom": [
     {
@@ -192,6 +225,7 @@
   {
    "kode": "poksi_mitra",
    "label": "Pusat Riset lain yang sudah atau akan diajak berkolaborasi, dan kegiatannya",
+   "kelompok": "modalitas",
    "keterangan": "Tambahkan satu baris untuk setiap Pusat Riset.",
    "kolom": [
     {
@@ -219,25 +253,86 @@
    ]
   },
   {
-   "kode": "unggulan",
-   "label": "Produk atau kegiatan unggulan yang dinilai pada TRL 4 sampai 9"
+   "kode": "prototipe",
+   "label": "Kemampuan membuat prototipe dan fasilitas yang dapat diakses untuk mendukung pembuatannya",
+   "kelompok": "modalitas",
+   "keterangan": "Tambahkan satu baris untuk setiap fasilitas atau kemampuan.",
+   "kolom": [
+    {
+     "kode": "nama",
+     "label": "Fasilitas atau kemampuan"
+    },
+    {
+     "kode": "pengelola",
+     "label": "Pemilik atau pengelola"
+    },
+    {
+     "kode": "akses",
+     "label": "Cara akses",
+     "pilihan": [
+      {
+       "nilai": "Milik Pusat Riset",
+       "teks": "Milik Pusat Riset"
+      },
+      {
+       "nilai": "Bersama di institusi",
+       "teks": "Bersama di institusi"
+      },
+      {
+       "nilai": "Kerja sama dengan mitra luar",
+       "teks": "Kerja sama dengan mitra luar"
+      }
+     ]
+    },
+    {
+     "kode": "dukungan",
+     "label": "Prototipe yang dapat didukung"
+    }
+   ]
   },
   {
-   "kode": "jalur",
-   "label": "Jalur kegiatan Pusat Riset",
-   "keterangan": "Menentukan daftar indikator TRL dan IRL serta jalur dokumen gate yang ditampilkan pada Bagian B.",
-   "pilihan": [
+   "kode": "komersialisasi",
+   "label": "Potensi kemampuan komersialisasi",
+   "kelompok": "modalitas",
+   "keterangan": "Tambahkan satu baris untuk setiap produk, layanan, atau kegiatan yang berpotensi dikomersialkan.",
+   "kolom": [
     {
-     "nilai": "umum",
-     "teks": "Teknologi dan produk"
+     "kode": "nama",
+     "label": "Produk, layanan, atau kegiatan"
     },
     {
-     "nilai": "padanan",
-     "teks": "Layanan dan sosial humaniora"
+     "kode": "pasar",
+     "label": "Calon pasar atau pengguna"
     },
     {
-     "nilai": "keduanya",
-     "teks": "Teknologi dan produk serta layanan dan sosial humaniora"
+     "kode": "bentuk",
+     "label": "Bentuk komersialisasi",
+     "pilihan": [
+      {
+       "nilai": "Penjualan langsung",
+       "teks": "Penjualan langsung"
+      },
+      {
+       "nilai": "Lisensi",
+       "teks": "Lisensi"
+      },
+      {
+       "nilai": "Spin-off",
+       "teks": "Spin-off"
+      },
+      {
+       "nilai": "Jasa atau layanan berbayar",
+       "teks": "Jasa atau layanan berbayar"
+      },
+      {
+       "nilai": "Kemitraan industri",
+       "teks": "Kemitraan industri"
+      }
+     ]
+    },
+    {
+     "kode": "kemampuan",
+     "label": "Kemampuan yang sudah dimiliki"
     }
    ]
   }
@@ -5881,747 +5976,78 @@
    ]
   }
  ],
- "profil_inovasi": {
-  "dimensi": [
-   {
-    "kode": "pin.1",
-    "nama": "Kesiapan pelanggan (Customer Readiness)",
-    "pilihan": [
-     {
-      "huruf": "1",
-      "capaian": 1,
-      "teks": "Asumsi awal kebutuhan pelanggan; belum ada validasi pasar."
-     },
-     {
-      "huruf": "2",
-      "capaian": 2,
-      "teks": "Identifikasi segmen pelanggan potensial dan hipotesis masalah."
-     },
-     {
-      "huruf": "3",
-      "capaian": 3,
-      "teks": "Wawancara awal dengan calon pengguna untuk mengonfirmasi masalah."
-     },
-     {
-      "huruf": "4",
-      "capaian": 4,
-      "teks": "Masalah tervalidasi; umpan balik pelanggan terhadap solusi konsep."
-     },
-     {
-      "huruf": "5",
-      "capaian": 5,
-      "teks": "Uji coba solusi/MVP langsung dengan pengguna awal (early adopters)."
-     },
-     {
-      "huruf": "6",
-      "capaian": 6,
-      "teks": "Pengguna aktif mulai memakai produk dan memberikan bukti nilai nyata."
-     },
-     {
-      "huruf": "7",
-      "capaian": 7,
-      "teks": "Pelanggan membayar pertama diperoleh secara berulang (repeatable)."
-     },
-     {
-      "huruf": "8",
-      "capaian": 8,
-      "teks": "Pertumbuhan basis pelanggan stabil dengan retensi yang terukur."
-     },
-     {
-      "huruf": "9",
-      "capaian": 9,
-      "teks": "Adopsi pasar luas; kepuasan dan loyalitas pelanggan terbukti kuat."
-     }
-    ]
-   },
-   {
-    "kode": "pin.2",
-    "nama": "Kesiapan model bisnis (Business Model Readiness)",
-    "pilihan": [
-     {
-      "huruf": "1",
-      "capaian": 1,
-      "teks": "Ide awal cara menghasilkan nilai/pendapatan belum terstruktur."
-     },
-     {
-      "huruf": "2",
-      "capaian": 2,
-      "teks": "Deskripsi model bisnis awal (Business Model Canvas draf 1)."
-     },
-     {
-      "huruf": "3",
-      "capaian": 3,
-      "teks": "Model bisnis dijelaskan dengan asumsi pendapatan dan struktur biaya."
-     },
-     {
-      "huruf": "4",
-      "capaian": 4,
-      "teks": "Perhitungan finansial awal (unit economics & titik impas) berbasis asumsi."
-     },
-     {
-      "huruf": "5",
-      "capaian": 5,
-      "teks": "Uji kelayakan komersial dan kesiapan membayar (willingness to pay)."
-     },
-     {
-      "huruf": "6",
-      "capaian": 6,
-      "teks": "Model bisnis diuji melalui transaksi percontohan (pilot sales/revenue)."
-     },
-     {
-      "huruf": "7",
-      "capaian": 7,
-      "teks": "Model bisnis terbukti layak secara finansial pada skala operasional awal."
-     },
-     {
-      "huruf": "8",
-      "capaian": 8,
-      "teks": "Skalabilitas model bisnis terkonfirmasi dengan margin yang sehat."
-     },
-     {
-      "huruf": "9",
-      "capaian": 9,
-      "teks": "Model bisnis berkelanjutan secara finansial, sosial, dan lingkungan."
-     }
-    ]
-   },
-   {
-    "kode": "pin.3",
-    "nama": "Kesiapan kekayaan intelektual (IPR Readiness)",
-    "pilihan": [
-     {
-      "huruf": "1",
-      "capaian": 1,
-      "teks": "Belum ada kesadaran atau identifikasi aset kekayaan intelektual."
-     },
-     {
-      "huruf": "2",
-      "capaian": 2,
-      "teks": "Identifikasi awal potensi HKI (paten, hak cipta, merek, rahasia dagang)."
-     },
-     {
-      "huruf": "3",
-      "capaian": 3,
-      "teks": "Penelusuran awal kebaruan (prior art search) & kebebasan beroperasi."
-     },
-     {
-      "huruf": "4",
-      "capaian": 4,
-      "teks": "Strategi perlindungan HKI awal dirumuskan sesuai model bisnis."
-     },
-     {
-      "huruf": "5",
-      "capaian": 5,
-      "teks": "Pengajuan aplikasi perlindungan HKI utama (misal: pendaftaran paten)."
-     },
-     {
-      "huruf": "6",
-      "capaian": 6,
-      "teks": "Manajemen portofolio HKI aktif; perjanjian kerahasiaan/lisensi siap."
-     },
-     {
-      "huruf": "7",
-      "capaian": 7,
-      "teks": "Hak HKI diberikan/terdaftar secara resmi di wilayah target utama."
-     },
-     {
-      "huruf": "8",
-      "capaian": 8,
-      "teks": "Perlindungan HKI kuat di pasar utama dengan mekanisme penegakan."
-     },
-     {
-      "huruf": "9",
-      "capaian": 9,
-      "teks": "Portofolio HKI terkelola penuh mendukung ekspansi dan keunggulan pasar."
-     }
-    ]
-   },
-   {
-    "kode": "pin.4",
-    "nama": "Kesiapan tim (Team Readiness)",
-    "pilihan": [
-     {
-      "huruf": "1",
-      "capaian": 1,
-      "teks": "Inisiator individu/tim awal tanpa pembagian peran yang jelas."
-     },
-     {
-      "huruf": "2",
-      "capaian": 2,
-      "teks": "Identifikasi kompetensi yang dibutuhkan untuk mengembangkan ide."
-     },
-     {
-      "huruf": "3",
-      "capaian": 3,
-      "teks": "Tim inti mulai terbentuk dengan komitmen waktu paruh waktu."
-     },
-     {
-      "huruf": "4",
-      "capaian": 4,
-      "teks": "Peran tim inti ditetapkan; keselarasan visi dan komitmen mulai teruji."
-     },
-     {
-      "huruf": "5",
-      "capaian": 5,
-      "teks": "Kompetensi kunci (teknis & bisnis) terpenuhi; pembagian ekuitas jelas."
-     },
-     {
-      "huruf": "6",
-      "capaian": 6,
-      "teks": "Tim bekerja penuh waktu atau terstruktur dengan tata kelola baik."
-     },
-     {
-      "huruf": "7",
-      "capaian": 7,
-      "teks": "Kapasitas tim diperluas untuk mendukung operasi dan penjualan awal."
-     },
-     {
-      "huruf": "8",
-      "capaian": 8,
-      "teks": "Organisasi lengkap dengan kepemimpinan dan budaya kerja matang."
-     },
-     {
-      "huruf": "9",
-      "capaian": 9,
-      "teks": "Tim berkinerja tinggi dan siap untuk ekspansi skala nasional/global."
-     }
-    ]
-   },
-   {
-    "kode": "pin.5",
-    "nama": "Kesiapan pendanaan (Funding Readiness)",
-    "pilihan": [
-     {
-      "huruf": "1",
-      "capaian": 1,
-      "teks": "Kebutuhan dana awal belum teridentifikasi; mengandalkan biaya pribadi."
-     },
-     {
-      "huruf": "2",
-      "capaian": 2,
-      "teks": "Estimasi kasar kebutuhan dana untuk tahap pembuktian konsep."
-     },
-     {
-      "huruf": "3",
-      "capaian": 3,
-      "teks": "Rencana pendanaan tahap awal (hibah riset/kompetisi) disusun."
-     },
-     {
-      "huruf": "4",
-      "capaian": 4,
-      "teks": "Pendanaan awal (pre-seed / hibah) diamankan untuk validasi."
-     },
-     {
-      "huruf": "5",
-      "capaian": 5,
-      "teks": "Dokumen investasi (pitch deck & proyeksi keuangan) siap untuk investor."
-     },
-     {
-      "huruf": "6",
-      "capaian": 6,
-      "teks": "Diskusi aktif dengan investor/mitra pendanaan; term sheet dijajaki."
-     },
-     {
-      "huruf": "7",
-      "capaian": 7,
-      "teks": "Pendanaan tahap pertumbuhan (seed/Series A) diamankan sesuai target."
-     },
-     {
-      "huruf": "8",
-      "capaian": 8,
-      "teks": "Arus kas operasional mulai menopang bisnis atau pendanaan ekspansi siap."
-     },
-     {
-      "huruf": "9",
-      "capaian": 9,
-      "teks": "Keberlanjutan finansial mandiri (profitable) atau akses modal terbuka luas."
-     }
-    ]
-   }
-  ]
- },
- "zona": [
+ "dimensi": [
   {
-   "kode": "H",
-   "nama": "Zona hulu",
-   "direktorat": "Direktorat Bina Talenta, Riset dan Kolaborasi",
-   "fokus": "TRL 1–4, IRL 1–3",
-   "gate": [
-    1,
-    2
-   ],
-   "trl": [
-    1,
-    2,
-    3,
-    4
-   ],
-   "irl": [
-    1,
-    2,
-    3
-   ],
-   "tanya": [
-    {
-     "kode": "H1",
-     "teks": "Riset atau kegiatan apa saja yang sedang atau sudah dijalankan Pusat Riset pada tahap riset dasar, perumusan konsep, atau pembuktian konsep? Untuk setiap riset, tulis judul, ketua, tahun, dan statusnya (berjalan atau selesai)."
-    },
-    {
-     "kode": "H2",
-     "teks": "Siapa saja anggota Pusat Riset yang terlibat dalam riset pada H1? Untuk setiap anggota, tulis nama, jenjang pendidikan terakhir, bidang kepakaran, dan perannya. Tulis juga nama ahli dari Pusat Riset lain yang dilibatkan beserta Pusat Riset asalnya."
-    },
-    {
-     "kode": "H3",
-     "teks": "Apa yang sudah dihasilkan atau diperoleh dari riset pada H1? Tulis judul publikasi, data penelitian yang dimiliki, hibah yang diperoleh (skema, pemberi dana, tahun), dan konsorsium riset yang diikuti."
-    }
-   ],
-   "judul_butuh": "Kebutuhan menuju Gate 1 dan Gate 2",
-   "butuh": {
-    "kode": "H4",
-    "teks": "Untuk mencapai Gate 1 dan Gate 2, apa yang belum dimiliki Pusat Riset (misalnya bukti konsep, laporan konsep atau laporan MBD, draf paten atau draf pencatatan hak cipta, mitra riset, atau dana riset)? Untuk setiap kekurangan, tulis bantuan yang dibutuhkan, Pusat Riset atau mitra luar yang diharapkan membantu, dan skema kolaborasi yang diminati dari daftar skema di bawah ini."
-   },
-   "dokumen": [
-    {
-     "kode": "dok.g1.konsep",
-     "gate": 1,
-     "jalur": "umum",
-     "nama": "Laporan MBD/Konsep"
-    },
-    {
-     "kode": "dok.g1.konsep_layanan",
-     "gate": 1,
-     "jalur": "padanan",
-     "nama": "Laporan Konsep"
-    },
-    {
-     "kode": "dok.g2.mbd",
-     "gate": 2,
-     "jalur": "umum",
-     "nama": "Laporan MBD (model simulasi terverifikasi, spesifikasi teknis)"
-    },
-    {
-     "kode": "dok.g2.paten",
-     "gate": 2,
-     "jalur": "umum",
-     "nama": "Draft Paten"
-    },
-    {
-     "kode": "dok.g2.rancangan_layanan",
-     "gate": 2,
-     "jalur": "padanan",
-     "nama": "Laporan rancangan layanan atau program (rancangan, spesifikasi, hasil validasi)"
-    },
-    {
-     "kode": "dok.g2.hak_cipta",
-     "gate": 2,
-     "jalur": "padanan",
-     "nama": "Draf pencatatan hak cipta atau naskah akademik"
-    }
-   ]
+   "kode": "modalitas",
+   "nama": "Modalitas Pusat Riset",
+   "arti": "Evaluasi rekam jejak, keandalan, dan pola perilaku organisasi.",
+   "sumber": "Isian identitas dan modalitas (Bagian A dan Bagian B) serta penilaian ACC"
   },
   {
-   "kode": "T",
-   "nama": "Zona tengah",
-   "direktorat": "Direktorat Hilirisasi dan Inovasi",
-   "fokus": "TRL 4–7, IRL 3–6",
-   "gate": [
-    3,
-    4
-   ],
-   "trl": [
-    5,
-    6,
-    7
-   ],
-   "irl": [
-    4,
-    5,
-    6
-   ],
-   "tanya": [
-    {
-     "kode": "T1",
-     "teks": "Kegiatan apa saja yang sedang atau sudah dijalankan untuk produk atau kegiatan unggulan pada tahap peningkatan skala, pengembangan prototipe atau layanan, atau uji lapangan? Untuk setiap kegiatan, tulis nama kegiatan, lokasi, mitra, tahun, dan statusnya (berjalan atau selesai)."
-    },
-    {
-     "kode": "T2",
-     "teks": "Siapa saja anggota Pusat Riset yang terlibat dalam kegiatan pada T1? Untuk setiap anggota, tulis nama, bidang kepakaran, dan perannya (misalnya perekayasa, tenaga uji, pengelola HKI, atau pelaksana layanan). Tulis juga mitra luar yang terlibat (UMKM, industri, POLMAN, Pemda, atau instansi) beserta perannya."
-    },
-    {
-     "kode": "T3",
-     "teks": "Apa yang sudah dihasilkan dari kegiatan pada T1? Tulis prototipe atau rancangan layanan yang sudah ada beserta versinya, HKI yang diajukan atau terdaftar (jenis, nomor, status), dan regulasi yang harus dipenuhi beserta status pemenuhannya."
-    }
-   ],
-   "judul_butuh": "Kebutuhan menuju Gate 3 dan Gate 4",
-   "butuh": {
-    "kode": "T4",
-    "teks": "Untuk produk atau kegiatan unggulan, apa yang belum dimiliki untuk mencapai Gate 3 dan Gate 4 (misalnya mitra uji, data pengujian, sertifikasi atau izin, valuasi, atau model bisnis)? Untuk setiap kekurangan, tulis bantuan yang dibutuhkan, Pusat Riset atau mitra luar yang diharapkan membantu, dan skema kolaborasi yang diminati dari daftar skema pada zona hulu."
-   },
-   "dokumen": [
-    {
-     "kode": "dok.g3.uji_umkm",
-     "gate": 3,
-     "jalur": "umum",
-     "nama": "Data Pengujian UMKM"
-    },
-    {
-     "kode": "dok.g3.sertifikasi",
-     "gate": 3,
-     "jalur": "umum",
-     "nama": "Sertifikasi K3/SNI"
-    },
-    {
-     "kode": "dok.g3.uji_layanan",
-     "gate": 3,
-     "jalur": "padanan",
-     "nama": "Data uji coba layanan pada pemanfaat"
-    },
-    {
-     "kode": "dok.g3.izin_layanan",
-     "gate": 3,
-     "jalur": "padanan",
-     "nama": "Izin atau standar layanan yang berlaku"
-    },
-    {
-     "kode": "dok.g4.valuasi",
-     "gate": 4,
-     "jalur": "umum",
-     "nama": "Valuasi Teknologi"
-    },
-    {
-     "kode": "dok.g4.bmc",
-     "gate": 4,
-     "jalur": "umum",
-     "nama": "Business Model Canvas"
-    },
-    {
-     "kode": "dok.g4.biaya_manfaat",
-     "gate": 4,
-     "jalur": "padanan",
-     "nama": "Analisis biaya-manfaat layanan"
-    },
-    {
-     "kode": "dok.g4.model_operasional",
-     "gate": 4,
-     "jalur": "padanan",
-     "nama": "Model operasional layanan"
-    }
-   ]
+   "kode": "kesediaan",
+   "nama": "Kesediaan berkolaborasi",
+   "arti": "Komitmen berbagi modalitas, risiko, serta pembagian HKI.",
+   "sumber": "Penilaian ACC, misalnya melalui wawancara"
   },
   {
-   "kode": "R",
-   "nama": "Zona hilir",
-   "direktorat": "Direktorat Bisnis & Komersialisasi",
-   "fokus": "TRL 7–9, IRL 6–9",
-   "gate": [
-    5
-   ],
-   "trl": [
-    8,
-    9
-   ],
-   "irl": [
-    7,
-    8,
-    9
-   ],
-   "tanya": [
-    {
-     "kode": "R1",
-     "teks": "Kegiatan apa saja yang sedang atau sudah dijalankan untuk membawa produk atau kegiatan unggulan ke pasar atau pemanfaat (produksi, penjualan, lisensi, spin-off, pengadaan, atau adopsi layanan dan rekomendasi oleh instansi)? Untuk setiap kegiatan, tulis bentuknya, mitra, tahun, dan statusnya (berjalan atau selesai)."
-    },
-    {
-     "kode": "R2",
-     "teks": "Siapa saja anggota Pusat Riset yang terlibat dalam kegiatan pada R1? Untuk setiap anggota, tulis nama, bidang kepakaran, dan perannya (misalnya bisnis, pemasaran, atau keuangan). Tulis juga mitra luar yang terlibat (investor, modal ventura, industri, mitra rantai pasok, atau instansi pengguna) beserta perannya."
-    },
-    {
-     "kode": "R3",
-     "teks": "Apa yang sudah dihasilkan dari kegiatan pada R1? Tulis pelanggan atau pemanfaat tetap (nama dan jumlah), pendapatan atau pembiayaan yang diperoleh per tahun, dan saluran penjualan atau saluran layanan yang berjalan."
-    }
-   ],
-   "judul_butuh": "Kebutuhan menuju Gate 5",
-   "butuh": {
-    "kode": "R4",
-    "teks": "Untuk produk atau kegiatan unggulan, apa yang belum dimiliki untuk mencapai Gate 5 (misalnya kapasitas produksi atau layanan, izin edar, pelanggan atau pemanfaat tetap, badan usaha, perjanjian lisensi atau pemanfaatan, atau investor)? Untuk setiap kekurangan, tulis bantuan yang dibutuhkan, Pusat Riset atau mitra luar yang diharapkan membantu, dan skema kolaborasi yang diminati dari daftar skema pada zona hulu."
-   },
-   "dokumen": [
-    {
-     "kode": "dok.g5.akta",
-     "gate": 5,
-     "jalur": "umum",
-     "nama": "Akta Spin-off"
-    },
-    {
-     "kode": "dok.g5.lisensi",
-     "gate": 5,
-     "jalur": "umum",
-     "nama": "Perjanjian Lisensi Resmi"
-    },
-    {
-     "kode": "dok.g5.perjanjian_adopsi",
-     "gate": 5,
-     "jalur": "padanan",
-     "nama": "Perjanjian pemanfaatan atau adopsi dengan instansi"
-    },
-    {
-     "kode": "dok.g5.akta_lembaga",
-     "gate": 5,
-     "jalur": "padanan",
-     "nama": "Akta lembaga pengelola layanan"
-    }
-   ]
-  }
- ],
- "gate": [
-  {
-   "no": 1,
-   "nama": "Ideasi",
-   "fase": "Hulu",
-   "pengelola": "Direktorat Bina Talenta, Riset dan Kolaborasi",
-   "peninjau": "Direktorat Bina Talenta, Riset dan Kolaborasi",
-   "trl": 3,
-   "trl_arti": "Proof of Concept",
-   "irl": 2,
-   "irl_arti": "Business Concept",
-   "skema": [
-    "SK-1A",
-    "SK-1B",
-    "SK-1C"
-   ],
-   "dokumen": [
-    "dok.g1.konsep"
-   ],
-   "dokumen_padanan": [
-    "dok.g1.konsep_layanan"
-   ],
-   "dokumen_cara": "semua"
+   "kode": "kapabilitas",
+   "nama": "Kesesuaian kapabilitas",
+   "arti": "Penyelarasan kemampuan teknis TRL dan kesiapan bisnis IRL.",
+   "sumber": "TRL dan IRL terverifikasi"
   },
   {
-   "no": 2,
-   "nama": "Proof of Concept",
-   "fase": "Hulu ke tengah",
-   "pengelola": "Serah terima hulu ke tengah",
-   "peninjau": "Direktorat Bina Talenta, Riset dan Kolaborasi bersama Direktorat Hilirisasi dan Inovasi",
-   "trl": 4,
-   "trl_arti": "Lab Testing/Validation",
-   "irl": 3,
-   "irl_arti": "Concept Development",
-   "skema": [
-    "SK-1A",
-    "SK-1B",
-    "SK-1C",
-    "SK-2A",
-    "SK-2B",
-    "SK-2C",
-    "SK-2D"
-   ],
-   "dokumen": [
-    "dok.g2.mbd",
-    "dok.g2.paten"
-   ],
-   "dokumen_padanan": [
-    "dok.g2.rancangan_layanan",
-    "dok.g2.hak_cipta"
-   ],
-   "dokumen_cara": "semua"
-  },
-  {
-   "no": 3,
-   "nama": "Validasi Lapangan",
-   "fase": "Tengah",
-   "pengelola": "Direktorat Hilirisasi dan Inovasi",
-   "peninjau": "Direktorat Hilirisasi dan Inovasi",
-   "trl": 6,
-   "trl_arti": "Technology Demonstrated",
-   "irl": 5,
-   "irl_arti": "Prototype Tested with Customers",
-   "skema": [
-    "SK-2A",
-    "SK-2B",
-    "SK-2C",
-    "SK-2D"
-   ],
-   "dokumen": [
-    "dok.g3.uji_umkm",
-    "dok.g3.sertifikasi"
-   ],
-   "dokumen_padanan": [
-    "dok.g3.uji_layanan",
-    "dok.g3.izin_layanan"
-   ],
-   "dokumen_cara": "semua"
-  },
-  {
-   "no": 4,
-   "nama": "Kesiapan Pasar",
-   "fase": "Tengah ke hilir",
-   "pengelola": "Serah terima tengah ke hilir",
-   "peninjau": "Direktorat Hilirisasi dan Inovasi bersama Direktorat Bisnis & Komersialisasi",
-   "trl": 7,
-   "trl_arti": "Prototype in Operational Environment",
-   "irl": 6,
-   "irl_arti": "Business Model Developed",
-   "skema": [
-    "SK-2A",
-    "SK-2B",
-    "SK-2C",
-    "SK-2D",
-    "SK-3A",
-    "SK-3B",
-    "SK-3C"
-   ],
-   "dokumen": [
-    "dok.g4.valuasi",
-    "dok.g4.bmc"
-   ],
-   "dokumen_padanan": [
-    "dok.g4.biaya_manfaat",
-    "dok.g4.model_operasional"
-   ],
-   "dokumen_cara": "semua"
-  },
-  {
-   "no": 5,
-   "nama": "Komersialisasi Penuh",
-   "fase": "Hilir",
-   "pengelola": "Direktorat Bisnis & Komersialisasi",
-   "peninjau": "Direktorat Bisnis & Komersialisasi",
-   "trl": 9,
-   "trl_arti": "Actual System in Operation",
-   "irl": 8,
-   "irl_arti": "Market Launch",
-   "skema": [
-    "SK-3A",
-    "SK-3B",
-    "SK-3C"
-   ],
-   "dokumen": [
-    "dok.g5.akta",
-    "dok.g5.lisensi"
-   ],
-   "dokumen_padanan": [
-    "dok.g5.perjanjian_adopsi",
-    "dok.g5.akta_lembaga"
-   ],
-   "dokumen_cara": "salah satu"
-  }
- ],
- "skema": [
-  {
-   "kode": "SK-1A",
-   "zona": "Hulu",
-   "nama": "Konsorsium Riset Multidisiplin",
-   "profil_target": "Dosen, Peneliti & BRIN",
-   "modalitas": "Co-ideation, lab bersama, PKS HaKI sejak awal",
-   "target_luaran": "TRL 3, Draft Paten, Joint Proposal"
-  },
-  {
-   "kode": "SK-1B",
-   "zona": "Hulu",
-   "nama": "Postdoctoral & DbR Residency",
-   "profil_target": "Peneliti Muda, Mahasiswa Pascasarjana",
-   "modalitas": "Penempatan di lab konsorsium/industri mitra",
-   "target_luaran": "Publikasi Q1/Q2, Proof of Concept Teruji"
-  },
-  {
-   "kode": "SK-1C",
-   "zona": "Hulu",
-   "nama": "Co-Design & Simulation Grant",
-   "profil_target": "Ahli Mekanika & Sistem",
-   "modalitas": "Pemanfaatan Model-Based Design (MBD) sbg single source of truth",
-   "target_luaran": "Model Simulasi Terverifikasi, Dokumen Spesifikasi Teknis"
-  },
-  {
-   "kode": "SK-2A",
-   "zona": "Tengah",
-   "nama": "Dana Padanan (Matching Fund)",
-   "profil_target": "Periset & Industri",
-   "modalitas": "Pendanaan berimbang (Co-Funding Pemerintah-Industri)",
-   "target_luaran": "Prototipe TRL 6, Model Bisnis Tervalidasi"
-  },
-  {
-   "kode": "SK-2B",
-   "zona": "Tengah",
-   "nama": "Living Lab & Lead Factory",
-   "profil_target": "UMKM, POLMAN, Pemda",
-   "modalitas": "Uji lapangan operasional (mis: mesin chopper) dgn Statistical Quality Control",
-   "target_luaran": "TRL 7, Data Kinerja & Keandalan Mesin"
-  },
-  {
-   "kode": "SK-2C",
-   "zona": "Tengah",
-   "nama": "Program T-Up (Scientist in Industry)",
-   "profil_target": "Dosen & Industri Manufaktur",
-   "modalitas": "Penugasan periset di pabrik selama 6-12 bulan",
-   "target_luaran": "Peningkatan TKDN, Efisiensi Proses, TKI 5"
-  },
-  {
-   "kode": "SK-2D",
-   "zona": "Tengah",
-   "nama": "Joint IP & Fair Royalty Sharing",
-   "profil_target": "Tim Inventor & Kantor HKI",
-   "modalitas": "Perjanjian bagi hasil paten yang transparan sejak awal",
-   "target_luaran": "Paten Granted, Lisensi Resmi"
-  },
-  {
-   "kode": "SK-3A",
-   "zona": "Hilir",
-   "nama": "Commercial Tech Licensing",
-   "profil_target": "Perusahaan Manufaktur/Strategis",
-   "modalitas": "Lisensi eksklusif/non-eksklusif berbasis aliran royalti",
-   "target_luaran": "Cashflow Royalti, Penetrasi Pasar (TRL/IRL 9)"
-  },
-  {
-   "kode": "SK-3B",
-   "zona": "Hilir",
-   "nama": "Deep-Tech Spin-Off",
-   "profil_target": "Inventor, Angel Investor, VC",
-   "modalitas": "Pembentukan PT baru dengan skema saham (equity) institusi asal",
-   "target_luaran": "Badan Usaha PT Spin-Off, Pendanaan Series A"
-  },
-  {
-   "kode": "SK-3C",
-   "zona": "Hilir",
-   "nama": "Pengadaan B2G & Modul Vokasi",
-   "profil_target": "Pemda, Kemenperin, SMK",
-   "modalitas": "Standardisasi produk untuk LKPP/e-Katalog & replikasi alat peraga",
-   "target_luaran": "Kontrak Pengadaan Publik, Replikasi Massal"
+   "kode": "afektivitas",
+   "nama": "Afektivitas dan empati-ta’awun",
+   "arti": "Membangun kepercayaan dan sinergi antar-Pusat Riset dalam ekosistem ACC.",
+   "sumber": "Penilaian ACC, misalnya melalui wawancara"
   }
  ],
  "crl": [
   {
+   "tingkat": 0,
    "kode": "CRL 0",
    "arti": "Pra-gate",
-   "keterangan": "Syarat Gate 1 belum terpenuhi."
+   "keterangan": "Syarat Gate 1 belum terpenuhi.",
+   "acuan": "Di bawah syarat Gate 1"
   },
   {
+   "tingkat": 1,
    "kode": "CRL 1",
    "arti": "Lolos Gate 1 Ideasi",
-   "keterangan": "Konsep dan bukti konsep di zona hulu sudah kokoh."
+   "keterangan": "Konsep dan bukti konsep di zona hulu sudah kokoh.",
+   "acuan": "TRL ≥ 3, IRL ≥ 2"
   },
   {
+   "tingkat": 2,
    "kode": "CRL 2",
    "arti": "Lolos Gate 2 Proof of Concept",
-   "keterangan": "Siap diserahkan dari zona hulu ke zona tengah."
+   "keterangan": "Siap diserahkan dari zona hulu ke zona tengah.",
+   "acuan": "TRL ≥ 4, IRL ≥ 3"
   },
   {
+   "tingkat": 3,
    "kode": "CRL 3",
    "arti": "Lolos Gate 3 Validasi Lapangan",
-   "keterangan": "Prototipe atau layanan sudah tervalidasi di lapangan pada zona tengah."
+   "keterangan": "Prototipe atau layanan sudah tervalidasi di lapangan pada zona tengah.",
+   "acuan": "TRL ≥ 6, IRL ≥ 5"
   },
   {
+   "tingkat": 4,
    "kode": "CRL 4",
    "arti": "Lolos Gate 4 Kesiapan Pasar",
-   "keterangan": "Siap diserahkan dari zona tengah ke zona hilir."
+   "keterangan": "Siap diserahkan dari zona tengah ke zona hilir.",
+   "acuan": "TRL ≥ 7, IRL ≥ 6"
   },
   {
+   "tingkat": 5,
    "kode": "CRL 5",
    "arti": "Lolos Gate 5 Komersialisasi Penuh",
-   "keterangan": "Komersialisasi atau pemanfaatan penuh di zona hilir sudah berjalan."
+   "keterangan": "Komersialisasi atau pemanfaatan penuh di zona hilir sudah berjalan.",
+   "acuan": "TRL ≥ 9, IRL ≥ 8"
   }
  ],
  "aturan": {
-  "judul": "Penetapan TRL, IRL, gate, dan CRL",
+  "judul": "Penetapan TRL, IRL, dan CRL",
   "pengantar": "Capaian suatu indikator adalah angka persen pada pilihan yang dipilih. Rata-rata suatu tingkat adalah rata-rata capaian seluruh indikator dalam satu daftar, dengan indikator yang tidak diisi dihitung 0. Setiap tingkat TRL dan IRL memakai rata-rata yang lebih tinggi di antara daftar teknologi dan produk serta daftar padanannya.",
   "tingkat": [
    [
@@ -6642,40 +6068,8 @@
    ]
   ],
   "tingkat_penutup": "TRL Pusat Riset adalah tingkat TRL tertinggi yang tercapai, dan IRL Pusat Riset adalah tingkat IRL tertinggi yang tercapai. Bila tidak ada tingkat yang tercapai, nilainya 0.",
-  "gate": [
-   [
-    "1 Ideasi",
-    "≥ 3",
-    "≥ 2",
-    "Semua dokumen satu jalur berstatus ada: Laporan MBD/Konsep; atau Laporan Konsep"
-   ],
-   [
-    "2 Proof of Concept",
-    "≥ 4",
-    "≥ 3",
-    "Semua dokumen satu jalur berstatus ada: Laporan MBD (model simulasi terverifikasi, spesifikasi teknis), Draft Paten; atau Laporan rancangan layanan atau program (rancangan, spesifikasi, hasil validasi), Draf pencatatan hak cipta atau naskah akademik"
-   ],
-   [
-    "3 Validasi Lapangan",
-    "≥ 6",
-    "≥ 5",
-    "Semua dokumen satu jalur berstatus ada: Data Pengujian UMKM, Sertifikasi K3/SNI; atau Data uji coba layanan pada pemanfaat, Izin atau standar layanan yang berlaku"
-   ],
-   [
-    "4 Kesiapan Pasar",
-    "≥ 7",
-    "≥ 6",
-    "Semua dokumen satu jalur berstatus ada: Valuasi Teknologi, Business Model Canvas; atau Analisis biaya-manfaat layanan, Model operasional layanan"
-   ],
-   [
-    "5 Komersialisasi Penuh",
-    "≥ 9",
-    "≥ 8",
-    "Salah satu dokumen berstatus ada: Akta Spin-off, Perjanjian Lisensi Resmi, Perjanjian pemanfaatan atau adopsi dengan instansi, Akta lembaga pengelola layanan"
-   ]
-  ],
-  "crl": "CRL adalah nomor gate tertinggi yang lolos berurutan sejak Gate 1. Gate yang lolos di atas gate yang belum lolos tidak dihitung.",
-  "profil": "Setiap dimensi profil kesiapan inovasi bernilai tingkat 1 sampai 9 sesuai pilihan. Titik lemah adalah dimensi dengan tingkat terendah, dan rata-rata kelima dimensi menunjukkan keseimbangannya. Profil tidak mengubah CRL."
+  "penetapan": "TRL dan IRL yang dihitung dari pilihan Pusat Riset adalah pernyataan diri (self-declare). ACC memeriksa ulang setiap tingkat dengan buktinya dan menetapkan TRL serta IRL terverifikasi beserta catatannya. Sesudah itu ACC menetapkan satu tingkat CRL secara menyeluruh, dengan empat dimensi kesiapan kolaborasi berikut sebagai pertimbangan.",
+  "penutup": "Syarat TRL dan IRL setiap gate menjadi acuan dimensi kesesuaian kapabilitas. Tingkat CRL ditetapkan oleh ACC dan tidak dihitung dari rumus."
  },
- "sumber": "Zona, gate, skema kolaborasi, dan tingkat IRL mengacu pada paparan Ekosistem Lembaga Kolaborasi Riset: Innovation Hub (Lembaga Kolaborasi, 2026). Indikator TRL dan contoh buktinya mengacu pada Technometer (TKT-Meter) Tingkat Kesiapterapan Teknologi, dengan nama tingkat menurut Peraturan Menteri Riset, Teknologi, dan Pendidikan Tinggi Nomor 42 Tahun 2016, dan padanannya pada indikator TKT Sosial Humaniora (Peraturan Direktur Jenderal Penguatan Riset dan Pengembangan Nomor 603/E1.2/2016). Aspek indikator IRL mengacu pada tujuh aspek kunci Katsinov (Peraturan Menteri Riset, Teknologi, dan Pendidikan Tinggi Nomor 29 Tahun 2019). Profil kesiapan inovasi mengacu pada rubrik Innovation Readiness Level (IRL) Meter berdasarkan KTH Innovation Readiness Level."
+ "sumber": "Zona, gate, dan tingkat IRL mengacu pada paparan Ekosistem Lembaga Kolaborasi Riset: Innovation Hub (Lembaga Kolaborasi, 2026). Indikator TRL dan contoh buktinya mengacu pada Technometer (TKT-Meter) Tingkat Kesiapterapan Teknologi, dengan nama tingkat menurut Peraturan Menteri Riset, Teknologi, dan Pendidikan Tinggi Nomor 42 Tahun 2016, dan padanannya pada indikator TKT Sosial Humaniora (Peraturan Direktur Jenderal Penguatan Riset dan Pengembangan Nomor 603/E1.2/2016). Aspek indikator IRL mengacu pada tujuh aspek kunci Katsinov (Peraturan Menteri Riset, Teknologi, dan Pendidikan Tinggi Nomor 29 Tahun 2019). Empat dimensi kesiapan kolaborasi mengacu pada rumusan Direktorat ACC (2026)."
 }

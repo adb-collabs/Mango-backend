@@ -9,7 +9,7 @@ Go `net/http` bergaya GoCroot, MongoDB, dan Google Cloud Functions gen2. Fronten
 main.go            entri GCF (fungsi HTTP terdaftar di init(), entry point "WebHook")
 run/               server lokal
 config/            env, validasi, CORS
-crl/               instrumen.json (di-embed) dan mesin hitung TRL, IRL, gate, dan CRL
+crl/               instrumen.json (di-embed) dan mesin hitung TRL dan IRL self-declare
 helper/            MongoDB, PASETO, middleware, throttle, email
 model/             struct data
 controller/        logika endpoint
@@ -20,9 +20,9 @@ tools/             genkeys, seed-admin
 
 ## Instrumen
 
-`crl/instrumen.json` memuat petunjuk, arti capaian, profil, indikator TRL dan IRL beserta pilihan jawabannya,
-pertanyaan per zona, dokumen gate dua jalur (teknologi dan produk; layanan dan sosial humaniora), gate, skema
-kolaborasi, dan tingkat CRL. Berkas ini dibangkitkan dari sumber yang sama dengan dokumen instrumen dan tidak disunting
+`crl/instrumen.json` (Versi 3) memuat petunjuk, arti capaian, butir identitas dan modalitas, indikator TRL dan IRL
+beserta pilihan jawabannya, empat dimensi kesiapan kolaborasi, dan tingkat CRL beserta acuan TRL dan IRL-nya. Berkas ini
+dibangkitkan dari sumber yang sama dengan dokumen instrumen (`scripts/build_instrumen_json_v3.py`) dan tidak disunting
 langsung. Setiap capaian disimpan sebagai persen dari pilihan yang dipilih.
 
 Aturan hitung:
@@ -32,10 +32,11 @@ Aturan hitung:
   padanannya.
 - Tingkat 1 dan 3 tercapai bila rata-ratanya minimal 80; tingkat 2 juga memerlukan tingkat 1; tingkat 4 sampai 9 juga
   memerlukan dua tingkat di bawahnya.
-- Gate lolos bila syarat TRL dan IRL terpenuhi dan semua dokumen pada salah satu jalur ada; Gate 5 cukup satu dokumen.
-- CRL adalah nomor gate tertinggi yang lolos berurutan sejak Gate 1.
 
-Hasil hitung disimpan bersama versi aturannya.
+TRL dan IRL hasil hitung adalah pernyataan Pusat Riset sendiri (self-declare) dan disimpan bersama versi aturannya saat
+formulir dikirim. CRL tidak dihitung: Dir ACC atau Superadmin memeriksa ulang TRL dan IRL, lalu menyimpan penetapan
+(`PUT /admin/crl/:id/penetapan`) berisi TRL dan IRL terverifikasi, catatan pemeriksaan, pertimbangan empat dimensi, dan
+satu tingkat CRL. Pusat Riset melihat penetapan tanpa pertimbangan dimensi.
 
 ## Menjalankan lokal
 
@@ -81,9 +82,9 @@ kosong, job deploy dilewati.
 | Publik | `GET /`, `POST /register`, `/login`, `/auth/google`, `/auth/forgot-password`, `/auth/reset-password`, `GET\|POST /logout`, `GET /instrumen` |
 | Pengguna | `GET /me`, `POST /me/profile`, `POST /api/enroll`, `GET /api/enrollments` |
 | Pusat Riset | `GET /asesmen/saya`, `PUT /asesmen/saya`, `POST /asesmen/saya/kirim` |
-| Dir ACC dan Superadmin | `/admin/dashboard` (Dir ACC hanya angka formulir dan Pusat Riset), `/admin/crl`, `/admin/crl.csv`, `/admin/crl/:id`, `PUT /admin/crl/:id/masukan` |
+| Dir ACC dan Superadmin | `/admin/dashboard` (Dir ACC hanya angka formulir dan Pusat Riset), `/admin/crl`, `/admin/crl.csv`, `/admin/crl/:id`, `PUT /admin/crl/:id/penetapan`, `PUT /admin/crl/:id/masukan` |
 | Superadmin | `/admin/users`, `/admin/users/:id` (+ `toggle-active`, `revoke-sessions`, `change-role`), `/admin/invite-codes` (+ `:id/toggle`, `PATCH :id`), `/admin/enrollments` (+ `:id/approve`, `:id/revoke`), `/admin/poksi` |
 
 Autentikasi lewat header `Authorization: Bearer <token PASETO V4 public>`.
 
-Peran akun: `user` (pengurus Pusat Riset), `diracc` (Dir ACC: rekap CRL, isian, CSV, dan masukan), dan `superadmin` (seluruh panel ACC). Pendaftaran selalu membuat `user`; Superadmin mengubah peran lewat `change-role`. Akun berperan lama `admin` diubah menjadi `superadmin` saat koneksi database dibuka.
+Peran akun: `user` (pengurus Pusat Riset), `diracc` (Dir ACC: rekap CRL, isian, CSV, penetapan CRL, dan masukan), dan `superadmin` (seluruh panel ACC). Pendaftaran selalu membuat `user`; Superadmin mengubah peran lewat `change-role`. Akun berperan lama `admin` diubah menjadi `superadmin` saat koneksi database dibuka.

@@ -1,6 +1,7 @@
 package crl
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -44,8 +45,8 @@ func isiIRL(in *Instrumen, cap map[string]int, daftar string, v int, tingkat ...
 
 func TestInstrumen(t *testing.T) {
 	in := instrumen(t)
-	if len(in.TRL) != 9 || len(in.IRL) != 9 || len(in.Gate) != 5 || len(in.Zona) != 3 {
-		t.Fatalf("struktur instrumen: trl=%d irl=%d gate=%d zona=%d", len(in.TRL), len(in.IRL), len(in.Gate), len(in.Zona))
+	if len(in.TRL) != 9 || len(in.IRL) != 9 || len(in.Dimensi) != 4 || len(in.CRL) != 6 {
+		t.Fatalf("struktur instrumen: trl=%d irl=%d dimensi=%d crl=%d", len(in.TRL), len(in.IRL), len(in.Dimensi), len(in.CRL))
 	}
 	cekPilihan := func(nama string, bs []Butir) {
 		for _, b := range bs {
@@ -78,10 +79,15 @@ func TestInstrumen(t *testing.T) {
 		cekPilihan("IRL", x.Umum)
 		cekPilihan("IRL", x.Padanan)
 	}
-	syarat := [][2]int{{3, 2}, {4, 3}, {6, 5}, {7, 6}, {9, 8}}
-	for i, g := range in.Gate {
-		if g.No != i+1 || g.TRL != syarat[i][0] || g.IRL != syarat[i][1] {
-			t.Fatalf("gate %d: %+v", i+1, g)
+	acuan := []string{"Di bawah syarat Gate 1", "TRL ≥ 3, IRL ≥ 2", "TRL ≥ 4, IRL ≥ 3", "TRL ≥ 6, IRL ≥ 5", "TRL ≥ 7, IRL ≥ 6", "TRL ≥ 9, IRL ≥ 8"}
+	for i, c := range in.CRL {
+		if c.Tingkat != i || c.Kode != fmt.Sprintf("CRL %d", i) || c.Acuan != acuan[i] {
+			t.Fatalf("tingkat CRL %d: %+v", i, c)
+		}
+	}
+	for _, d := range in.Dimensi {
+		if d.Kode == "" || d.Nama == "" || d.Arti == "" || d.Sumber == "" {
+			t.Fatalf("dimensi tidak lengkap: %+v", d)
 		}
 	}
 }
@@ -89,64 +95,36 @@ func TestInstrumen(t *testing.T) {
 func TestHitung(t *testing.T) {
 	in := instrumen(t)
 	kasus := []struct {
-		nama          string
-		isi           func(cap map[string]int, dok map[string]bool)
-		trl, irl, crl int
+		nama     string
+		isi      func(cap map[string]int)
+		trl, irl int
 	}{
-		{"kosong", func(map[string]int, map[string]bool) {}, 0, 0, 0},
-		{"teknologi TRL 1-4, IRL 1-3, dokumen gate 1-2", func(c map[string]int, d map[string]bool) {
+		{"kosong", func(map[string]int) {}, 0, 0},
+		{"teknologi TRL 1-4, IRL 1-3", func(c map[string]int) {
 			isiTRL(in, c, "umum", 100, 1, 2, 3, 4)
 			isiIRL(in, c, "umum", 100, 1, 2, 3)
-			d["dok.g1.konsep"], d["dok.g2.mbd"], d["dok.g2.paten"] = true, true, true
-		}, 4, 3, 2},
-		{"padanan TRL 1-3, IRL 1-2, dokumen gate 1 jalur padanan", func(c map[string]int, d map[string]bool) {
+		}, 4, 3},
+		{"padanan TRL 1-3, IRL 1-2", func(c map[string]int) {
 			isiTRL(in, c, "padanan", 100, 1, 2, 3)
 			isiIRL(in, c, "padanan", 100, 1, 2)
-			d["dok.g1.konsep_layanan"] = true
-		}, 3, 2, 1},
-		{"padanan TRL 1-4, IRL 1-3, dokumen gate 1-2 jalur padanan", func(c map[string]int, d map[string]bool) {
-			isiTRL(in, c, "padanan", 100, 1, 2, 3, 4)
-			isiIRL(in, c, "padanan", 100, 1, 2, 3)
-			d["dok.g1.konsep_layanan"], d["dok.g2.rancangan_layanan"], d["dok.g2.hak_cipta"] = true, true, true
-		}, 4, 3, 2},
-		{"dokumen gate 2 campuran dua jalur tidak lengkap", func(c map[string]int, d map[string]bool) {
-			isiTRL(in, c, "umum", 100, 1, 2, 3, 4)
-			isiIRL(in, c, "umum", 100, 1, 2, 3)
-			d["dok.g1.konsep"], d["dok.g2.mbd"], d["dok.g2.hak_cipta"] = true, true, true
-		}, 4, 3, 1},
-		{"TRL 3 di bawah ambang", func(c map[string]int, d map[string]bool) {
+		}, 3, 2},
+		{"TRL 3 di bawah ambang", func(c map[string]int) {
 			isiTRL(in, c, "umum", 80, 1, 2)
 			isiTRL(in, c, "umum", 60, 3)
 			isiIRL(in, c, "umum", 100, 1, 2, 3)
-			d["dok.g1.konsep"] = true
-		}, 2, 3, 0},
-		{"syarat TRL dan IRL terpenuhi tetapi dokumen gate 1 belum ada", func(c map[string]int, d map[string]bool) {
-			isiTRL(in, c, "umum", 100, 1, 2, 3)
-			isiIRL(in, c, "umum", 100, 1, 2)
-		}, 3, 2, 0},
-		{"gate 3 lolos tanpa gate 2 tidak dihitung", func(c map[string]int, d map[string]bool) {
-			isiTRL(in, c, "umum", 100, 1, 2, 3, 4, 5, 6)
-			isiIRL(in, c, "umum", 100, 1, 2, 3, 4, 5)
-			d["dok.g1.konsep"], d["dok.g3.uji_umkm"], d["dok.g3.sertifikasi"] = true, true, true
-		}, 6, 5, 1},
-		{"semua penuh, gate 5 cukup satu dokumen", func(c map[string]int, d map[string]bool) {
+		}, 2, 3},
+		{"semua penuh", func(c map[string]int) {
 			isiTRL(in, c, "umum", 100, 1, 2, 3, 4, 5, 6, 7, 8, 9)
 			isiIRL(in, c, "umum", 100, 1, 2, 3, 4, 5, 6, 7, 8, 9)
-			for _, k := range []string{"dok.g1.konsep", "dok.g2.mbd", "dok.g2.paten", "dok.g3.uji_umkm", "dok.g3.sertifikasi", "dok.g4.valuasi", "dok.g4.bmc", "dok.g5.lisensi"} {
-				d[k] = true
-			}
-		}, 9, 9, 5},
+		}, 9, 9},
 	}
 	for _, k := range kasus {
 		t.Run(k.nama, func(t *testing.T) {
-			cap, dok := map[string]int{}, map[string]bool{}
-			k.isi(cap, dok)
-			h := Hitung(in, Isian{Capaian: cap, Dokumen: dok})
-			if h.TRL != k.trl || h.IRL != k.irl || h.CRL != k.crl {
-				t.Fatalf("TRL %d IRL %d CRL %d, mau TRL %d IRL %d CRL %d", h.TRL, h.IRL, h.CRL, k.trl, k.irl, k.crl)
-			}
-			if (h.CRL < 5) != (h.Kekurangan != nil) {
-				t.Fatalf("kekurangan tidak sesuai CRL %d", h.CRL)
+			cap := map[string]int{}
+			k.isi(cap)
+			h := Hitung(in, Isian{Capaian: cap})
+			if h.TRL != k.trl || h.IRL != k.irl || h.VersiAturan != in.VersiAturan {
+				t.Fatalf("TRL %d IRL %d versi %q, mau TRL %d IRL %d", h.TRL, h.IRL, h.VersiAturan, k.trl, k.irl)
 			}
 		})
 	}
@@ -157,7 +135,7 @@ func TestAturanTKTMeter(t *testing.T) {
 	in := instrumen(t)
 	cap := map[string]int{}
 	isiTRL(in, cap, "umum", 100, 2, 3, 4) // tingkat 1 kosong
-	h := Hitung(in, Isian{Capaian: cap, Dokumen: map[string]bool{}})
+	h := Hitung(in, Isian{Capaian: cap})
 	if h.TRL != 4 || h.TRLTercapai[1] || h.TRLTercapai[2] || !h.TRLTercapai[3] || !h.TRLTercapai[4] {
 		t.Fatalf("tercapai %v, TRL %d", h.TRLTercapai, h.TRL)
 	}
@@ -172,46 +150,9 @@ func TestRataDaftar(t *testing.T) {
 	for _, b := range t1.Padanan {
 		cap[b.Kode] = 80
 	}
-	h := Hitung(in, Isian{Capaian: cap, Dokumen: map[string]bool{}})
+	h := Hitung(in, Isian{Capaian: cap})
 	if h.RataTRL[1] != 80 || h.DaftarTRL[1] != "padanan" || !h.TRLTercapai[1] {
 		t.Fatalf("rata %v daftar %s", h.RataTRL[1], h.DaftarTRL[1])
-	}
-}
-
-func TestKekurangan(t *testing.T) {
-	in := instrumen(t)
-	cap := map[string]int{}
-	isiTRL(in, cap, "umum", 100, 1, 2)
-	isiTRL(in, cap, "umum", 40, 3)
-	isiIRL(in, cap, "umum", 100, 1)
-	h := Hitung(in, Isian{Capaian: cap, Dokumen: map[string]bool{}})
-	k := h.Kekurangan
-	if h.CRL != 0 || k == nil || k.Gate != 1 {
-		t.Fatalf("CRL %d kekurangan %+v", h.CRL, k)
-	}
-	if len(k.TRLBelum) != 1 || k.TRLBelum[0] != 3 || len(k.IRLBelum) != 1 || k.IRLBelum[0] != 2 {
-		t.Fatalf("belum TRL %v IRL %v", k.TRLBelum, k.IRLBelum)
-	}
-	if len(k.IndikatorRendah) != len(in.TRL[2].Umum)+len(in.IRL[1].Umum) || k.JalurDokumen != "umum" ||
-		len(k.DokumenBelum) != 1 || k.DokumenBelum[0] != "dok.g1.konsep" {
-		t.Fatalf("indikator %v jalur %s dokumen %v", k.IndikatorRendah, k.JalurDokumen, k.DokumenBelum)
-	}
-}
-
-// Pusat Riset yang mengisi daftar padanan mendapat kekurangan dokumen dari jalur padanan.
-func TestKekuranganJalurPadanan(t *testing.T) {
-	in := instrumen(t)
-	cap, dok := map[string]int{}, map[string]bool{"dok.g1.konsep_layanan": true, "dok.g2.hak_cipta": true}
-	isiTRL(in, cap, "padanan", 100, 1, 2, 3, 4)
-	isiIRL(in, cap, "padanan", 100, 1, 2, 3)
-	h := Hitung(in, Isian{Capaian: cap, Dokumen: dok})
-	k := h.Kekurangan
-	if h.CRL != 1 || k == nil || k.Gate != 2 || k.JalurDokumen != "padanan" ||
-		len(k.DokumenBelum) != 1 || k.DokumenBelum[0] != "dok.g2.rancangan_layanan" {
-		t.Fatalf("CRL %d kekurangan %+v", h.CRL, k)
-	}
-	if h.DaftarIRL[3] != "padanan" {
-		t.Fatalf("daftar IRL 3 %s", h.DaftarIRL[3])
 	}
 }
 
@@ -234,7 +175,15 @@ func TestValidasiDanPeriksa(t *testing.T) {
 	if err := in.Validasi(f); err == nil {
 		t.Fatal("bukti per indikator IRL seharusnya ditolak (bukti per tingkat)")
 	}
-	f = &Formulir{Capaian: map[string]int{"trl.1.u1": 20, "irl.1.u1": 100}, Dokumen: map[string]string{"dok.g1.konsep": DokAda},
+	f = &Formulir{Bukti: map[string]string{"H1": "https://contoh.id/a"}}
+	if err := in.Validasi(f); err == nil {
+		t.Fatal("kunci bukti pertanyaan Versi 2 seharusnya ditolak")
+	}
+	f = &Formulir{Capaian: map[string]int{"pin.1": 3}}
+	if err := in.Validasi(f); err == nil {
+		t.Fatal("dimensi profil inovasi Versi 2 seharusnya ditolak")
+	}
+	f = &Formulir{Capaian: map[string]int{"trl.1.u1": 20, "irl.1.u1": 100},
 		Bukti: map[string]string{"trl.1": "https://contoh.id/a", "irl.1": "bukan url"}}
 	f.Bersihkan()
 	if err := in.Validasi(f); err != nil {
@@ -258,45 +207,21 @@ func TestValidasiDanPeriksa(t *testing.T) {
 	}
 }
 
-func TestInstrumenVersi2(t *testing.T) {
+func TestInstrumenVersi3(t *testing.T) {
 	in := instrumen(t)
-	if in.ProfilInovasi == nil {
-		t.Fatal("instrumen tanpa profil kesiapan inovasi")
-	}
-	if len(in.ProfilInovasi.Dimensi) != 5 {
-		t.Fatalf("dimensi profil %d", len(in.ProfilInovasi.Dimensi))
-	}
-	for _, d := range in.ProfilInovasi.Dimensi {
-		if len(d.Pilihan) != 9 || d.Pilihan[0].Capaian != 1 || d.Pilihan[8].Capaian != 9 {
-			t.Fatalf("dimensi %s: pilihan %v", d.Kode, d.Pilihan)
-		}
-	}
 	for _, x := range in.TRL {
 		if len(x.Umum) != 4 || x.Umum[0].Bukti == "" {
 			t.Fatalf("TRL %d: %d indikator umum, contoh bukti %q", x.Tingkat, len(x.Umum), x.Umum[0].Bukti)
 		}
 	}
-}
-
-func TestProfilInovasi(t *testing.T) {
-	in := instrumen(t)
-	d := in.ProfilInovasi.Dimensi
-	h := Hitung(in, Isian{Capaian: map[string]int{d[0].Kode: 6, d[2].Kode: 3}, Dokumen: map[string]bool{}})
-	p := h.Profil
-	if p == nil || p.Terisi != 2 || p.TitikLemah != d[2].Kode || p.Rata != 4.5 || p.Tingkat[d[1].Kode] != 0 {
-		t.Fatalf("profil %+v", p)
+	kelompok := map[string][]string{}
+	for _, p := range in.Profil {
+		kelompok[p.Kelompok] = append(kelompok[p.Kelompok], p.Kode)
 	}
-	if h.CRL != 0 {
-		t.Fatalf("profil tidak boleh mengubah CRL: %d", h.CRL)
-	}
-	if err := in.Validasi(&Formulir{Capaian: map[string]int{d[0].Kode: 10}}); err == nil {
-		t.Fatal("tingkat profil 10 seharusnya ditolak")
-	}
-	if err := in.Validasi(&Formulir{Bukti: map[string]string{d[0].Kode: "https://contoh.id/a"}}); err != nil {
-		t.Fatalf("bukti profil seharusnya sah: %v", err)
-	}
-	if err := in.Validasi(&Formulir{Capaian: map[string]int{"kat.teknologi.1": 100}}); err == nil {
-		t.Fatal("kode Katsinov tidak lagi dikenal dan seharusnya ditolak")
+	id, mo := strings.Join(kelompok["identitas"], ","), strings.Join(kelompok["modalitas"], ",")
+	if id != "nama_poksi,ketua,kontak,pengisi,s2,s3,kepakaran,jalur,unggulan" ||
+		mo != "program,produk,mitra_luar,poksi_mitra,prototipe,komersialisasi" || len(kelompok) != 2 {
+		t.Fatalf("kelompok profil: identitas %q, modalitas %q, %d kelompok", id, mo, len(kelompok))
 	}
 }
 
@@ -327,7 +252,10 @@ func TestProfilJalur(t *testing.T) {
 func TestProfilDaftar(t *testing.T) {
 	in := instrumen(t)
 	program := map[string]string{"nama": "Pendampingan UMKM", "sumber": "Hibah internal", "mulai": "2025", "selesai": "2026"}
-	sah := &Formulir{Daftar: map[string]DaftarProfil{"program": {Baris: []map[string]string{program}}, "mitra_luar": {BelumAda: true}}}
+	fasilitas := map[string]string{"nama": "Bengkel CNC", "pengelola": "Laboratorium Manufaktur", "akses": "Bersama di institusi", "dukungan": "Rangka mesin"}
+	potensi := map[string]string{"nama": "Aplikasi kasir UMKM", "pasar": "UMKM kuliner", "bentuk": "Lisensi", "kemampuan": "Tim pengembang"}
+	sah := &Formulir{Daftar: map[string]DaftarProfil{"program": {Baris: []map[string]string{program}}, "mitra_luar": {BelumAda: true},
+		"prototipe": {Baris: []map[string]string{fasilitas}}, "komersialisasi": {Baris: []map[string]string{potensi}}}}
 	if err := in.Validasi(sah); err != nil {
 		t.Fatalf("daftar sah ditolak: %v", err)
 	}
@@ -336,6 +264,7 @@ func TestProfilDaftar(t *testing.T) {
 		"pilihan di luar":     {Daftar: map[string]DaftarProfil{"produk": {Baris: []map[string]string{{"jenis": "Jasa"}}}}},
 		"tahun bukan angka":   {Daftar: map[string]DaftarProfil{"program": {Baris: []map[string]string{{"mulai": "20a5"}}}}},
 		"butir bukan daftar":  {Daftar: map[string]DaftarProfil{"kepakaran": {BelumAda: true}}},
+		"cara akses di luar":  {Daftar: map[string]DaftarProfil{"prototipe": {Baris: []map[string]string{{"akses": "Pinjam"}}}}},
 		"daftar sebagai teks": {Profil: map[string]string{"program": "Pendampingan UMKM"}},
 	}
 	for nama, f := range salah {
@@ -376,14 +305,10 @@ func TestProfilDaftar(t *testing.T) {
 func TestBuktiBelumAda(t *testing.T) {
 	in := instrumen(t)
 	f := &Formulir{
-		Capaian: map[string]int{"trl.1.u1": 80, "trl.2.u1": 0, "irl.1.u1": 100, in.ProfilInovasi.Dimensi[0].Kode: 3},
-		Dokumen: map[string]string{"dok.g1.konsep": DokAda, "dok.g2.mbd": DokBelum},
-		Jawaban: map[string]string{"H1": "Riset pemetaan kebutuhan UMKM", "H2": "Belum ada.", "T1": "belum ada kegiatan", "H4": "Butuh mitra uji"},
+		Capaian: map[string]int{"trl.1.u1": 80, "trl.1.u2": 20, "trl.2.u1": 0, "irl.1.u1": 100, "irl.3.s1": 40},
 		Bukti:   map[string]string{"irl.1": "https://contoh.id/irl-1"},
 	}
-	got := strings.Join(in.BuktiBelumAda(f), ",")
-	want := "H1,dok.g1.konsep," + in.ProfilInovasi.Dimensi[0].Kode + ",trl.1"
-	if got != want {
+	if got, want := strings.Join(in.BuktiBelumAda(f), ","), "irl.3,trl.1"; got != want {
 		t.Fatalf("bukti belum ada = %q, mau %q", got, want)
 	}
 }

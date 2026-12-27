@@ -20,7 +20,7 @@ func TestPeranDirACCDanSuperadmin(t *testing.T) {
 	poksi := e.MakePoksi(super)
 	tok, userID, r := e.Register(testutil.Email("pengurus"), createCode(e, super, map[string]any{"poksi_id": poksi}))
 	want(t, r, 201, "daftar pengurus")
-	want(t, e.Do("PUT", "/asesmen/saya", formulirCRL2(t, e, true), tok), 200, "simpan formulir")
+	want(t, e.Do("PUT", "/asesmen/saya", formulirTRL4(t, e, true), tok), 200, "simpan formulir")
 	k := e.Do("POST", "/asesmen/saya/kirim", nil, tok)
 	want(t, k, 200, "kirim formulir")
 	idAsesmen := asMap(k.Map()["asesmen"])["id"].(string)
@@ -34,9 +34,13 @@ func TestPeranDirACCDanSuperadmin(t *testing.T) {
 	want(t, e.Do("GET", "/admin/crl.csv", nil, dir), 200, "Dir ACC: CSV")
 	want(t, e.Do("GET", "/admin/crl/"+idAsesmen, nil, dir), 200, "Dir ACC: detail")
 	want(t, e.Do("PUT", "/admin/crl/"+idAsesmen+"/masukan", map[string]any{"kekuatan": "dasar riset kokoh"}, dir), 200, "Dir ACC: masukan")
+	want(t, e.Do("PUT", "/admin/crl/"+idAsesmen+"/penetapan", map[string]any{"trl": 4, "irl": 3, "crl": 2}, dir), 200, "Dir ACC: penetapan")
 	d := e.Do("GET", "/admin/crl/"+idAsesmen, nil, dir)
 	if m := asMap(asMap(d.Map()["asesmen"])["masukan"]); m["diberikan_oleh"] != dirID {
 		t.Errorf("pemberi masukan harus Dir ACC: %v", m)
+	}
+	if p := asMap(asMap(d.Map()["asesmen"])["penetapan"]); p["ditetapkan_oleh"] != dirID || p["kode_crl"] != "CRL 2" {
+		t.Errorf("penetap harus Dir ACC: %v", p)
 	}
 	dash := e.Do("GET", "/admin/dashboard", nil, dir)
 	want(t, dash, 200, "Dir ACC: dasbor")

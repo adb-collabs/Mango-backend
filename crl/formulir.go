@@ -7,12 +7,6 @@ import (
 	"strings"
 )
 
-// Status dokumen gate.
-const (
-	DokAda   = "Ada"
-	DokBelum = "Belum"
-)
-
 // Batas panjang isian teks.
 const (
 	MaksTeks   = 5000
@@ -21,12 +15,10 @@ const (
 )
 
 // Formulir = seluruh isian Pusat Riset. Capaian disimpan sebagai persen dari pilihan yang dipilih.
-// Kunci bukti: kode jawaban naratif (H1), "trl.<t>" dan "irl.<r>" untuk satu tingkat, dan kode dokumen (dok.g<n>.<nama>).
+// Kunci bukti: "trl.<t>" dan "irl.<r>" untuk satu tingkat.
 type Formulir struct {
 	Profil  map[string]string       `bson:"profil" json:"profil"`
-	Jawaban map[string]string       `bson:"jawaban" json:"jawaban"`
 	Capaian map[string]int          `bson:"capaian" json:"capaian"`
-	Dokumen map[string]string       `bson:"dokumen" json:"dokumen"`
 	Bukti   map[string]string       `bson:"bukti" json:"bukti"`
 	Daftar  map[string]DaftarProfil `bson:"daftar" json:"daftar"`
 }
@@ -49,7 +41,7 @@ func (f *Formulir) Bersihkan() {
 		}
 		return out
 	}
-	f.Profil, f.Jawaban, f.Dokumen, f.Bukti = trim(f.Profil), trim(f.Jawaban), trim(f.Dokumen), trim(f.Bukti)
+	f.Profil, f.Bukti = trim(f.Profil), trim(f.Bukti)
 	if f.Capaian == nil {
 		f.Capaian = map[string]int{}
 	}
@@ -72,30 +64,23 @@ func (f *Formulir) Bersihkan() {
 }
 
 // Isian mengubah formulir menjadi masukan mesin hitung.
-func (f *Formulir) Isian() Isian {
-	ada := map[string]bool{}
-	for k, v := range f.Dokumen {
-		ada[k] = v == DokAda
-	}
-	return Isian{Capaian: f.Capaian, Dokumen: ada}
-}
+func (f *Formulir) Isian() Isian { return Isian{Capaian: f.Capaian} }
 
 // KunciTingkat = kunci bukti satu tingkat, misalnya trl.3 atau irl.5.
 func KunciTingkat(jenis string, tingkat int) string { return fmt.Sprintf("%s.%d", jenis, tingkat) }
 
-// KunciBukti = kunci bukti untuk satu kode capaian: indikator satu tingkat TRL atau IRL berbagi satu bukti;
-// dimensi profil (pin.<n>) berbukti sendiri.
+// KunciBukti = kunci bukti untuk satu kode indikator: indikator satu tingkat TRL atau IRL berbagi satu bukti.
 func KunciBukti(kodeCapaian string) string {
-	if strings.HasPrefix(kodeCapaian, "trl.") || strings.HasPrefix(kodeCapaian, "irl.") {
-		p := strings.SplitN(kodeCapaian, ".", 3)
-		return p[0] + "." + p[1]
+	p := strings.SplitN(kodeCapaian, ".", 3)
+	if len(p) < 2 {
+		return kodeCapaian
 	}
-	return kodeCapaian
+	return p[0] + "." + p[1]
 }
 
 // Validasi menolak kode yang tidak dikenal dan nilai yang tidak sah (dipakai saat simpan draf).
 func (in *Instrumen) Validasi(f *Formulir) error {
-	cap, dok, nar, pro, tingkat := in.kodeDikenal()
+	cap, pro, tingkat := in.kodeDikenal()
 	for k, v := range f.Capaian {
 		sah, ok := cap[k]
 		if !ok {
@@ -103,22 +88,6 @@ func (in *Instrumen) Validasi(f *Formulir) error {
 		}
 		if !sah[v] {
 			return fmt.Errorf("capaian %s bukan salah satu pilihan indikator itu", k)
-		}
-	}
-	for k, v := range f.Dokumen {
-		if !dok[k] {
-			return fmt.Errorf("kode dokumen tidak dikenal: %s", k)
-		}
-		if v != DokAda && v != DokBelum {
-			return fmt.Errorf("status dokumen %s harus Ada atau Belum", k)
-		}
-	}
-	for k, v := range f.Jawaban {
-		if !nar[k] {
-			return fmt.Errorf("kode pertanyaan tidak dikenal: %s", k)
-		}
-		if len([]rune(v)) > MaksTeks {
-			return fmt.Errorf("jawaban %s melebihi %d karakter", k, MaksTeks)
 		}
 	}
 	pilihanProfil := map[string]map[string]bool{}
@@ -167,7 +136,7 @@ func (in *Instrumen) Validasi(f *Formulir) error {
 		}
 	}
 	for k, v := range f.Bukti {
-		if !nar[k] && !dok[k] && !tingkat[k] {
+		if !tingkat[k] {
 			return fmt.Errorf("kunci bukti tidak dikenal: %s", k)
 		}
 		if len(v) > MaksTautan {
@@ -177,26 +146,13 @@ func (in *Instrumen) Validasi(f *Formulir) error {
 	return nil
 }
 
-// BuktiBelumAda mendaftar kunci bukti yang tautannya kosong padahal isiannya menyatakan ada: tingkat TRL atau IRL
-// dengan capaian di atas 0, dimensi profil inovasi yang dipilih, dokumen berstatus Ada, dan jawaban kegiatan,
-// talenta, dan dasar (H1–R3) selain "belum ada". Bukti bersifat opsional; daftar ini menjadi penanda di rapor.
+// BuktiBelumAda mendaftar tingkat TRL atau IRL yang memuat pilihan dengan capaian di atas 0 tetapi tautan buktinya
+// kosong. Bukti bersifat opsional; daftar ini menjadi penanda di rapor dan panel ACC.
 func (in *Instrumen) BuktiBelumAda(f *Formulir) []string {
 	perlu := map[string]bool{}
 	for k, v := range f.Capaian {
 		if v > 0 {
 			perlu[KunciBukti(k)] = true
-		}
-	}
-	for k, v := range f.Dokumen {
-		if v == DokAda {
-			perlu[k] = true
-		}
-	}
-	for _, z := range in.Zona {
-		for _, q := range z.Tanya {
-			if j := f.Jawaban[q.Kode]; j != "" && !jawabanBelumAda(j) {
-				perlu[q.Kode] = true
-			}
 		}
 	}
 	out := []string{}
@@ -207,11 +163,6 @@ func (in *Instrumen) BuktiBelumAda(f *Formulir) []string {
 	}
 	sort.Strings(out)
 	return out
-}
-
-// jawabanBelumAda: jawaban yang diawali "belum ada" tidak memerlukan bukti.
-func jawabanBelumAda(j string) bool {
-	return strings.HasPrefix(strings.ToLower(strings.TrimSpace(j)), "belum ada")
 }
 
 // periksaNilai menolak nilai kolom yang melampaui batas, di luar pilihan, atau tahun yang bukan empat angka.

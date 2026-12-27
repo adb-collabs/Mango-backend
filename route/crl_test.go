@@ -8,13 +8,13 @@ import (
 	"crlpoksi.local/gocroot/testutil"
 )
 
-// formulirCRL2 menyusun isian yang menghasilkan TRL 4, IRL 3, dan CRL 2 dari instrumen yang dilayani API.
-func formulirCRL2(t *testing.T, e *testutil.Env, denganBukti bool) map[string]any {
+// formulirTRL4 menyusun isian yang menghasilkan TRL 4 dan IRL 3 dari instrumen yang dilayani API.
+func formulirTRL4(t *testing.T, e *testutil.Env, denganBukti bool) map[string]any {
 	t.Helper()
 	r := e.Do("GET", "/instrumen", nil, "")
 	want(t, r, 200, "instrumen publik")
 	ins := asMap(r.Map()["instrumen"])
-	profil, capaian, dokumen, bukti := map[string]any{}, map[string]any{}, map[string]any{}, map[string]any{}
+	profil, capaian, bukti := map[string]any{}, map[string]any{}, map[string]any{}
 	daftar := map[string]any{}
 	for _, p := range asList(ins["profil"]) {
 		m := asMap(p)
@@ -50,15 +50,10 @@ func formulirCRL2(t *testing.T, e *testutil.Env, denganBukti bool) map[string]an
 		}
 		bukti[fmt.Sprintf("irl.%d", n)] = fmt.Sprintf("https://contoh.id/irl-%d", n)
 	}
-	for _, k := range []string{"dok.g1.konsep", "dok.g2.mbd", "dok.g2.paten"} {
-		dokumen[k] = "Ada"
-		bukti[k] = "https://contoh.id/" + k
-	}
 	if !denganBukti {
 		bukti = map[string]any{}
 	}
-	return map[string]any{"profil": profil, "daftar": daftar, "jawaban": map[string]any{"H1": "riset dasar sudah berjalan"},
-		"capaian": capaian, "dokumen": dokumen, "bukti": bukti}
+	return map[string]any{"profil": profil, "daftar": daftar, "capaian": capaian, "bukti": bukti}
 }
 
 func TestAlurFormulirCRL(t *testing.T) {
@@ -84,29 +79,26 @@ func TestAlurFormulirCRL(t *testing.T) {
 
 	want(t, e.Do("PUT", "/asesmen/saya", map[string]any{"capaian": map[string]any{"trl.1.u1": 50}}, tokA), 400, "capaian di luar pilihan")
 	want(t, e.Do("PUT", "/asesmen/saya", map[string]any{"capaian": map[string]any{"trl.99.u1": 20}}, tokA), 400, "kode indikator asing")
-	want(t, e.Do("PUT", "/asesmen/saya", map[string]any{"dokumen": map[string]any{"dok.g1.konsep": "Mungkin"}}, tokA), 400, "status dokumen asing")
+	want(t, e.Do("PUT", "/asesmen/saya", map[string]any{"bukti": map[string]any{"H1": "https://contoh.id/h1"}}, tokA), 400, "kunci bukti Versi 2")
 
 	// Bukti opsional: kirim tanpa bukti diterima, dan bukti yang kosong ditandai di hasil.
-	want(t, e.Do("PUT", "/asesmen/saya", formulirCRL2(t, e, false), tokA), 200, "simpan draf tanpa bukti")
+	want(t, e.Do("PUT", "/asesmen/saya", formulirTRL4(t, e, false), tokA), 200, "simpan draf tanpa bukti")
 	k := e.Do("POST", "/asesmen/saya/kirim", nil, tokA)
 	want(t, k, 200, "kirim tanpa bukti diterima")
 	kosong := fmt.Sprint(asList(asMap(asMap(k.Map()["asesmen"])["hasil"])["bukti_belum_ada"]))
-	for _, kunci := range []string{"dok.g1.konsep", "trl.1", "irl.3", "H1"} {
+	for _, kunci := range []string{"trl.1", "trl.4", "irl.3"} {
 		if !strings.Contains(kosong, kunci) {
 			t.Errorf("bukti_belum_ada harus memuat %s: %s", kunci, kosong)
 		}
 	}
 
-	want(t, e.Do("PUT", "/asesmen/saya", formulirCRL2(t, e, true), tokA), 200, "simpan draf lengkap")
+	want(t, e.Do("PUT", "/asesmen/saya", formulirTRL4(t, e, true), tokA), 200, "simpan draf lengkap")
 	k = e.Do("POST", "/asesmen/saya/kirim", nil, tokA)
 	want(t, k, 200, "kirim lengkap")
 	asA = asMap(k.Map()["asesmen"])
 	h := asMap(asA["hasil"])
-	if asA["status"] != "terkirim" || h["trl"] != float64(4) || h["irl"] != float64(3) || h["crl"] != float64(2) || h["kode_crl"] != "CRL 2" {
-		t.Fatalf("hasil hitung: %s", k.Body)
-	}
-	if kk := asMap(h["kekurangan"]); kk["gate"] != float64(3) || len(asList(kk["dokumen_belum"])) != 2 {
-		t.Errorf("kekurangan menuju Gate 3: %v", kk)
+	if asA["status"] != "terkirim" || h["trl"] != float64(4) || h["irl"] != float64(3) || h["crl"] != nil || asA["penetapan"] != nil {
+		t.Fatalf("hasil hitung: TRL 4 dan IRL 3 self-declare tanpa CRL: %s", k.Body)
 	}
 
 	rk := e.Do("GET", "/admin/crl", nil, admin)
@@ -115,7 +107,7 @@ func TestAlurFormulirCRL(t *testing.T) {
 	for _, x := range asList(rk.Map()["rekap"]) {
 		row := asMap(x)
 		status[asMap(row["poksi"])["id"].(string)] = row["status"].(string)
-		if asMap(row["poksi"])["id"] == poksiA && asMap(row["hasil"])["crl"] != float64(2) {
+		if asMap(row["poksi"])["id"] == poksiA && asMap(row["hasil"])["trl"] != float64(4) {
 			t.Errorf("rekap poksi A: %v", row)
 		}
 	}
@@ -124,6 +116,31 @@ func TestAlurFormulirCRL(t *testing.T) {
 	}
 
 	idA, idB := asA["id"].(string), asMap(b.Map()["asesmen"])["id"].(string)
+	// Penetapan ACC: TRL dan IRL terverifikasi, pertimbangan dimensi, dan satu tingkat CRL.
+	tetap := func(trl, irl, crl any, dimensi map[string]any) map[string]any {
+		return map[string]any{"trl": trl, "irl": irl, "crl": crl, "catatan": "Bukti TRL 4 belum menunjukkan uji laboratorium", "dimensi": dimensi}
+	}
+	dim := map[string]any{"modalitas": "Rekam jejak hibah tiga tahun", "kesediaan": "Bersedia berbagi alat uji", "afektivitas": "  "}
+	want(t, e.Do("PUT", "/admin/crl/"+idB+"/penetapan", tetap(3, 2, 1, nil), admin), 409, "penetapan untuk draf ditolak")
+	want(t, e.Do("PUT", "/admin/crl/"+idA+"/penetapan", tetap(10, 2, 1, nil), admin), 400, "TRL di luar 0-9")
+	want(t, e.Do("PUT", "/admin/crl/"+idA+"/penetapan", tetap(3, 2, nil, nil), admin), 400, "tingkat CRL wajib")
+	want(t, e.Do("PUT", "/admin/crl/"+idA+"/penetapan", tetap(3, 2, 6, nil), admin), 400, "tingkat CRL di luar 0-5")
+	want(t, e.Do("PUT", "/admin/crl/"+idA+"/penetapan", tetap(3, 2, 1, map[string]any{"katsinov": "x"}), admin), 400, "dimensi asing")
+	want(t, e.Do("PUT", "/admin/crl/"+idA+"/penetapan", tetap(3, 2, 1, dim), tokA), 403, "Pusat Riset tidak bisa menetapkan")
+	pt := e.Do("PUT", "/admin/crl/"+idA+"/penetapan", tetap(3, 2, 1, dim), admin)
+	want(t, pt, 200, "penetapan")
+	tersimpan := asMap(e.Do("GET", "/admin/crl/"+idA, nil, admin).Map()["asesmen"])["dikirim_at"] // presisi milidetik MongoDB
+	if p := asMap(pt.Map()["penetapan"]); p["kode_crl"] != "CRL 1" || p["dasar_dikirim_at"] != tersimpan || len(asMap(p["dimensi"])) != 2 {
+		t.Errorf("penetapan: %v", p)
+	}
+	if p := asMap(asMap(e.Do("GET", "/asesmen/saya", nil, tokA).Map()["asesmen"])["penetapan"]); p["trl"] != float64(3) || p["irl"] != float64(2) ||
+		p["kode_crl"] != "CRL 1" || p["catatan"] == "" || p["dimensi"] != nil {
+		t.Errorf("Pusat Riset melihat TRL, IRL, catatan, dan CRL tanpa pertimbangan dimensi: %v", p)
+	}
+	if p := asMap(asMap(e.Do("GET", "/admin/crl/"+idA, nil, admin).Map()["asesmen"])["penetapan"]); asMap(p["dimensi"])["kesediaan"] != "Bersedia berbagi alat uji" {
+		t.Errorf("panel ACC melihat pertimbangan dimensi: %v", p)
+	}
+
 	want(t, e.Do("PUT", "/admin/crl/"+idB+"/masukan", map[string]any{"kekuatan": "x"}, admin), 409, "masukan untuk draf ditolak")
 	want(t, e.Do("PUT", "/admin/crl/"+idA+"/masukan", map[string]any{"kematangan": "Hebat"}, admin), 400, "kematangan asing")
 	want(t, e.Do("PUT", "/admin/crl/"+idA+"/masukan", map[string]any{"kekuatan": "dasar riset kokoh", "kematangan": "Berkembang"}, admin), 200, "masukan")
@@ -136,15 +153,18 @@ func TestAlurFormulirCRL(t *testing.T) {
 
 	csv := e.Do("GET", "/admin/crl.csv", nil, admin)
 	want(t, csv, 200, "rekap CSV")
-	if !strings.Contains(string(csv.Body), "CRL 2") || !strings.Contains(csv.Header.Get("Content-Disposition"), "rekap-crl-pusat-riset.csv") {
+	if !strings.Contains(string(csv.Body), "TRL terverifikasi") || !strings.Contains(string(csv.Body), "CRL 1") || !strings.Contains(csv.Header.Get("Content-Disposition"), "rekap-crl-pusat-riset.csv") {
 		t.Errorf("CSV: %s", csv.Body)
 	}
 
-	// Menyunting setelah kirim mengembalikan status draf; hasil lama tetap tersimpan sampai dikirim ulang.
-	want(t, e.Do("PUT", "/asesmen/saya", formulirCRL2(t, e, true), tokA), 200, "sunting setelah kirim")
-	if as := asMap(e.Do("GET", "/asesmen/saya", nil, tokA).Map()["asesmen"]); as["status"] != "draf" || asMap(as["hasil"])["crl"] != float64(2) {
+	// Menyunting setelah kirim mengembalikan status draf; hasil dan penetapan lama tetap tersimpan, dan penetapan
+	// baru ditolak sampai formulir dikirim ulang.
+	want(t, e.Do("PUT", "/asesmen/saya", formulirTRL4(t, e, true), tokA), 200, "sunting setelah kirim")
+	if as := asMap(e.Do("GET", "/asesmen/saya", nil, tokA).Map()["asesmen"]); as["status"] != "draf" || asMap(as["hasil"])["trl"] != float64(4) ||
+		asMap(as["penetapan"])["kode_crl"] != "CRL 1" {
 		t.Errorf("setelah sunting: %v", as)
 	}
+	want(t, e.Do("PUT", "/admin/crl/"+idA+"/penetapan", tetap(4, 3, 2, nil), admin), 409, "penetapan saat draf ditolak")
 
 	d := e.Do("GET", "/admin/dashboard", nil, admin)
 	want(t, d, 200, "dashboard")

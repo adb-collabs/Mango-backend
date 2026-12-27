@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"sort"
 	"strings"
 
 	"crlpoksi.local/gocroot/crl"
@@ -87,10 +86,21 @@ func asesmenReply(w http.ResponseWriter, status int, a model.Asesmen, extra map[
 	helper.WriteJSON(w, status, out)
 }
 
+// untukPusatRiset menyembunyikan pertimbangan dimensi ACC: Pusat Riset melihat TRL dan IRL terverifikasi,
+// catatan pemeriksaannya, dan tingkat CRL yang ditetapkan.
+func untukPusatRiset(a model.Asesmen) model.Asesmen {
+	if a.Penetapan != nil {
+		p := *a.Penetapan
+		p.Dimensi = nil
+		a.Penetapan = &p
+	}
+	return a
+}
+
 // GetAsesmenSaya — GET /asesmen/saya
 func GetAsesmenSaya(w http.ResponseWriter, r *http.Request) {
 	if a, ok := asesmenSaya(w, r); ok {
-		asesmenReply(w, http.StatusOK, a, nil)
+		asesmenReply(w, http.StatusOK, untukPusatRiset(a), nil)
 	}
 }
 
@@ -116,17 +126,20 @@ func SimpanAsesmenSaya(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	t := now()
-	set := bson.M{"profil": f.Profil, "jawaban": f.Jawaban, "capaian": f.Capaian, "dokumen": f.Dokumen, "bukti": f.Bukti, "daftar": f.Daftar,
+	set := bson.M{"profil": f.Profil, "capaian": f.Capaian, "bukti": f.Bukti, "daftar": f.Daftar,
 		"status": model.AsesmenDraf, "diubah_oleh": helper.GetUserID(r), "updated_at": t}
-	if err := helper.UpdateOneDoc(model.CollAsesmen, bson.M{"_id": a.ID}, set); err != nil {
+	// jawaban dan dokumen = isian Versi 2 yang tidak lagi dipakai; dibuang saat formulir disimpan.
+	unset := bson.M{"jawaban": "", "dokumen": ""}
+	if _, err := helper.UpdateOneRaw(model.CollAsesmen, bson.M{"_id": a.ID}, bson.M{"$set": set, "$unset": unset}); err != nil {
 		helper.WriteDBError(w, "Asesmen.simpan", err)
 		return
 	}
 	a.Formulir, a.Status, a.UpdatedAt = f, model.AsesmenDraf, t
-	asesmenReply(w, http.StatusOK, a, map[string]any{"message": "draf tersimpan"})
+	asesmenReply(w, http.StatusOK, untukPusatRiset(a), map[string]any{"message": "draf tersimpan"})
 }
 
-// KirimAsesmenSaya — POST /asesmen/saya/kirim. Memeriksa kelengkapan, lalu menghitung dan menyimpan hasil final.
+// KirimAsesmenSaya — POST /asesmen/saya/kirim. Memeriksa kelengkapan, lalu menghitung dan menyimpan TRL dan IRL
+// self-declare. CRL ditetapkan ACC sesudah memeriksa ulang (PUT /admin/crl/:id/penetapan).
 func KirimAsesmenSaya(w http.ResponseWriter, r *http.Request) {
 	in, ok := instrumen(w)
 	if !ok {
@@ -151,7 +164,7 @@ func KirimAsesmenSaya(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	a.Status, a.Hasil, a.DikirimAt, a.UpdatedAt = model.AsesmenTerkirim, &h, &t, t
-	asesmenReply(w, http.StatusOK, a, map[string]any{"message": "formulir terkirim; CRL sudah dihitung"})
+	asesmenReply(w, http.StatusOK, untukPusatRiset(a), map[string]any{"message": "formulir terkirim; TRL dan IRL sudah dihitung dan menunggu pemeriksaan ACC"})
 }
 
 // ---------------------------------------------------------------- Lembaga Kolaborasi (admin)
@@ -193,13 +206,14 @@ func AdminCreatePoksi(w http.ResponseWriter, r *http.Request) {
 }
 
 type rekapBaris struct {
-	Poksi      model.Poksi `json:"poksi"`
-	AsesmenID  string      `json:"asesmen_id,omitempty"`
-	Status     string      `json:"status"` // belum, draf, terkirim
-	Unggulan   string      `json:"unggulan,omitempty"`
-	Hasil      *crl.Hasil  `json:"hasil,omitempty"`
-	AdaMasukan bool        `json:"ada_masukan"`
-	DikirimAt  any         `json:"dikirim_at,omitempty"`
+	Poksi      model.Poksi      `json:"poksi"`
+	AsesmenID  string           `json:"asesmen_id,omitempty"`
+	Status     string           `json:"status"` // belum, draf, terkirim
+	Unggulan   string           `json:"unggulan,omitempty"`
+	Hasil      *crl.Hasil       `json:"hasil,omitempty"`
+	Penetapan  *model.Penetapan `json:"penetapan,omitempty"`
+	AdaMasukan bool             `json:"ada_masukan"`
+	DikirimAt  any              `json:"dikirim_at,omitempty"`
 }
 
 func rekap() ([]rekapBaris, error) {
@@ -219,7 +233,7 @@ func rekap() ([]rekapBaris, error) {
 	for _, p := range ps {
 		b := rekapBaris{Poksi: p, Status: "belum"}
 		if a, ok := byPoksi[p.ID]; ok {
-			b.AsesmenID, b.Status, b.Unggulan, b.Hasil, b.AdaMasukan = a.ID, a.Status, a.Profil["unggulan"], a.Hasil, a.Masukan != nil
+			b.AsesmenID, b.Status, b.Unggulan, b.Hasil, b.Penetapan, b.AdaMasukan = a.ID, a.Status, a.Profil["unggulan"], a.Hasil, a.Penetapan, a.Masukan != nil
 			if a.DikirimAt != nil {
 				b.DikirimAt = a.DikirimAt
 			}
@@ -229,7 +243,7 @@ func rekap() ([]rekapBaris, error) {
 	return out, nil
 }
 
-// AdminRekapCRL — GET /admin/crl. Semua poksi beserta status dan hasil CRL.
+// AdminRekapCRL — GET /admin/crl. Semua poksi beserta status, TRL dan IRL self-declare, dan penetapan ACC.
 func AdminRekapCRL(w http.ResponseWriter, r *http.Request) {
 	rows, err := rekap()
 	if err != nil {
@@ -252,6 +266,94 @@ func AdminDetailCRL(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	asesmenReply(w, http.StatusOK, a, nil)
+}
+
+// AdminPenetapanCRL — PUT /admin/crl/:id/penetapan. Body: {trl, irl, catatan, dimensi, crl}. ACC menetapkan TRL dan
+// IRL terverifikasi dan satu tingkat CRL untuk formulir yang sudah dikirim; penetapan berikutnya menimpa yang lama.
+func AdminPenetapanCRL(w http.ResponseWriter, r *http.Request) {
+	in, ok := instrumen(w)
+	if !ok {
+		return
+	}
+	id := helper.URLParamValue(r.URL.Path, "/admin/crl/:id/penetapan", "id")
+	var req struct {
+		TRL     *int              `json:"trl"`
+		IRL     *int              `json:"irl"`
+		Catatan string            `json:"catatan"`
+		Dimensi map[string]string `json:"dimensi"`
+		CRL     *int              `json:"crl"`
+	}
+	if err := helper.ReadJSON(w, r, &req); err != nil {
+		helper.WriteError(w, http.StatusBadRequest, "body permintaan tidak valid")
+		return
+	}
+	switch {
+	case req.TRL == nil || *req.TRL < 0 || *req.TRL > 9:
+		helper.WriteError(w, http.StatusBadRequest, "TRL terverifikasi harus 0 sampai 9")
+		return
+	case req.IRL == nil || *req.IRL < 0 || *req.IRL > 9:
+		helper.WriteError(w, http.StatusBadRequest, "IRL terverifikasi harus 0 sampai 9")
+		return
+	case req.CRL == nil || *req.CRL < 0 || *req.CRL >= len(in.CRL):
+		helper.WriteError(w, http.StatusBadRequest, fmt.Sprintf("tingkat CRL harus 0 sampai %d", len(in.CRL)-1))
+		return
+	}
+	dikenal := map[string]bool{}
+	for _, d := range in.Dimensi {
+		dikenal[d.Kode] = true
+	}
+	dimensi := map[string]string{}
+	for k, v := range req.Dimensi {
+		if !dikenal[k] {
+			helper.WriteError(w, http.StatusBadRequest, "dimensi tidak dikenal: "+k)
+			return
+		}
+		if v = strings.TrimSpace(v); v != "" {
+			dimensi[k] = v
+		}
+	}
+	req.Catatan = strings.TrimSpace(req.Catatan)
+	for _, v := range append([]string{req.Catatan}, mapValues(dimensi)...) {
+		if len([]rune(v)) > crl.MaksTeks {
+			helper.WriteError(w, http.StatusBadRequest, fmt.Sprintf("isian penetapan maksimal %d karakter", crl.MaksTeks))
+			return
+		}
+	}
+	a, err := helper.GetOneDoc[model.Asesmen](model.CollAsesmen, bson.M{"_id": id})
+	if err != nil {
+		if errors.Is(err, helper.ErrNoDocument) {
+			helper.WriteError(w, http.StatusNotFound, "asesmen tidak ditemukan")
+			return
+		}
+		helper.WriteDBError(w, "Penetapan.baca", err)
+		return
+	}
+	if a.Status != model.AsesmenTerkirim {
+		helper.WriteError(w, http.StatusConflict, "penetapan hanya untuk formulir yang sudah dikirim")
+		return
+	}
+	u := helper.CurrentUser(r)
+	p := model.Penetapan{TRL: *req.TRL, IRL: *req.IRL, Catatan: req.Catatan, Dimensi: dimensi, CRL: *req.CRL,
+		KodeCRL: in.CRL[*req.CRL].Kode, DasarDikirimAt: a.DikirimAt, DitetapkanOleh: u.ID, NamaPenetap: u.Name, DitetapkanAt: now()}
+	matched, err := helper.UpdateOneRaw(model.CollAsesmen, bson.M{"_id": id, "status": model.AsesmenTerkirim},
+		bson.M{"$set": bson.M{"penetapan": p}})
+	if err != nil {
+		helper.WriteDBError(w, "Penetapan.simpan", err)
+		return
+	}
+	if matched == 0 {
+		helper.WriteError(w, http.StatusConflict, "penetapan hanya untuk formulir yang sudah dikirim")
+		return
+	}
+	helper.WriteJSON(w, http.StatusOK, map[string]any{"status": "ok", "message": "penetapan tersimpan", "penetapan": p})
+}
+
+func mapValues(m map[string]string) []string {
+	out := make([]string, 0, len(m))
+	for _, v := range m {
+		out = append(out, v)
+	}
+	return out
 }
 
 // AdminMasukanCRL — PUT /admin/crl/:id/masukan. Body: Masukan (tanpa pemberi dan waktu).
@@ -302,23 +404,21 @@ func AdminRekapCSV(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	_, _ = w.Write([]byte("\xef\xbb\xbf")) // BOM agar huruf terbaca benar di aplikasi lembar kerja
 	cw := csv.NewWriter(w)
-	_ = cw.Write([]string{"Pusat Riset", "Status", "Produk atau kegiatan unggulan", "TRL", "IRL", "CRL", "Gate berikutnya", "Dokumen belum ada", "Masukan"})
+	_ = cw.Write([]string{"Pusat Riset", "Status", "Produk atau kegiatan unggulan", "TRL diisi Pusat Riset", "IRL diisi Pusat Riset",
+		"TRL terverifikasi", "IRL terverifikasi", "CRL", "Ditetapkan oleh", "Masukan"})
 	for _, b := range rows {
-		trl, irl, crlKode, berikut, dok := "", "", "", "", ""
+		trl, irl, vtrl, virl, crlKode, penetap := "", "", "", "", "", ""
 		if b.Hasil != nil {
-			trl, irl, crlKode = fmt.Sprint(b.Hasil.TRL), fmt.Sprint(b.Hasil.IRL), b.Hasil.KodeCRL
-			if k := b.Hasil.Kekurangan; k != nil {
-				berikut = fmt.Sprintf("Gate %d %s", k.Gate, k.NamaGate)
-				d := append([]string(nil), k.DokumenBelum...)
-				sort.Strings(d)
-				dok = strings.Join(d, "; ")
-			}
+			trl, irl = fmt.Sprint(b.Hasil.TRL), fmt.Sprint(b.Hasil.IRL)
+		}
+		if p := b.Penetapan; p != nil {
+			vtrl, virl, crlKode, penetap = fmt.Sprint(p.TRL), fmt.Sprint(p.IRL), p.KodeCRL, p.NamaPenetap
 		}
 		masukan := "belum"
 		if b.AdaMasukan {
 			masukan = "sudah"
 		}
-		_ = cw.Write([]string{b.Poksi.Nama, b.Status, b.Unggulan, trl, irl, crlKode, berikut, dok, masukan})
+		_ = cw.Write([]string{b.Poksi.Nama, b.Status, b.Unggulan, trl, irl, vtrl, virl, crlKode, penetap, masukan})
 	}
 	cw.Flush()
 }
